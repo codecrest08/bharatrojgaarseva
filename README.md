@@ -1,5 +1,14 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Database and admin bootstrap
+
+1. Copy `.env.example` to `.env.local`. Replace the MongoDB password placeholder with the rotated Atlas password, and set `AUTH_SECRET` to a random secret (for example, generate one with `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`). Keep `.env.local` private; it is ignored by Git.
+2. Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env.local`. Choose a strong password; passwords are stored as bcrypt hashes.
+3. Run `npm run db:seed-admin` from the project root. This connects to `DB_NAME` (`rojgaar_db` by default), creates any missing model collections and indexes, and creates or synchronizes the configured Super Admin. Existing accounts with the same email, case-insensitively, have their password hash updated and old sessions invalidated. Duplicate case variants stop the operation for manual cleanup.
+4. Start the website with `npm run dev` and open `/admin/login`.
+
+The seed command requires a reachable MongoDB URI and does not fall back to local MongoDB. Configure `MONGODB_URI`, `DB_NAME`, `AUTH_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the deployment platform before running the seed command there. Never expose these server-only values through `NEXT_PUBLIC_*`.
+
 ## Getting Started
 
 First, run the development server:

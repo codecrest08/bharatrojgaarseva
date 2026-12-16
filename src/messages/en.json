@@ -1,0 +1,49 @@
+{
+  "brand": "Bharat Rojgar Seva",
+  "brandHi": "भारत रोजगार सेवा",
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "mahotsav": "Rojgar Mahotsav",
+    "upcomingEvents": "Upcoming Events",
+    "pastEvents": "Past Events",
+    "mahotsavDetails": "Mahotsav Full Details",
+    "jobs": "Jobs",
+    "companies": "Companies",
+    "howItWorks": "How It Works",
+    "upskilling": "Upskilling",
+    "partners": "Partners",
+    "media": "Media & Gallery",
+    "contact": "Contact Us",
+    "adminLogin": "Admin Login",
+    "whatsappRegister": "WhatsApp Registration",
+    "register": "Register"
+  },
+  "common": {
+    "viewAll": "View All",
+    "viewDetails": "View Details",
+    "applyNow": "Apply Now",
+    "share": "Share",
+    "getDirections": "Get Directions",
+    "registerWhatsApp": "Register on WhatsApp",
+    "exploreJobs": "Explore Jobs",
+    "contactUs": "Contact Us",
+    "loading": "Loading...",
+    "empty": "Nothing to show yet.",
+    "search": "Search",
+    "filters": "Filters",
+    "submit": "Submit",
+    "back": "Back to Website"
+  },
+  "hero": {
+    "badge": "Rojgar Mahotsav",
+    "title": "Bharat Rojgar Mahotsav – Employment opportunities across India and abroad",
+    "subtitle": "Connect with employers, explore jobs, and register for employment events through WhatsApp and our website."
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "employment": "Employment",
+    "important": "Important Links",
+    "rights": "All rights reserved."
+  }
+}
