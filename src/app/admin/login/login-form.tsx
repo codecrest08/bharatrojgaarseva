@@ -53,6 +53,8 @@ export function AdminLoginForm() {
         }
       }
 
+      setLoading(false);
+      setPassword("");
       router.push(callbackUrl);
       router.refresh();
     } catch {

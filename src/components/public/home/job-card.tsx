@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, IndianRupee, GraduationCap } from "lucide-react";
+import { CalendarClock, MapPin, IndianRupee } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatCurrencyINR } from "@/lib/utils";
-import { pickLocalized } from "@/lib/i18n/locale";
+import { pickLocalized } from "@/lib/i18n/pick";
 import type { Locale } from "@/types";
 
 export function JobCard({
@@ -15,6 +15,10 @@ export function JobCard({
   job: {
     slug: string;
     title: { en: string; hi: string };
+    description?: { en?: string; hi?: string };
+    interviewLocation?: string;
+    interviewAt?: string | Date;
+    salary?: string;
     workLocation?: { en: string; hi: string };
     salaryMin?: number;
     salaryMax?: number;
@@ -32,29 +36,33 @@ export function JobCard({
     experienceLevel?: string;
     salaryFrequency?: string;
     applicationDeadline?: string | Date;
-    company?: { name?: { en: string; hi: string }; logoUrl?: string };
   };
 }) {
   const location =
+    job.interviewLocation ||
     [job.city, job.state, job.country].filter(Boolean).join(", ") ||
     pickLocalized(job.workLocation, locale) ||
     "—";
   const salary =
-    job.salaryMin || job.salaryMax
+    job.salary?.trim() ||
+    (job.salaryMin || job.salaryMax
       ? `${job.salaryMin ? formatCurrencyINR(job.salaryMin) : "—"}${
           job.salaryMax ? ` – ${formatCurrencyINR(job.salaryMax)}` : ""
         }${job.salaryFrequency ? ` / ${job.salaryFrequency}` : ""}`
       : locale === "hi"
         ? "वेतन पूछताछ पर"
-        : "Salary on enquiry";
-  const experience =
-    job.experienceLevel === "fresher" || (!job.experienceLevel && !job.experienceMin)
-      ? locale === "hi"
-        ? "फ्रेशर"
-        : "Fresher"
-      : `${job.experienceMin || 0}${job.experienceMax ? `–${job.experienceMax}` : "+"} ${
-          locale === "hi" ? "वर्ष अनुभव" : "years experience"
-        }`;
+        : "Salary on enquiry");
+  const interviewAt = job.interviewAt
+    ? new Date(job.interviewAt).toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short",
+        timeZone: "Asia/Kolkata",
+      })
+    : "";
+  const description = pickLocalized(job.description, locale)
+    .replace(/<[^>]*>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   const canApply = job.hiringStatus !== "closed";
 
   return (
@@ -71,28 +79,13 @@ export function JobCard({
           />
         </div>
       ) : null}
-      <div className="mb-4 flex items-start gap-3">
-        <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl border bg-muted">
-          {job.company?.logoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={job.company.logoUrl} alt="" className="h-10 w-10 object-contain" />
-          ) : (
-            <span className="text-xs font-bold text-saffron">CO</span>
-          )}
-        </div>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-muted-foreground">
-            {pickLocalized(job.company?.name, locale) || "Company"}
-          </p>
-          <h3 className="font-hindi text-lg font-semibold leading-snug">
-            {pickLocalized(job.title, locale)}
-          </h3>
-        </div>
+      <div className="mb-4 min-w-0">
+        <h3 className="font-hindi text-lg font-semibold leading-snug">
+          {pickLocalized(job.title, locale)}
+        </h3>
       </div>
       <div className="mb-4 flex flex-wrap gap-2">
-        {job.deskNumber ? <Badge variant="saffron">Desk {job.deskNumber}</Badge> : null}
         {job.trade ? <Badge variant="saffron">{job.trade}</Badge> : null}
-        <Badge variant="muted">{job.employmentType || "full_time"}</Badge>
         <Badge variant="green">{job.hiringStatus || "open"}</Badge>
       </div>
       <div className="space-y-2 text-sm text-muted-foreground">
@@ -100,19 +93,17 @@ export function JobCard({
           <MapPin className="h-4 w-4 text-saffron" />
           {location}
         </p>
+        {interviewAt ? (
+          <p className="flex items-center gap-2">
+            <CalendarClock className="h-4 w-4 text-saffron" />
+            {interviewAt}
+          </p>
+        ) : null}
         <p className="flex items-center gap-2">
           <IndianRupee className="h-4 w-4 text-green" />
           {salary}
         </p>
-        <p className="flex items-center gap-2">
-          <GraduationCap className="h-4 w-4 text-blue" />
-          {(job.qualifications || []).slice(0, 2).join(", ") ||
-            (locale === "hi" ? "योग्यता देखें" : "See qualifications")}
-        </p>
-        <p className="flex items-center gap-2">
-          <GraduationCap className="h-4 w-4 text-blue" />
-          {experience}
-        </p>
+        {description ? <p className="line-clamp-3 leading-6">{description}</p> : null}
       </div>
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
         <Button asChild size="sm" className="flex-1">

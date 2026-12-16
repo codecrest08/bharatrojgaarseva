@@ -41,6 +41,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           name: user.name,
           role: user.role as AdminRole,
+          passwordChangedAt: user.passwordChangedAt?.getTime() ?? null,
         };
       },
     }),
@@ -56,7 +57,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.role = (user as { role?: AdminRole }).role;
+        const authenticatedUser = user as {
+          role?: AdminRole;
+          passwordChangedAt?: number | null;
+        };
+        token.role = authenticatedUser.role;
+        token.passwordChangedAt = authenticatedUser.passwordChangedAt ?? null;
       }
 
       if (token.id) {
@@ -69,16 +75,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             ...token,
             id: undefined,
             role: undefined,
+            passwordChangedAt: undefined,
             needsPasswordChange: undefined,
           };
         }
-        const passwordChangedAt = dbUser.passwordChangedAt?.getTime();
-        const issuedAt = Number(token.iat || 0) * 1000;
-        if (passwordChangedAt && passwordChangedAt > issuedAt) {
+        const passwordChangedAt = dbUser.passwordChangedAt?.getTime() ?? null;
+        if (passwordChangedAt !== (token.passwordChangedAt ?? null)) {
           return {
             ...token,
             id: undefined,
             role: undefined,
+            passwordChangedAt: undefined,
             needsPasswordChange: undefined,
           };
         }

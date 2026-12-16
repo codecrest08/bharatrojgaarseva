@@ -40,16 +40,30 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
   if (!job) notFound();
 
   const location =
+    job.interviewLocation ||
     [job.city, job.state, job.country].filter(Boolean).join(", ") ||
     pickLocalized(job.workLocation, locale);
   const company = job.company as { name?: { en: string; hi: string } } | null;
+  const companyName = pickLocalized(company?.name, locale);
+  const salary =
+    job.salary ||
+    (job.salaryMin != null || job.salaryMax != null
+      ? `${job.salaryMin != null ? formatCurrencyINR(job.salaryMin) : "—"}${
+          job.salaryMax != null ? ` – ${formatCurrencyINR(job.salaryMax)}` : ""
+        } (${job.salaryType || "ctc"}, ${job.salaryFrequency || "monthly"})`
+      : "—");
+  const interviewAt = job.interviewAt
+    ? new Date(job.interviewAt).toLocaleString(locale === "hi" ? "hi-IN" : "en-IN", {
+        dateStyle: "long",
+        timeStyle: "short",
+        timeZone: "Asia/Kolkata",
+      })
+    : "";
   const descriptionHtml = sanitizeHtml(pickLocalized(job.description, locale));
   const responsibilitiesHtml = sanitizeHtml(pickLocalized(job.responsibilities, locale));
   const facilities = Object.entries(job.facilities || {}).filter(([, value]) => Boolean(value));
   const deadlinePassed = Boolean(job.applicationDeadline && new Date(job.applicationDeadline) < new Date());
   const canApply = job.hiringStatus === "open" && !deadlinePassed;
-  const salaryFrequency = String(job.salaryFrequency || "monthly");
-  const genderLabels: Record<string, string> = { any: "Any", male: "Male", female: "Female" };
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -60,7 +74,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
     employmentType: job.employmentType,
     hiringOrganization: {
       "@type": "Organization",
-      name: pickLocalized(company?.name, "en"),
+      name: pickLocalized(company?.name, "en") || "Bharat Rojgar Seva",
     },
     jobLocation: {
       "@type": "Place",
@@ -90,37 +104,17 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
             </div>
           ) : null}
           <div className="flex flex-wrap gap-2">
-            {job.deskNumber ? <Badge variant="saffron">Desk {job.deskNumber}</Badge> : null}
             {job.trade ? <Badge variant="saffron">{job.trade}</Badge> : null}
             <Badge variant={job.hiringStatus === "open" ? "green" : "muted"}>{job.hiringStatus}</Badge>
-            <Badge variant="muted">{job.employmentType}</Badge>
           </div>
           <h1 className="mt-4 font-hindi text-3xl font-bold">{pickLocalized(job.title, locale)}</h1>
-          <p className="mt-2 text-muted-foreground">
-            {pickLocalized(company?.name, locale)}
-          </p>
+          {companyName ? <p className="mt-2 text-muted-foreground">{companyName}</p> : null}
           <div className="mt-6 grid gap-3 text-sm sm:grid-cols-2">
-            <p><strong>{locale === "hi" ? "कार्यस्थल" : "Work location"}:</strong> {location || "—"}</p>
-            <p>
-              <strong>{locale === "hi" ? "वेतन" : "Salary"}:</strong>{" "}
-              {job.salaryMin != null ? formatCurrencyINR(job.salaryMin) : "—"}
-              {job.salaryMax != null ? ` – ${formatCurrencyINR(job.salaryMax)}` : ""} ({job.salaryType}, {salaryFrequency})
-            </p>
-            <p>
-              <strong>{locale === "hi" ? "अनुभव" : "Experience"}:</strong>{" "}
-              {job.experienceLevel === "fresher"
-                ? (locale === "hi" ? "फ्रेशर" : "Fresher")
-                : `${job.experienceMin || 0}${job.experienceMax ? `–${job.experienceMax}` : "+"} years`}
-            </p>
-            <p><strong>{locale === "hi" ? "रिक्तियाँ" : "Vacancies"}:</strong> {job.vacancies || 1}</p>
-            {job.ageMin || job.ageMax ? (
-              <p><strong>{locale === "hi" ? "आयु सीमा" : "Age limit"}:</strong> {job.ageMin || "—"} – {job.ageMax || "—"}</p>
+            <p><strong>{locale === "hi" ? "साक्षात्कार स्थान" : "Interview location"}:</strong> {location || "—"}</p>
+            {interviewAt ? (
+              <p><strong>{locale === "hi" ? "साक्षात्कार तिथि और समय" : "Interview date & time"}:</strong> {interviewAt}</p>
             ) : null}
-            <p><strong>{locale === "hi" ? "लिंग" : "Gender preference"}:</strong> {genderLabels[String(job.genderPreference || "any")] || "Any"}</p>
-            {job.workingHours ? <p><strong>{locale === "hi" ? "कार्य समय" : "Duty hours"}:</strong> {job.workingHours}</p> : null}
-            {job.applicationDeadline ? (
-              <p><strong>{locale === "hi" ? "अंतिम तिथि" : "Application deadline"}:</strong> {new Date(job.applicationDeadline).toLocaleDateString(locale === "hi" ? "hi-IN" : "en-IN")}</p>
-            ) : null}
+            <p><strong>{locale === "hi" ? "वेतन" : "Salary"}:</strong> {salary}</p>
           </div>
           {descriptionHtml ? (
             <section className="mt-6">

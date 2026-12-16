@@ -13,7 +13,6 @@ import {
   EventRegistration,
   HomepageSection,
   Job,
-  JobApplication,
 } from "@/models";
 import { updateApplicationStatus } from "@/services/applications";
 import { emailEmployerDecision } from "@/services/emails";
@@ -131,22 +130,14 @@ export async function beforeSave(ctx: SaveContext): Promise<string | void> {
     }
 
     case "jobs": {
-      if (flat.trade === "__none__") flat.trade = "";
-      if (flat.experienceLevel === "unspecified") flat.experienceLevel = "";
-      if (flat.salaryMin != null && flat.salaryMax != null && Number(flat.salaryMax) < Number(flat.salaryMin)) {
-        return "Maximum salary cannot be lower than minimum salary.";
-      }
-      if (flat.ageMin != null && flat.ageMax != null && Number(flat.ageMax) < Number(flat.ageMin)) {
-        return "Maximum age cannot be lower than minimum age.";
-      }
-      if (flat.status === "closed") flat.hiringStatus = "closed";
-      if (flat.status === "published" && flat.hiringStatus === "closed") flat.status = "closed";
-      if (flat.desk) {
-        const desk = await EmployerDesk.findById(flat.desk).select("deskNumber event").lean<Doc>();
-        if (desk) {
-          if (!flat.deskNumber) flat.deskNumber = desk.deskNumber;
-          if (!flat.event && desk.event) flat.event = desk.event;
-        }
+      const trade = String(flat.trade || ctx.before?.trade || "").trim();
+      if (!trade) return "Enter the trade or job category.";
+      flat.trade = trade;
+      flat["title.en"] = trade;
+      flat["title.hi"] = trade;
+      if (mode === "create") {
+        flat.status = "published";
+        flat.hiringStatus = "open";
       }
       break;
     }
@@ -199,10 +190,9 @@ export async function afterSave(ctx: SaveContext & { doc: Doc }) {
       // keep desk <-> job links consistent
       await EmployerDesk.updateMany({ jobs: id, _id: { $ne: doc.desk ?? null } }, { $pull: { jobs: id } });
       if (doc.desk) {
-        await EmployerDesk.updateOne(
-          { _id: doc.desk },
-          { $addToSet: { jobs: id, companies: doc.company } }
-        );
+        const update: Record<string, unknown> = { $addToSet: { jobs: id } };
+        if (doc.company) (update.$addToSet as Record<string, unknown>).companies = doc.company;
+        await EmployerDesk.updateOne({ _id: doc.desk }, update);
       }
       await recomputeEventCounts(doc.event);
       if (ctx.before?.event && String(ctx.before.event) !== String(doc.event)) {
@@ -271,11 +261,6 @@ export async function beforeDelete(config: ResourceConfig, id: string): Promise<
     case "events": {
       const regs = await EventRegistration.countDocuments({ event: id });
       if (regs) return `This event has ${regs} registration(s). Mark it as cancelled instead of deleting it.`;
-      break;
-    }
-    case "jobs": {
-      const apps = await JobApplication.countDocuments({ job: id });
-      if (apps) return `This job has ${apps} application(s). Archive it instead of deleting.`;
       break;
     }
     case "gallery": {

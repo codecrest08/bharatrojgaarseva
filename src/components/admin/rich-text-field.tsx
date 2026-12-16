@@ -16,10 +16,12 @@ export function RichTextField({
   name,
   value,
   disabled,
+  required,
 }: {
   name: string;
   value: string;
   disabled: boolean;
+  required?: boolean;
 }) {
   const [html, setHtml] = React.useState(value);
   const editorRef = React.useRef<HTMLDivElement>(null);
@@ -56,6 +58,7 @@ export function RichTextField({
         role="textbox"
         aria-label={name.replace(/\./g, " ")}
         aria-multiline="true"
+        aria-required={required}
         className="min-h-36 space-y-2 px-3 py-3 text-sm focus:outline-none"
         dangerouslySetInnerHTML={{ __html: value }}
         onInput={(event) => setHtml(event.currentTarget.innerHTML)}

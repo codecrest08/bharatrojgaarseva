@@ -12,6 +12,7 @@ declare module "next-auth" {
 
   interface User {
     role?: AdminRole;
+    passwordChangedAt?: number | null;
   }
 }
 
@@ -19,6 +20,7 @@ declare module "next-auth/jwt" {
   interface JWT {
     id?: string;
     role?: AdminRole;
+    passwordChangedAt?: number | null;
     needsPasswordChange?: boolean;
   }
 }

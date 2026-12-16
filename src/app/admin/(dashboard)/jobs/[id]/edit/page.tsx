@@ -2,9 +2,9 @@ import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/admin/page-header";
 import { ResourceForm } from "@/components/admin/resource-form";
 import { requireAdmin } from "@/lib/admin/auth";
-import { getDocument, loadRefOptions } from "@/lib/admin/query";
+import { getDocument } from "@/lib/admin/query";
 import { documentToFormValues, isObjectId } from "@/lib/admin/resource-utils";
-import { getResource, resources } from "@/lib/admin/resources";
+import { getResource } from "@/lib/admin/resources";
 import { sanitizeHtml } from "@/lib/sanitize";
 import { can } from "@/lib/permissions/roles";
 
@@ -19,10 +19,7 @@ export default async function EditVacancyPage({
 
   const config = getResource("jobs");
   if (!config) notFound();
-  const [document, companies] = await Promise.all([
-    getDocument(config, id),
-    loadRefOptions("companies", resources),
-  ]);
+  const document = await getDocument(config, id);
   if (!document) notFound();
 
   const values = documentToFormValues(config, document);
@@ -37,13 +34,13 @@ export default async function EditVacancyPage({
     <div>
       <PageHeader
         title={title?.en || title?.hi || "Vacancy"}
-        description="Review the public preview and update vacancy information or publication status."
+        description="Update the vacancy details. Changes to a published vacancy appear on the website."
       />
       <ResourceForm
         config={config}
         id={id}
         values={values}
-        refOptions={{ companies }}
+        refOptions={{}}
         canEdit={can(session.user.role, "jobs", "edit")}
       />
     </div>

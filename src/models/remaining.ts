@@ -359,7 +359,7 @@ const PlacementSchema = new Schema(
   {
     candidate: { type: Schema.Types.ObjectId, ref: "Candidate", required: true },
     job: { type: Schema.Types.ObjectId, ref: "Job", required: true },
-    company: { type: Schema.Types.ObjectId, ref: "Company", required: true },
+    company: { type: Schema.Types.ObjectId, ref: "Company" },
     joinedAt: { type: Date },
     salary: { type: Number },
     notes: { type: String, default: "" },

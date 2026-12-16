@@ -14,6 +14,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardCharts } from "@/components/admin/dashboard-charts";
 import { PageHeader } from "@/components/admin/page-header";
 
+export const instant = false;
+
 async function safeCount(fn: () => Promise<number>) {
   try {
     return await fn();

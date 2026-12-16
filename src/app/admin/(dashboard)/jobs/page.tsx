@@ -32,7 +32,7 @@ export default async function AdminJobsPage({
     <div className="space-y-6">
       <PageHeader
         title="Vacancy management"
-        description="Create, update, publish, close, and track public vacancies."
+        description="View published vacancies, update their details, or remove them from the website."
         actionHref={perms.create ? "/admin/jobs/new" : undefined}
         actionLabel="Add vacancy"
       />

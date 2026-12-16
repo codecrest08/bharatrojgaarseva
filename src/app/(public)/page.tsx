@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from "next/link";
 import Image from "next/image";
 import { SITE_CONTACT_PHONE, SITE_CONTACT_TEL, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
+import { JobCard } from "@/components/public/home/job-card";
 import {
   Phone,
   MapPin,
@@ -365,11 +366,63 @@ const CityMonumentCardArt = ({ city }: { city: string }) => {
 
 // --- Main Application Component ---
 
+type HomeVacancy = {
+  _id: string;
+  slug: string;
+  title: { en: string; hi: string };
+  description?: { en?: string; hi?: string };
+  interviewLocation?: string;
+  interviewAt?: string;
+  salary?: string;
+  imageUrl?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  workLocation?: { en: string; hi: string };
+  salaryMin?: number;
+  salaryMax?: number;
+  salaryFrequency?: string;
+  trade?: string;
+  hiringStatus?: string;
+};
+
 export default function App() {
   const [lang, setLang] = useState('HI');
   const [openFaq, setOpenFaq] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [modalInfo, setModalInfo] = useState<{ title: string; desc: string } | null>(null);
+  const [vacancies, setVacancies] = useState<HomeVacancy[]>([]);
+  const [vacanciesLoading, setVacanciesLoading] = useState(true);
+  const [vacanciesError, setVacanciesError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadVacancies() {
+      try {
+        const response = await fetch("/api/jobs?limit=3", { cache: "no-store" });
+        const body = await response.json();
+        if (!response.ok) {
+          throw new Error(body.error || "Could not load published vacancies.");
+        }
+        if (!Array.isArray(body.jobs)) {
+          throw new Error("The vacancy service returned an invalid response.");
+        }
+        if (active) setVacancies(body.jobs);
+      } catch (error) {
+        if (active) {
+          setVacanciesError(error instanceof Error ? error.message : "Could not load published vacancies.");
+        }
+      } finally {
+        if (active) setVacanciesLoading(false);
+      }
+    }
+
+    void loadVacancies();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const openWhatsApp = (message = 'नमस्ते! मुझे भारत रोजगार महोत्सव के बारे में जानकारी चाहिए।') => {
     const url = `https://wa.me/918527595775?text=${encodeURIComponent(message)}`;
@@ -456,57 +509,6 @@ export default function App() {
     { name: 'ICS Foods', brand: 'ics-foods' },
     { name: 'DMart', brand: 'dmart' },
     { name: 'Tata Electronics', brand: 'tata-electronics' }
-  ];
-
-  const employerJobs = [
-    {
-      company: 'Tata Motors',
-      brand: 'tata-motors',
-      role: 'Trainee / Operator / Technician',
-      location: 'Lucknow, Sanand, Pune',
-      salary: '₹18,000 – ₹32,000 / month',
-      eligibility: '10th / 12th / ITI / Diploma'
-    },
-    {
-      company: 'Tata Electronics',
-      brand: 'tata-electronics',
-      role: 'Production / Assembly / Testing',
-      location: 'Noida / Hosur / Gujarat',
-      salary: '₹20,000 – ₹28,000 / month',
-      eligibility: '12th / ITI / Diploma'
-    },
-    {
-      company: 'Whirlpool',
-      brand: 'whirlpool',
-      role: 'Production / Quality / Technician',
-      location: 'Faridabad / Pune',
-      salary: '₹18,000 – ₹30,000 / month',
-      eligibility: '12th / ITI / Diploma'
-    },
-    {
-      company: 'ZF Rane',
-      brand: 'zf-rane',
-      role: 'Operator / Fitter / Maintenance',
-      location: 'Noida / Chennai',
-      salary: '₹18,000 – ₹29,000 / month',
-      eligibility: '10th / 12th / ITI'
-    },
-    {
-      company: 'Airtel',
-      brand: 'airtel',
-      role: 'Customer Support / Field Sales',
-      location: 'Pan India (Multiple Cities)',
-      salary: '₹18,000 – ₹35,000 / month',
-      eligibility: '12th / Graduate'
-    },
-    {
-      company: 'SBI Card',
-      brand: 'sbi-card',
-      role: 'Sales Executive / Relationship Officer',
-      location: 'Major Cities (UP & India)',
-      salary: '₹20,000 – ₹40,000 / month + incentives',
-      eligibility: '12th / Graduate'
-    }
   ];
 
   const b2bPartners = [
@@ -1175,89 +1177,45 @@ export default function App() {
         </div>
       </section>
 
-      {/* 10. EMPLOYER DESKS – JOB OPPORTUNITIES AT THE MAHOTSAV */}
+      {/* 10. VACANCIES */}
       <section id="jobs" className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <div className="flex items-center gap-2">
               <Briefcase className="w-6 h-6 text-amber-600" />
               <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">
-                Employer Desks – Job Opportunities at the Mahotsav
+                Current vacancies
               </h2>
             </div>
             <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
-              भारत रोजगार महोत्सव में शामिल कुछ प्रमुख कंपनियों द्वारा उपलब्ध अवसर (उदाहरण)
+              Browse the latest interview opportunities published by our team.
             </p>
           </div>
-
-          <button
-            onClick={() => openWhatsApp('नमस्ते! मुझे भारत रोजगार महोत्सव में उपलब्ध सभी नौकरियों की सूची चाहिए।')}
-            className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
+          <Link
+            href="/jobs"
+            className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1"
           >
-            View All Opportunities <ArrowRight className="w-4 h-4" />
-          </button>
+            View all vacancies <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {employerJobs.map((job, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between"
-            >
-              <div>
-                {/* Header: Logo + Company Name + Hiring Pill */}
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div className="w-16 h-11 rounded-lg border border-slate-100 bg-slate-50/70 flex items-center justify-center px-1.5">
-                      <CompanyBrandBadge brand={job.brand} />
-                    </div>
-                    <h3 className="text-base font-black text-[#0F172A]">{job.company}</h3>
-                  </div>
-
-                  <span className="bg-green-100 text-[#15803D] text-xs font-extrabold px-2.5 py-0.5 rounded-full">
-                    Hiring
-                  </span>
-                </div>
-
-                {/* Job Specs List */}
-                <div className="space-y-2 mt-3 text-xs">
-                  <div className="flex items-start gap-2">
-                    <span className="text-slate-400 w-4">👤</span>
-                    <span className="text-slate-500 font-semibold w-16 shrink-0">Role</span>
-                    <span className="text-slate-800 font-bold">: {job.role}</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="text-orange-500 w-4">📍</span>
-                    <span className="text-slate-500 font-semibold w-16 shrink-0">Location</span>
-                    <span className="text-slate-800 font-bold">: {job.location}</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="text-amber-600 w-4">💰</span>
-                    <span className="text-slate-500 font-semibold w-16 shrink-0">Salary</span>
-                    <span className="text-slate-900 font-extrabold">: {job.salary}</span>
-                  </div>
-                  <div className="flex items-start gap-2">
-                    <span className="text-blue-600 w-4">🎓</span>
-                    <span className="text-slate-500 font-semibold w-16 shrink-0">Eligibility</span>
-                    <span className="text-slate-800 font-bold">: {job.eligibility}</span>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() =>
-                  setModalInfo({
-                    title: `${job.company} – Job Details`,
-                    desc: `पद (Role): ${job.role} | स्थान: ${job.location} | वेतन: ${job.salary} | योग्यता: ${job.eligibility}। सीधे आवेदन करने के लिए WhatsApp पर कंपनी का नाम लिखकर भेजें।`
-                  })
-                }
-                className="mt-4 w-full bg-[#FFF7ED] hover:bg-orange-100 text-[#C2410C] border border-orange-200 font-bold py-2 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
-              >
-                <span>View Full Details</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          ))}
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {vacanciesLoading ? (
+            <p className="col-span-full rounded-xl border bg-white p-6 text-center text-sm text-slate-600">
+              Loading published vacancies…
+            </p>
+          ) : vacanciesError ? (
+            <p className="col-span-full rounded-xl border border-red-200 bg-white p-6 text-center text-sm text-red-700" role="alert">
+              {vacanciesError}
+            </p>
+          ) : vacancies.length ? (
+            vacancies.map((job) => (
+              <JobCard key={job._id} locale={lang === "HI" ? "hi" : "en"} job={job} />
+            ))
+          ) : (
+            <p className="col-span-full rounded-xl border border-dashed bg-white p-8 text-center text-sm text-slate-600">
+              No vacancies have been published yet. Please check back soon.
+            </p>
+          )}
         </div>
       </section>
 

@@ -63,6 +63,9 @@ export async function saveResource(
   try {
     const session = await requireAdminAction(config.module, mode === "create" ? "create" : "edit");
     if (mode === "create" && config.canCreate === false) return { ok: false, error: "Creating is not allowed here." };
+    if (config.key === "jobs" && mode === "create") {
+      await requireAdminAction(config.module, "publish");
+    }
     await connectDB();
     const model = getModel(config);
 

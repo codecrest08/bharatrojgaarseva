@@ -136,7 +136,7 @@ function renderField(
 
   switch (field.type) {
     case "richtext":
-      control = <RichTextField name={field.name} value={String(dv ?? "")} disabled={disabled} />;
+      control = <RichTextField name={field.name} value={String(dv ?? "")} disabled={disabled} required={field.required} />;
       break;
     case "textarea":
       control = (
@@ -146,6 +146,7 @@ function renderField(
           defaultValue={String(dv ?? "")}
           rows={4}
           placeholder={field.placeholder}
+          required={field.required}
           aria-invalid={Boolean(error)}
         />
       );
@@ -177,7 +178,7 @@ function renderField(
       break;
     case "select":
       control = (
-        <select id={field.name} name={field.name} defaultValue={String(dv ?? "")} className={selectClass}>
+        <select id={field.name} name={field.name} defaultValue={String(dv ?? "")} required={field.required} className={selectClass}>
           {!field.required ? <option value="">— Not set —</option> : null}
           {(field.options || []).map((o) => (
             <option key={o.value} value={o.value}>
@@ -246,6 +247,7 @@ function renderField(
           step={field.type === "number" ? "any" : undefined}
           defaultValue={String(dv ?? "")}
           placeholder={field.placeholder}
+          required={field.required}
           aria-invalid={Boolean(error)}
           maxLength={field.type === "number" ? undefined : 500}
         />
@@ -333,7 +335,11 @@ export function ResourceForm({
         {canEdit ? (
           <Button type="submit" disabled={pending}>
             {pending ? <Loader2 className="animate-spin" /> : <Save />}
-            {mode === "create" ? `Create ${config.singular.toLowerCase()}` : "Save changes"}
+            {mode === "create"
+              ? config.key === "jobs"
+                ? "Publish vacancy"
+                : `Create ${config.singular.toLowerCase()}`
+              : "Save changes"}
           </Button>
         ) : (
           <span className="text-sm text-muted-foreground">You have view-only access.</span>
