@@ -18,8 +18,10 @@ async function main() {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configuredEmail)) {
     throw new Error("ADMIN_EMAIL must be a valid email address.");
   }
-  if (password.length < 6) {
-    throw new Error("ADMIN_PASSWORD must be at least 6 characters.");
+  const minimumPasswordLength =
+    process.env.NODE_ENV === "production" ? 12 : process.env.NODE_ENV === "development" ? 4 : 6;
+  if (password.length < minimumPasswordLength) {
+    throw new Error(`ADMIN_PASSWORD must be at least ${minimumPasswordLength} characters.`);
   }
 
   const email = configuredEmail.toLowerCase();
