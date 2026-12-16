@@ -6,8 +6,6 @@ import { can } from "@/lib/permissions/roles";
 import { getPrivateMediaUrl } from "@/lib/storage/storage-service";
 import { logActivity } from "@/services/activity";
 
-export const runtime = "nodejs";
-
 /**
  * Authenticated access to private files (e.g. candidate resumes). Issues a short-lived
  * signed URL from the owning provider and redirects to it.

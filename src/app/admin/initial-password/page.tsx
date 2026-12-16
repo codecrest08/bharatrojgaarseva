@@ -1,9 +1,27 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { ChangePasswordForm } from "@/components/admin/change-password-form";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default async function InitialPasswordPage() {
+export default function InitialPasswordPage() {
+  return (
+    <Suspense
+      fallback={
+        <main
+          className="flex min-h-screen items-center justify-center bg-stone"
+          role="status"
+        >
+          Loading account security…
+        </main>
+      }
+    >
+      <InitialPasswordContent />
+    </Suspense>
+  );
+}
+
+async function InitialPasswordContent() {
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/admin/login");

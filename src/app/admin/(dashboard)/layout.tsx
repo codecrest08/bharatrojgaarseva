@@ -1,9 +1,28 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { AdminSidebar } from "@/components/admin/sidebar";
 import { AdminHeader } from "@/components/admin/admin-header";
 
-export default async function AdminDashboardLayout({
+export default function AdminDashboardLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-stone" role="status">
+          Loading admin panel…
+        </div>
+      }
+    >
+      <AuthenticatedAdminLayout>{children}</AuthenticatedAdminLayout>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedAdminLayout({
   children,
 }: {
   children: React.ReactNode;

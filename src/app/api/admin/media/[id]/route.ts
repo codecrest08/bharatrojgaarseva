@@ -7,8 +7,6 @@ import { countMediaReferences } from "@/lib/storage/references";
 import { deleteMedia } from "@/lib/storage/storage-service";
 import { logActivity } from "@/services/activity";
 
-export const runtime = "nodejs";
-
 type Ctx = { params: Promise<{ id: string }> };
 
 export async function GET(request: NextRequest, ctx: Ctx) {

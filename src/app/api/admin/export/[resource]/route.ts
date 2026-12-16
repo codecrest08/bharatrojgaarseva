@@ -6,7 +6,6 @@ import { getResource, type FieldDef } from "@/lib/admin/resources";
 import { allFields, getPath, safeCell } from "@/lib/admin/resource-utils";
 import { logActivity } from "@/services/activity";
 
-export const runtime = "nodejs";
 export const maxDuration = 60;
 
 function plain(value: unknown): string | number | boolean {

@@ -6,8 +6,6 @@ import { MediaAsset } from "@/models";
 import { uploadMedia } from "@/lib/storage/storage-service";
 import { logActivity } from "@/services/activity";
 
-export const runtime = "nodejs";
-
 const SORTS: Record<string, Record<string, 1 | -1>> = {
   newest: { createdAt: -1 },
   oldest: { createdAt: 1 },
