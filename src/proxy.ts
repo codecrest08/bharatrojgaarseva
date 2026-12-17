@@ -22,9 +22,18 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
+  const forwardedProtocol = request.headers
+    .get("x-forwarded-proto")
+    ?.split(",")[0]
+    .trim()
+    .replace(/:$/, "");
+  const secureCookie =
+    (forwardedProtocol || request.nextUrl.protocol.replace(/:$/, "")) === "https";
+
   const token = await getToken({
     req: request,
     secret: process.env.AUTH_SECRET || process.env.JWT_SECRET,
+    secureCookie,
   });
 
   if (!token?.id && !isPublicAdmin) {
