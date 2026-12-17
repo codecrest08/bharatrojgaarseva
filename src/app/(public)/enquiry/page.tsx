@@ -1,4 +1,5 @@
 import { EnquiryForm } from "@/components/public/home/enquiry-form";
+import { EnquiryPageViewTracker } from "@/components/public/enquiry-page-view-tracker";
 import { io } from "next/cache";
 
 export const metadata = {
@@ -9,5 +10,10 @@ export const metadata = {
 export default async function EnquiryPage() {
   await io();
   const today = new Date().toISOString().slice(0, 10);
-  return <EnquiryForm today={today} />;
+  return (
+    <>
+      <EnquiryPageViewTracker />
+      <EnquiryForm today={today} />
+    </>
+  );
 }

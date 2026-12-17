@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/admin/auth";
+import { can } from "@/lib/permissions/roles";
 import { connectDB } from "@/lib/db/mongoose";
 import {
   Candidate,
@@ -13,6 +14,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardCharts } from "@/components/admin/dashboard-charts";
 import { PageHeader } from "@/components/admin/page-header";
+import { EnquiryPageAnalytics } from "@/components/admin/enquiry-page-analytics";
 
 export const instant = false;
 
@@ -25,7 +27,7 @@ async function safeCount(fn: () => Promise<number>) {
 }
 
 export default async function AdminDashboardPage() {
-  await requireAdmin("dashboard", "view");
+  const session = await requireAdmin("dashboard", "view");
 
   let counts = {
     candidates: 0,
@@ -159,6 +161,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <DashboardCharts barData={barData} lineData={lineData} />
+      {can(session.user.role, "enquiries", "view") ? <EnquiryPageAnalytics /> : null}
     </div>
   );
 }

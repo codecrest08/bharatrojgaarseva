@@ -9,4 +9,5 @@ export * from "./Job";
 export * from "./EmployerDesk";
 export * from "./Candidate";
 export * from "./JobApplication";
+export * from "./EnquiryPageView";
 export * from "./remaining";
