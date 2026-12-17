@@ -74,7 +74,48 @@ export async function POST(request: NextRequest) {
     return json({ item: JSON.parse(JSON.stringify(asset)) }, 201);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Upload failed";
-    const known = /Unsupported|too large|empty|does not match|not configured/i.test(message);
-    return json({ error: known ? message : "Upload failed. Check storage settings." }, known ? 400 : 500);
+    const errorCode =
+      typeof error === "object" && error !== null && "code" in error
+        ? (error as { code?: number }).code
+        : undefined;
+    const errorName = error instanceof Error ? error.name : "UnknownError";
+    const safeMessage = message
+      .replace(/mongodb(?:\+srv)?:\/\/[^\s"'<>]+/gi, "[MongoDB URI redacted]")
+      .slice(0, 500);
+    console.error("Admin media upload failed", {
+      errorName,
+      errorCode,
+      message: safeMessage,
+    });
+
+    if (errorCode === 13 || /not authorized|insufficient privileges/i.test(message)) {
+      return json({ error: "The database account does not have permission to save media assets." }, 500);
+    }
+    if (errorCode === 18 || /authentication failed/i.test(message)) {
+      return json({ error: "The database rejected its credentials. Check the production MONGODB_URI." }, 500);
+    }
+    if (/Cloudinary is not configured/i.test(message)) {
+      return json({ error: "Cloudinary is not configured on the server." }, 500);
+    }
+    if (/invalid signature|invalid api.?key|authentication|unauthorized/i.test(message)) {
+      return json(
+        { error: "Cloudinary rejected the upload. Verify the production Cloudinary credentials." },
+        502
+      );
+    }
+    if (/Unsupported|too large|empty|does not match|not configured/i.test(message)) {
+      return json({ error: message }, 400);
+    }
+    if (
+      /MongoServerSelectionError|MongoNetworkError|MongooseServerSelectionError|ECONN|ETIMEDOUT|ENOTFOUND|timeout|network/i.test(
+        `${errorName} ${message}`
+      )
+    ) {
+      return json(
+        { error: "Could not connect to MongoDB or the image storage service. Check production network and storage configuration." },
+        502
+      );
+    }
+    return json({ error: "Image upload failed. Diagnostic details were logged on the server." }, 500);
   }
 }

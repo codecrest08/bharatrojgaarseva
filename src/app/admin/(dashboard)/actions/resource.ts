@@ -23,7 +23,11 @@ import { deleteMedia } from "@/lib/storage/storage-service";
 
 type Doc = Record<string, unknown>;
 
-function describeError(error: unknown, config: ResourceConfig): ActionState {
+function describeError(
+  error: unknown,
+  config: ResourceConfig,
+  operation = "save"
+): ActionState {
   const e = error as {
     name?: string;
     code?: number;
@@ -31,6 +35,7 @@ function describeError(error: unknown, config: ResourceConfig): ActionState {
     errors?: Record<string, { message?: string }>;
     message?: string;
   };
+  const message = e?.message || (typeof error === "string" ? error : "Unknown error");
   if (e?.message === "Forbidden" || e?.message === "Unauthorized") {
     return { ok: false, error: "You do not have permission to do that." };
   }
@@ -44,7 +49,45 @@ function describeError(error: unknown, config: ResourceConfig): ActionState {
     return { ok: false, error: "Please fix the highlighted fields.", fieldErrors };
   }
   if (e?.name === "CastError") return { ok: false, error: "One of the values has an invalid format." };
-  return { ok: false, error: "Something went wrong. Please try again." };
+
+  const safeMessage = message
+    .replace(/mongodb(?:\+srv)?:\/\/[^\s"'<>]+/gi, "[MongoDB URI redacted]")
+    .slice(0, 500);
+  console.error("Admin resource operation failed", {
+    resource: config.key,
+    operation,
+    errorName: e?.name || "UnknownError",
+    errorCode: e?.code,
+    message: safeMessage,
+  });
+
+  if (/MongoParseError|invalid connection string|URI malformed/i.test(message)) {
+    return { ok: false, error: "The server's MONGODB_URI is invalid. Check the production database configuration." };
+  }
+  if (/MONGODB_URI is not configured/i.test(message)) {
+    return { ok: false, error: "The server is missing its MONGODB_URI configuration." };
+  }
+  if (e?.code === 18 || /authentication failed/i.test(message)) {
+    return { ok: false, error: "The database rejected its credentials. Check the production MONGODB_URI." };
+  }
+  if (e?.code === 13 || /not authorized|insufficient privileges/i.test(message)) {
+    return { ok: false, error: "The database account does not have permission to write this record." };
+  }
+  if (
+    /MongoServerSelectionError|MongoNetworkError|MongoNetworkTimeoutError|MongoNotConnectedError|MongooseServerSelectionError|ECONNREFUSED|ECONNRESET|ENOTFOUND|EHOSTUNREACH|EAI_AGAIN|ETIMEDOUT|buffering timed out|could not connect/i.test(
+      `${e?.name || ""} ${message}`
+    )
+  ) {
+    return {
+      ok: false,
+      error: "The server could not connect to MongoDB. Check MONGODB_URI and the database network allowlist.",
+    };
+  }
+
+  return {
+    ok: false,
+    error: `Could not complete the ${config.singular.toLowerCase()} operation. Diagnostic details were logged on the server.`,
+  };
 }
 
 function touchPublic() {
@@ -171,7 +214,7 @@ export async function saveResource(
     revalidatePath(`/admin/${config.key}`);
     return { ok: true, message: `${config.singular} ${mode === "create" ? "created" : "saved"}` };
   } catch (error) {
-    return describeError(error, config);
+    return describeError(error, config, mode);
   }
 }
 
@@ -219,7 +262,7 @@ export async function deleteResource(key: string, id: string): Promise<ActionSta
     touchPublic();
     return { ok: true, message: `${config.singular} deleted.${imageCleanupNote}` };
   } catch (error) {
-    return describeError(error, config);
+    return describeError(error, config, "delete");
   }
 }
 
@@ -258,7 +301,7 @@ export async function duplicateResource(key: string, id: string): Promise<Action
     touchPublic();
     return { ok: true, message: `${config.singular} duplicated as a draft` };
   } catch (error) {
-    return describeError(error, config);
+    return describeError(error, config, "duplicate");
   }
 }
 
@@ -282,7 +325,7 @@ export async function rowAction(key: string, id: string, action: string): Promis
     }
     return result;
   } catch (error) {
-    return describeError(error, config);
+    return describeError(error, config, `row action: ${action}`);
   }
 }
 
@@ -368,6 +411,6 @@ export async function bulkAction(key: string, action: BulkAction, ids: string[])
     touchPublic();
     return { ok: true, message: `${done} updated` };
   } catch (error) {
-    return describeError(error, config);
+    return describeError(error, config, `bulk action: ${action}`);
   }
 }

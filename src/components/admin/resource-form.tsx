@@ -309,11 +309,17 @@ export function ResourceForm({
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
         const isStaleAction = /Failed to find Server Action|Failed to find Server Reference/i.test(message);
+        const isNetworkError = /Failed to fetch|NetworkError|Network request failed|Load failed/i.test(message);
+        const resourceName = config.singular.toLowerCase();
+        let errorMessage = `The ${resourceName} save request did not complete. Refresh and retry; if it repeats, check the production server logs.`;
+        if (isStaleAction) {
+          errorMessage = "This page is from an older deployment. Refresh to load the latest version, then try saving again.";
+        } else if (isNetworkError) {
+          errorMessage = `Could not reach the server to save this ${resourceName}. Check your connection and try again.`;
+        }
         setState({
           ok: false,
-          error: isStaleAction
-            ? "This page is from an older deployment. Refresh to load the latest version, then try saving again."
-            : "Something went wrong. Please try again.",
+          error: errorMessage,
         });
       }
     });
