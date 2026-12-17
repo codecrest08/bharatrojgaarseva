@@ -541,13 +541,6 @@ export default function App() {
 
           {/* Right Action Controls */}
           <div className="hidden sm:flex items-center gap-2.5">
-            <button
-              onClick={() => setModalInfo({ title: 'Admin Login', desc: 'भारत रोजगार सेवा एडमिन डैशबोर्ड केवल अधिकृत अधिकारियों के लिए है।' })}
-              className="inline-flex items-center gap-1.5 bg-[#EEF2FF] hover:bg-indigo-100 text-[#3730A3] border border-indigo-200 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer"
-            >
-              <Lock className="w-3.5 h-3.5" /> Admin Login
-            </button>
-
             <div className="flex items-center bg-slate-100 rounded-lg p-0.5 border border-slate-200 text-xs font-bold">
               <button
                 onClick={() => setLang('EN')}
