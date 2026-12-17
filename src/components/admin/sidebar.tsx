@@ -33,7 +33,7 @@ export function AdminSidebar({ role }: { role?: AdminRole }) {
   return (
     <aside
       className={cn(
-        "admin-sidebar sticky top-0 flex h-screen flex-col border-r border-border bg-white transition-all duration-200",
+        "admin-sidebar sticky top-0 flex h-screen flex-col bg-white transition-all duration-200",
         collapsed ? "w-[72px]" : "w-64"
       )}
     >
