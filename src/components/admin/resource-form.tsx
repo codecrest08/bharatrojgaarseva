@@ -306,8 +306,15 @@ export function ResourceForm({
     startTransition(async () => {
       try {
         setState(await saveResource(config.key, id, {}, formData));
-      } catch {
-        setState({ ok: false, error: "Something went wrong. Please try again." });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        const isStaleAction = /Failed to find Server Action|Failed to find Server Reference/i.test(message);
+        setState({
+          ok: false,
+          error: isStaleAction
+            ? "This page is from an older deployment. Refresh to load the latest version, then try saving again."
+            : "Something went wrong. Please try again.",
+        });
       }
     });
   };

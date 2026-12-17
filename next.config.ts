@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  deploymentId:
+    process.env.VERCEL_DEPLOYMENT_ID ||
+    process.env.DEPLOYMENT_VERSION ||
+    undefined,
   experimental: {
     agentFeedback: true,
     cpus: 2,

@@ -95,11 +95,7 @@ export async function saveResource(
         return { ok: false, error: "Choose whether to save this event as a draft or publish it." };
       }
       flat.status = eventStatus;
-      const publicStatuses = new Set(["published", "upcoming", "ongoing"]);
-      if (
-        publicStatuses.has(eventStatus) &&
-        !publicStatuses.has(String(before?.status || ""))
-      ) {
+      if (eventStatus === "published" && before?.status !== "published") {
         flat.publishedAt = new Date();
       }
     }

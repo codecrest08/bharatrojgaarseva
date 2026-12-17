@@ -917,13 +917,6 @@ export default function App() {
             </h2>
           </div>
 
-          <Link
-            href="/events"
-            className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1"
-          >
-            {lang === "HI" ? "सभी कार्यक्रम देखें" : "View All Events"}
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
