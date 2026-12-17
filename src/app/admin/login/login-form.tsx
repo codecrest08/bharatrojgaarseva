@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,8 +12,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 export function AdminLoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/admin/dashboard";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,7 +30,6 @@ export function AdminLoginForm() {
         email: email.trim().toLowerCase(),
         password,
         redirect: false,
-        callbackUrl,
       });
 
       if (!result || !result.ok || result.error) {
@@ -55,7 +52,7 @@ export function AdminLoginForm() {
 
       setLoading(false);
       setPassword("");
-      router.push(callbackUrl);
+      router.replace("/admin/dashboard");
       router.refresh();
     } catch {
       setError("Something went wrong. If you tried too many times, wait a minute and retry.");

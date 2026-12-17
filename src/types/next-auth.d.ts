@@ -13,6 +13,7 @@ declare module "next-auth" {
   interface User {
     role?: AdminRole;
     passwordChangedAt?: number | null;
+    authSource?: "environment";
   }
 }
 
@@ -22,5 +23,6 @@ declare module "next-auth/jwt" {
     role?: AdminRole;
     passwordChangedAt?: number | null;
     needsPasswordChange?: boolean;
+    authSource?: "environment";
   }
 }

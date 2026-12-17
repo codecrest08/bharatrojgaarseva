@@ -28,9 +28,7 @@ export async function proxy(request: NextRequest) {
   });
 
   if (!token?.id && !isPublicAdmin) {
-    const url = new URL("/admin/login", request.url);
-    url.searchParams.set("callbackUrl", pathname);
-    return NextResponse.redirect(url);
+    return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
   if (token?.id && token.needsPasswordChange && pathname !== "/admin/initial-password") {
