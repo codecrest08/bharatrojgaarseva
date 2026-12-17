@@ -5,21 +5,35 @@ import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { adminNavItems } from "@/lib/admin/nav";
-import { can, type ModuleKey } from "@/lib/permissions/roles";
+import { can } from "@/lib/permissions/roles";
 import type { AdminRole } from "@/types";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+const sidebarNavOrder = [
+  "/admin/dashboard",
+  "/admin/homepage",
+  "/admin/banners",
+  "/admin/events",
+  "/admin/jobs",
+  "/admin/applications",
+  "/admin/gallery",
+  "/admin/enquiries",
+];
 
 export function AdminSidebar({ role }: { role?: AdminRole }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
 
-  const items = adminNavItems.filter((item) => can(role, item.module as ModuleKey, "view"));
+  const items = sidebarNavOrder.flatMap((href) => {
+    const item = adminNavItems.find((candidate) => candidate.href === href);
+    return item && can(role, item.module, "view") ? [item] : [];
+  });
 
   return (
     <aside
       className={cn(
-        "sticky top-0 flex h-screen flex-col border-r border-border bg-white transition-all duration-200",
+        "admin-sidebar sticky top-0 flex h-screen flex-col border-r border-border bg-white transition-all duration-200",
         collapsed ? "w-[72px]" : "w-64"
       )}
     >

@@ -133,6 +133,14 @@ export function parseResourceForm(
     if (value === undefined) continue;
     if (mode === "create" && (value === null || value === "")) continue;
     flat[field.name] = value;
+    if (field.assetPath) {
+      const assetId = text(formData, field.assetPath);
+      if (assetId && !isObjectId(assetId)) {
+        errors[field.assetPath] = "Select a valid media-library image.";
+      } else {
+        flat[field.assetPath] = assetId || null;
+      }
+    }
   }
   return { flat, errors };
 }

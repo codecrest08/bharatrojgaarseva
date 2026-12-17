@@ -36,11 +36,13 @@ export type EventStatus =
   | "cancelled";
 
 export type ApplicationStatus =
+  | "pending"
   | "submitted"
   | "under_review"
   | "shortlisted"
   | "interview_scheduled"
   | "interviewed"
+  | "approved"
   | "selected"
   | "rejected"
   | "joined"

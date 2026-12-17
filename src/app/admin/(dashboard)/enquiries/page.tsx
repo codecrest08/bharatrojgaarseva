@@ -7,9 +7,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { escapeRegex } from "@/lib/admin/resource-utils";
 
-const statuses = ["new", "contacted", "in_progress", "approved", "rejected", "resolved"] as const;
+const statuses = ["new", "pending", "contacted", "in_progress", "approved", "rejected", "resolved"] as const;
 const statusLabels: Record<string, string> = {
   new: "New",
+  pending: "Pending",
   contacted: "Contacted",
   in_progress: "In Progress",
   approved: "Approved",

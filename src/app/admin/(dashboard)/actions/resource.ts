@@ -19,6 +19,7 @@ import { getPath, isObjectId, type ActionState } from "@/lib/admin/resource-util
 import { logActivity } from "@/services/activity";
 import { getClientIp } from "@/lib/request";
 import { slugify } from "@/lib/utils";
+import { deleteMedia } from "@/lib/storage/storage-service";
 
 type Doc = Record<string, unknown>;
 
@@ -79,8 +80,28 @@ export async function saveResource(
     }
     const flat = parsed.flat;
 
+    if (config.key === "events") {
+      if (mode === "create") {
+        const location = String(flat["venue.address.en"] || "").trim();
+        flat["title.en"] = `Employment event - ${location}`;
+        flat["title.hi"] = `Employment event - ${location}`;
+      }
+      const eventStatus = String(formData.get("eventStatus") || "");
+      if (eventStatus !== "draft" && eventStatus !== "published") {
+        return { ok: false, error: "Choose whether to save this event as a draft or publish it." };
+      }
+      flat.status = eventStatus;
+    }
+
     // publishing requires the publish permission
-    if (config.statusField && config.statusValues?.published) {
+    if (config.key === "events" && config.statusField) {
+      const next = flat[config.statusField];
+      const prev = before ? before[config.statusField] : undefined;
+      const publicStatuses = new Set(["published", "upcoming", "ongoing"]);
+      if (publicStatuses.has(String(next)) !== publicStatuses.has(String(prev))) {
+        await requireAdminAction(config.module, "publish");
+      }
+    } else if (config.statusField && config.statusValues?.published) {
       const next = flat[config.statusField];
       const prev = before ? before[config.statusField] : undefined;
       if (next === config.statusValues.published && prev !== next) {
@@ -159,12 +180,28 @@ export async function deleteResource(key: string, id: string): Promise<ActionSta
     const blocked = await beforeDelete(config, id);
     if (blocked) return { ok: false, error: blocked };
     const model = getModel(config);
-    if (config.softDelete) {
+    const eventImageAsset = config.key === "events" ? String(before.bannerAsset || "") : "";
+    if (config.key === "events") {
+      await model.deleteOne({ _id: id });
+    } else if (config.softDelete) {
       await model.updateOne({ _id: id }, { $set: { isDeleted: true, deletedAt: new Date() } });
     } else {
       await model.deleteOne({ _id: id });
     }
     await afterDelete(config, id, before);
+    let imageCleanupNote = "";
+    if (eventImageAsset && isObjectId(eventImageAsset)) {
+      try {
+        await deleteMedia(eventImageAsset);
+      } catch (cleanupError) {
+        if (cleanupError instanceof Error && cleanupError.message.startsWith("This file is used in ")) {
+          imageCleanupNote = " The image was kept because it is still referenced elsewhere.";
+        } else {
+          console.error("Event deleted, but image cleanup failed:", cleanupError);
+          imageCleanupNote = " The event was deleted, but its image could not be removed; review the media library.";
+        }
+      }
+    }
     await logActivity({
       adminId: session.user.id,
       action: "delete",
@@ -173,7 +210,7 @@ export async function deleteResource(key: string, id: string): Promise<ActionSta
       ip: await getClientIp(),
     });
     touchPublic();
-    return { ok: true, message: `${config.singular} deleted` };
+    return { ok: true, message: `${config.singular} deleted.${imageCleanupNote}` };
   } catch (error) {
     return describeError(error, config);
   }
@@ -259,6 +296,7 @@ export async function bulkAction(key: string, action: BulkAction, ids: string[])
       if (config.canDelete === false) return { ok: false, error: "Not allowed" };
       session = await requireAdminAction(config.module, "delete");
       const skipped: string[] = [];
+      const cleanupWarnings = new Set<string>();
       for (const id of valid) {
         const before = await getDocument(config, id);
         if (!before) continue;
@@ -267,10 +305,24 @@ export async function bulkAction(key: string, action: BulkAction, ids: string[])
           skipped.push(blocked);
           continue;
         }
-        if (config.softDelete) {
+        if (config.key === "events") {
+          await model.deleteOne({ _id: id });
+        } else if (config.softDelete) {
           await model.updateOne({ _id: id }, { $set: { isDeleted: true, deletedAt: new Date() } });
         } else {
           await model.deleteOne({ _id: id });
+        }
+        if (config.key === "events" && before.bannerAsset && isObjectId(String(before.bannerAsset))) {
+          try {
+            await deleteMedia(String(before.bannerAsset));
+          } catch (cleanupError) {
+            if (cleanupError instanceof Error && cleanupError.message.startsWith("This file is used in ")) {
+              cleanupWarnings.add("Shared images were kept.");
+            } else {
+              console.error("Event deleted, but image cleanup failed:", cleanupError);
+              cleanupWarnings.add("An event image could not be removed; review the media library.");
+            }
+          }
         }
         await afterDelete(config, id, before);
         done++;
@@ -279,7 +331,7 @@ export async function bulkAction(key: string, action: BulkAction, ids: string[])
       touchPublic();
       return {
         ok: done > 0,
-        message: `${done} deleted${skipped.length ? `, ${skipped.length} skipped (in use)` : ""}`,
+        message: `${done} deleted${skipped.length ? `, ${skipped.length} skipped (in use)` : ""}${cleanupWarnings.size ? ` ${[...cleanupWarnings].join(" ")}` : ""}`,
         error: done === 0 ? skipped[0] : undefined,
       };
     }

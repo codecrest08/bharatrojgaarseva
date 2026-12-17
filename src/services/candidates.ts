@@ -30,6 +30,7 @@ export async function registerCandidate(input: CandidateRegistrationInput) {
     preferredEmploymentType: input.preferredEmploymentType || "",
     willingToRelocate: Boolean(input.willingToRelocate),
     selectedEvent: input.selectedEvent || undefined,
+    submissionKey: input.submissionKey,
     consentAccepted: true,
   };
 
@@ -45,18 +46,26 @@ export async function registerCandidate(input: CandidateRegistrationInput) {
   }
   if (!candidate) throw new Error("Registration failed");
 
-  await createNotification({
-    title: "New candidate registration",
-    message: `${candidate.fullName} (${candidate.registrationId}) registered`,
-    href: "/admin/candidates",
-    type: "candidate",
-  });
+  try {
+    await createNotification({
+      title: "New candidate registration",
+      message: `${candidate.fullName} (${candidate.registrationId}) registered`,
+      href: "/admin/candidates",
+      type: "candidate",
+    });
+  } catch (error) {
+    console.error("Candidate registration saved, but notification failed:", error);
+  }
 
-  await emailCandidateRegistration({
-    fullName: candidate.fullName,
-    email: candidate.email,
-    registrationId: candidate.registrationId,
-  });
+  try {
+    await emailCandidateRegistration({
+      fullName: candidate.fullName,
+      email: candidate.email,
+      registrationId: candidate.registrationId,
+    });
+  } catch (error) {
+    console.error("Candidate registration saved, but email notification failed:", error);
+  }
 
   return candidate;
 }

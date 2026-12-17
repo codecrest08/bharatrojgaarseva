@@ -465,10 +465,14 @@ export function DataTable({ config, rows, total, params, perms }: Props) {
                               <Pencil className="mr-2 size-4" /> {perms.edit ? "Edit" : "View"}
                             </Link>
                           </DropdownMenuItem>
-                          {config.previewPattern && original.slug ? (
+                          {config.previewPattern &&
+                          original.slug &&
+                          (config.key !== "events" ||
+                            ["published", "upcoming", "ongoing", "completed"].includes(String(original.status))) ? (
                             <DropdownMenuItem asChild>
                               <a href={config.previewPattern.replace("{slug}", String(original.slug))} target="_blank" rel="noreferrer">
-                                <ExternalLink className="mr-2 size-4" /> Preview
+                                <ExternalLink className="mr-2 size-4" />
+                                {config.key === "events" ? "View event" : "Preview"}
                               </a>
                             </DropdownMenuItem>
                           ) : null}

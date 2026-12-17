@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { AnnouncementBar } from "@/components/public/announcement-bar";
 import { FloatingWhatsApp } from "@/components/public/floating-whatsapp";
 import { SiteFooter } from "@/components/public/site-footer";
@@ -13,6 +14,7 @@ import { PublicChromeVisibility } from "@/components/public/public-chrome-visibi
 import { SITE_CONTACT_PHONE, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
 
 async function PublicChrome({ children }: { children: React.ReactNode }) {
+  await io();
   const { locale, t } = await getDictionary();
 
   let settings = null;

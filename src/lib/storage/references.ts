@@ -27,8 +27,19 @@ export async function countMediaReferences(asset: { _id: unknown; url?: string }
       total += await model.countDocuments({ $or: fields.map((f) => ({ [f]: asset.url })) });
     }
   }
+  const Job = mongoose.models.Job;
+  if (Job) {
+    total += await Job.countDocuments({
+      $or: [
+        { imageAsset: asset._id },
+        ...(asset.url ? [{ imageUrl: asset.url, imageAsset: { $ne: asset._id } }] : []),
+      ],
+    });
+  }
   const Candidate = mongoose.models.Candidate;
   if (Candidate) total += await Candidate.countDocuments({ resumeAsset: asset._id });
+  const Event = mongoose.models.Event;
+  if (Event) total += await Event.countDocuments({ bannerAsset: asset._id });
   const ContactEnquiry = mongoose.models.ContactEnquiry;
   if (ContactEnquiry) {
     total += await ContactEnquiry.countDocuments({

@@ -7,8 +7,14 @@ export const metadata = {
   title: "Candidate Registration",
 };
 
-export default async function RegisterPage() {
+export default async function RegisterPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ job?: string | string[] }>;
+}) {
   const { locale } = await getDictionary();
+  const search = await searchParams;
+  const jobSlug = (Array.isArray(search.job) ? search.job[0] : search.job) || "";
   let events: { _id: string; title: string }[] = [];
   try {
     await connectDB();
@@ -40,7 +46,7 @@ export default async function RegisterPage() {
             : "Fill in your details. Sensitive identity documents are not required."}
         </p>
         <div className="mt-8 rounded-2xl border border-border bg-white p-6 soft-shadow sm:p-8">
-          <CandidateRegisterForm locale={locale} events={events} />
+          <CandidateRegisterForm locale={locale} events={events} jobSlug={jobSlug.slice(0, 160)} />
         </div>
       </div>
     </div>

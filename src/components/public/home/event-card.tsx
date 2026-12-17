@@ -17,7 +17,13 @@ export function EventCard({
     startsAt: Date | string;
     eventType?: string;
     status?: string;
-    venue?: { city?: string; state?: string; name?: { en: string; hi: string } };
+    venue?: {
+      city?: string;
+      state?: string;
+      name?: { en: string; hi: string };
+      address?: { en: string; hi: string };
+    };
+    bannerUrl?: string;
     cityImageUrl?: string;
     companyCount?: number;
     registrationOpen?: boolean;
@@ -27,9 +33,9 @@ export function EventCard({
   return (
     <article className="overflow-hidden rounded-xl border border-border bg-white soft-shadow transition hover:-translate-y-0.5 hover:shadow-md">
       <div className="relative aspect-[16/9] bg-gradient-to-br from-saffron-light to-green/10">
-        {event.cityImageUrl ? (
+        {(event.bannerUrl || event.cityImageUrl) ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={event.cityImageUrl} alt="" className="h-full w-full object-cover" />
+          <img src={event.bannerUrl || event.cityImageUrl} alt="" className="h-full w-full object-cover" />
         ) : null}
         <div className="absolute left-3 top-3 flex gap-2">
           {event.isFeatured ? <Badge variant="saffron">Featured</Badge> : null}
@@ -47,23 +53,15 @@ export function EventCard({
           </p>
           <p className="flex items-center gap-2">
             <MapPin className="h-4 w-4 text-green" />
-            {[pickLocalized(event.venue?.name, locale), event.venue?.city, event.venue?.state]
-              .filter(Boolean)
-              .join(", ") || "—"}
+            {[
+              pickLocalized(event.venue?.name, locale),
+              pickLocalized(event.venue?.address, locale),
+              event.venue?.city,
+              event.venue?.state,
+            ].filter(Boolean).join(", ") || "—"}
           </p>
         </div>
         <div className="flex items-center justify-between gap-3 pt-1">
-          <p className="text-xs text-muted-foreground">
-            {event.companyCount || 0} {locale === "hi" ? "कंपनियाँ" : "companies"}
-            {" · "}
-            {event.registrationOpen
-              ? locale === "hi"
-                ? "पंजीकरण खुला"
-                : "Registration open"
-              : locale === "hi"
-                ? "बंद"
-                : "Closed"}
-          </p>
           <Button asChild size="sm" variant="outline">
             <Link href={`/events/${event.slug}`}>
               {locale === "hi" ? "विवरण" : "View Details"}

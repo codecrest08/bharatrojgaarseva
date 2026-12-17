@@ -13,6 +13,7 @@ const JobSchema = new Schema(
     description: { type: LocalizedStringSchema, default: () => ({ en: "", hi: "" }) },
     responsibilities: { type: LocalizedStringSchema, default: () => ({ en: "", hi: "" }) },
     imageUrl: { type: String, trim: true, default: "" },
+    imageAsset: { type: Schema.Types.ObjectId, ref: "MediaAsset" },
     interviewLocation: { type: String, trim: true, default: "" },
     interviewAt: { type: Date },
     salary: { type: String, trim: true, default: "" },

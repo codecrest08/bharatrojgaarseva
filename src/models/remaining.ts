@@ -189,6 +189,7 @@ const FAQSchema = new Schema(
 
 const ContactEnquirySchema = new Schema(
   {
+    applicationId: { type: String, unique: true, sparse: true, index: true },
     name: { type: String, required: true },
     email: { type: String, default: "" },
     phone: { type: String, default: "" },
@@ -210,9 +211,25 @@ const ContactEnquirySchema = new Schema(
     submissionKey: { type: String, unique: true, sparse: true, select: false },
     status: {
       type: String,
-      enum: ["new", "contacted", "in_progress", "approved", "rejected", "resolved"],
+      enum: ["new", "pending", "contacted", "in_progress", "approved", "rejected", "resolved"],
       default: "new",
       index: true,
+    },
+    approvedAt: { type: Date },
+    approvedBy: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+    rejectedAt: { type: Date },
+    rejectedBy: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+    rejectionReason: { type: String, default: "" },
+    statusHistory: {
+      type: [
+        {
+          status: String,
+          note: String,
+          at: { type: Date, default: Date.now },
+          by: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+        },
+      ],
+      default: [],
     },
     isRead: { type: Boolean, default: false },
     internalNotes: { type: String, default: "" },

@@ -1,7 +1,6 @@
 import { EventCard } from "@/components/public/home/event-card";
-import { connectDB } from "@/lib/db/mongoose";
 import { getDictionary } from "@/lib/i18n/locale";
-import { Event } from "@/models";
+import { listPublicEvents } from "@/services/public-events";
 
 export const metadata = { title: "Events" };
 
@@ -12,20 +11,7 @@ export default async function EventsPage({
 }) {
   const { locale, t } = await getDictionary();
   const { status } = await searchParams;
-  let events: Awaited<ReturnType<typeof Event.find>> = [];
-
-  try {
-    await connectDB();
-    const filter: Record<string, unknown> = { isDeleted: { $ne: true } };
-    if (status === "completed") {
-      filter.status = "completed";
-    } else {
-      filter.status = { $in: ["published", "upcoming", "ongoing"] };
-    }
-    events = await Event.find(filter).sort({ startsAt: status === "completed" ? -1 : 1 }).lean();
-  } catch {
-    events = [];
-  }
+  const events = await listPublicEvents(status === "completed" ? "completed" : "active");
 
   return (
     <div className="bg-stone py-12">

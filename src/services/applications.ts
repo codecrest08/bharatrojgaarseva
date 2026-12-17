@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/mongoose";
 import { generateRegistrationId } from "@/lib/ids";
 import { Candidate, Event, EventRegistration, Job, JobApplication, Placement } from "@/models";
@@ -37,23 +38,60 @@ export async function applyToJob(input: {
     throw new Error("Candidate not found");
   }
 
+  const existingApplication = await JobApplication.findOne({
+    candidate: candidate._id,
+    job: job._id,
+  }).select("_id applicationId").lean();
+  if (existingApplication) {
+    return {
+      id: String(existingApplication._id),
+      applicationId: String(existingApplication.applicationId || `APP-${String(existingApplication._id).slice(-8).toUpperCase()}`),
+      jobTitle: title(job.title),
+      existing: true,
+    };
+  }
+
+  let application;
   try {
-    const application = await JobApplication.create({
+    application = await JobApplication.create({
+      applicationId: generateRegistrationId("APP"),
       candidate: candidate._id,
       job: job._id,
       company: job.company?._id ?? job.company,
       event: job.event,
-      status: "submitted",
-      timeline: [{ status: "submitted", note: "Application submitted", at: new Date() }],
+      status: "pending",
+      timeline: [{ status: "pending", note: "Application submitted", at: new Date() }],
     });
+  } catch (error) {
+    if ((error as { code?: number }).code === 11000) {
+      const existing = await JobApplication.findOne({
+        candidate: candidate._id,
+        job: job._id,
+      }).select("_id applicationId").lean();
+      if (existing) {
+        return {
+          id: String(existing._id),
+          applicationId: String(existing.applicationId || `APP-${String(existing._id).slice(-8).toUpperCase()}`),
+          jobTitle: title(job.title),
+          existing: true,
+        };
+      }
+    }
+    throw error;
+  }
 
-    const jobTitle = title(job.title);
+  const jobTitle = title(job.title);
+  try {
     await createNotification({
       title: "New job application",
       message: `${candidate.fullName} applied for ${jobTitle}`,
       href: "/admin/applications",
       type: "application",
     });
+  } catch (notificationError) {
+    console.error("Job application saved, but notification failed:", notificationError);
+  }
+  try {
     await emailApplicationReceived({
       candidate: {
         fullName: candidate.fullName,
@@ -63,14 +101,16 @@ export async function applyToJob(input: {
       jobTitle,
       companyName: title(job.company?.name),
     });
-
-    return { id: String(application._id), jobTitle };
-  } catch (error) {
-    if ((error as { code?: number }).code === 11000) {
-      throw new Error("You have already applied for this job");
-    }
-    throw error;
+  } catch (emailError) {
+    console.error("Job application saved, but email notification failed:", emailError);
   }
+
+  return {
+    id: String(application._id),
+    applicationId: String(application.applicationId),
+    jobTitle,
+    existing: false,
+  };
 }
 
 export async function registerForEvent(input: { candidateId: string; eventId: string }) {
@@ -150,21 +190,39 @@ export async function updateApplicationStatus(input: {
   application.status = input.status;
   if (input.interviewAt !== undefined) application.interviewAt = input.interviewAt || undefined;
   if (changed) {
+    const now = new Date();
+    const adminId =
+      input.adminId && mongoose.isValidObjectId(input.adminId)
+        ? new mongoose.Types.ObjectId(input.adminId)
+        : undefined;
+    if (input.status === "approved") {
+      application.approvedAt = now;
+      application.approvedBy = adminId;
+    }
+    if (input.status === "rejected") {
+      application.rejectedAt = now;
+      application.rejectedBy = adminId;
+      application.rejectionReason = input.note || "";
+    }
     application.timeline = [
       ...(application.timeline || []),
-      { status: input.status, note: input.note || "", at: new Date(), by: input.adminId },
+      { status: input.status, note: input.note || "", at: now, by: adminId },
     ];
   }
   await application.save();
 
   if (changed && !input.silent) {
-    await emailApplicationStatus({
-      candidate: application.candidate,
-      jobTitle: title(application.job?.title),
-      status: input.status,
-      interviewAt: application.interviewAt,
-      note: input.note,
-    });
+    try {
+      await emailApplicationStatus({
+        candidate: application.candidate,
+        jobTitle: title(application.job?.title),
+        status: input.status,
+        interviewAt: application.interviewAt,
+        note: input.note,
+      });
+    } catch (error) {
+      console.error("Application status saved, but email notification failed:", error);
+    }
   }
 
   if (changed && input.status === "joined") {

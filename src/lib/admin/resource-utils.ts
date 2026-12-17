@@ -113,6 +113,9 @@ export function documentToFormValues(
       default:
         values[field.name] = raw === undefined || raw === null ? "" : String(raw);
     }
+    if (field.assetPath) {
+      values[field.assetPath] = doc ? idOf(getPath(doc, field.assetPath)) : "";
+    }
   }
   return values;
 }

@@ -9,6 +9,10 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 The seed command requires a reachable MongoDB URI and does not fall back to local MongoDB. Configure `MONGODB_URI`, `DB_NAME`, `AUTH_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the deployment platform before running the seed command there. Never expose these server-only values through `NEXT_PUBLIC_*`.
 
+## Vacancy image uploads
+
+Admin vacancy images are uploaded through the authenticated media API and stored as media assets; vacancies keep the media reference and secure image URL. Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in the private local environment and deployment environment. Select Cloudinary as the active storage provider in Admin Settings (or set `DEFAULT_STORAGE_PROVIDER=cloudinary` when no provider has been saved). Keep these values server-side and never use `NEXT_PUBLIC_*` for Cloudinary credentials.
+
 ## Getting Started
 
 First, run the development server:

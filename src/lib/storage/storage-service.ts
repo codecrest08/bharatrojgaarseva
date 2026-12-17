@@ -1,3 +1,5 @@
+import "server-only";
+
 import { nanoid } from "nanoid";
 import { connectDB } from "@/lib/db/mongoose";
 import { isCloudinaryConfigured, isFirebaseConfigured } from "@/lib/env";

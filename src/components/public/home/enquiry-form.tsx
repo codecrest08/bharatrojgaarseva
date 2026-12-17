@@ -43,13 +43,15 @@ function ageFromDate(dateValue: string) {
   return age >= 0 ? String(age) : "";
 }
 
-export function EnquiryForm() {
+export function EnquiryForm({ today }: { today: string }) {
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [hasPassport, setHasPassport] = useState("");
   const [submissionKey, setSubmissionKey] = useState(newSubmissionKey);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [applicationId, setApplicationId] = useState("");
   const [emailStatus, setEmailStatus] = useState<"sent" | "failed" | "not_configured" | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -57,6 +59,7 @@ export function EnquiryForm() {
     if (submitting) return;
     setSubmitting(true);
     setError("");
+    setFieldErrors({});
     const form = event.currentTarget;
 
     try {
@@ -66,12 +69,16 @@ export function EnquiryForm() {
       const result = (await response.json()) as {
         ok?: boolean;
         error?: string;
+        fieldErrors?: Record<string, string>;
+        applicationId?: string;
         emailStatus?: "sent" | "failed" | "not_configured";
       };
       if (!response.ok || !result.ok) {
+        setFieldErrors(result.fieldErrors || {});
         throw new Error(result.error || "We could not submit your enquiry. Please try again.");
       }
       setSubmitted(true);
+      setApplicationId(result.applicationId || "");
       setEmailStatus(result.emailStatus || null);
       setSubmissionKey(newSubmissionKey());
       form.reset();
@@ -97,6 +104,11 @@ export function EnquiryForm() {
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             Thank you. Your details have been saved and our team will follow up with you.
           </p>
+          {applicationId ? (
+            <p className="mt-3 rounded-lg bg-orange-50 px-3 py-2 text-sm font-semibold text-slate-700">
+              Application ID: <span className="font-mono">{applicationId}</span>
+            </p>
+          ) : null}
           {emailStatus && emailStatus !== "sent" ? (
             <p className="mt-2 text-xs text-slate-500">
               Your enquiry is safely recorded; email notification is pending configuration or retry.
@@ -142,7 +154,8 @@ export function EnquiryForm() {
 
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-full-name">Full Name *</Label>
-            <Input id="enquiry-full-name" name="fullName" autoComplete="name" required minLength={2} maxLength={120} className={inputClass} />
+            <Input id="enquiry-full-name" name="fullName" autoComplete="name" required minLength={2} maxLength={120} className={inputClass} aria-invalid={Boolean(fieldErrors.fullName)} />
+            {fieldErrors.fullName ? <p className="text-xs text-red-700" role="alert">{fieldErrors.fullName}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-mobile">Mobile Number *</Label>
@@ -157,7 +170,9 @@ export function EnquiryForm() {
               title="Enter a valid phone number including country code."
               required
               className={inputClass}
+              aria-invalid={Boolean(fieldErrors.mobile)}
             />
+            {fieldErrors.mobile ? <p className="text-xs text-red-700" role="alert">{fieldErrors.mobile}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-gender">Gender *</Label>
@@ -167,6 +182,7 @@ export function EnquiryForm() {
               <option value="female">Female</option>
               <option value="other">Other</option>
             </select>
+            {fieldErrors.gender ? <p className="text-xs text-red-700" role="alert">{fieldErrors.gender}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-dob">Date of Birth *</Label>
@@ -174,12 +190,14 @@ export function EnquiryForm() {
               id="enquiry-dob"
               name="dateOfBirth"
               type="date"
-              max={new Date().toISOString().slice(0, 10)}
+              max={today}
               value={dateOfBirth}
               onChange={(event) => setDateOfBirth(event.target.value)}
               required
               className={inputClass}
+              aria-invalid={Boolean(fieldErrors.dateOfBirth)}
             />
+            {fieldErrors.dateOfBirth ? <p className="text-xs text-red-700" role="alert">{fieldErrors.dateOfBirth}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-age">Age</Label>
@@ -187,7 +205,8 @@ export function EnquiryForm() {
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-city-state">Current City &amp; State *</Label>
-            <Input id="enquiry-city-state" name="cityState" autoComplete="address-level2" required minLength={2} maxLength={160} className={inputClass} />
+            <Input id="enquiry-city-state" name="cityState" autoComplete="address-level2" required minLength={2} maxLength={160} className={inputClass} aria-invalid={Boolean(fieldErrors.cityState)} />
+            {fieldErrors.cityState ? <p className="text-xs text-red-700" role="alert">{fieldErrors.cityState}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-qualification">Educational Qualification *</Label>
@@ -202,6 +221,7 @@ export function EnquiryForm() {
               <option>Postgraduate</option>
               <option>Other</option>
             </select>
+            {fieldErrors.qualification ? <p className="text-xs text-red-700" role="alert">{fieldErrors.qualification}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-country">Interested Country *</Label>
@@ -209,6 +229,7 @@ export function EnquiryForm() {
             <datalist id="enquiry-countries">
               {countries.map((country) => <option key={country} value={country} />)}
             </datalist>
+            {fieldErrors.interestedCountry ? <p className="text-xs text-red-700" role="alert">{fieldErrors.interestedCountry}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-work">Preferred Type of Work *</Label>
@@ -224,6 +245,7 @@ export function EnquiryForm() {
               <option>Agriculture</option>
               <option>Other</option>
             </select>
+            {fieldErrors.preferredWork ? <p className="text-xs text-red-700" role="alert">{fieldErrors.preferredWork}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-experience">Work Experience *</Label>
@@ -232,6 +254,7 @@ export function EnquiryForm() {
               <option value="fresher">Fresher</option>
               <option value="experienced">Experienced</option>
             </select>
+            {fieldErrors.workExperience ? <p className="text-xs text-red-700" role="alert">{fieldErrors.workExperience}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-passport">Passport Available? *</Label>
@@ -247,6 +270,7 @@ export function EnquiryForm() {
               <option value="yes">Yes</option>
               <option value="no">No</option>
             </select>
+            {fieldErrors.hasPassport ? <p className="text-xs text-red-700" role="alert">{fieldErrors.hasPassport}</p> : null}
           </div>
 
           <div className="space-y-1.5">
@@ -255,12 +279,14 @@ export function EnquiryForm() {
             <p className="text-xs leading-relaxed text-slate-500">
               Optional. Upload only if needed for your enquiry. PDF, JPG or PNG, up to 5 MB.
             </p>
+            {fieldErrors.aadhaarFile ? <p className="text-xs text-red-700" role="alert">{fieldErrors.aadhaarFile}</p> : null}
           </div>
           {hasPassport === "yes" ? (
             <div className="space-y-1.5">
               <Label htmlFor="enquiry-passport-copy">Passport Copy (Optional)</Label>
               <Input id="enquiry-passport-copy" name="passportFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" className={`${inputClass} h-auto py-2`} />
               <p className="text-xs text-slate-500">PDF, JPG or PNG, up to 5 MB.</p>
+              {fieldErrors.passportFile ? <p className="text-xs text-red-700" role="alert">{fieldErrors.passportFile}</p> : null}
             </div>
           ) : null}
 
@@ -271,6 +297,7 @@ export function EnquiryForm() {
               Identity documents are optional and will only be accessible to authorized administrators.
             </span>
           </label>
+          {fieldErrors.consentAccepted ? <p className="text-xs text-red-700 sm:col-span-2" role="alert">{fieldErrors.consentAccepted}</p> : null}
 
           {error ? (
             <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-2" role="alert">

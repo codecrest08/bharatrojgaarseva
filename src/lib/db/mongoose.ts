@@ -7,7 +7,6 @@ type MongooseCache = {
 };
 
 declare global {
-  // eslint-disable-next-line no-var
   var mongooseCache: MongooseCache | undefined;
 }
 
@@ -30,6 +29,12 @@ export async function connectDB() {
     });
   }
 
-  cached.conn = await cached.promise;
-  return cached.conn;
+  const pending = cached.promise;
+  try {
+    cached.conn = await pending;
+    return cached.conn;
+  } catch (error) {
+    if (cached.promise === pending) cached.promise = null;
+    throw error;
+  }
 }

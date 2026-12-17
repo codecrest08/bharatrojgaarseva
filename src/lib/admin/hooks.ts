@@ -261,6 +261,13 @@ export async function beforeDelete(config: ResourceConfig, id: string): Promise<
     case "events": {
       const regs = await EventRegistration.countDocuments({ event: id });
       if (regs) return `This event has ${regs} registration(s). Mark it as cancelled instead of deleting it.`;
+      const [jobs, desks] = await Promise.all([
+        Job.countDocuments({ event: id, isDeleted: { $ne: true } }),
+        EmployerDesk.countDocuments({ event: id, isDeleted: { $ne: true } }),
+      ]);
+      if (jobs || desks) {
+        return "This event is linked to jobs or employer desks. Remove those links before deleting it.";
+      }
       break;
     }
     case "gallery": {
@@ -302,6 +309,24 @@ export async function runRowAction(
   await connectDB();
 
   switch (`${config.key}:${action}`) {
+    case "events:publish": {
+      const result = await Event.updateOne(
+        { _id: id, isDeleted: { $ne: true } },
+        { $set: { status: "published" } }
+      );
+      return result.matchedCount
+        ? { ok: true, message: "Event published" }
+        : { ok: false, error: "Event not found." };
+    }
+    case "events:unpublish": {
+      const result = await Event.updateOne(
+        { _id: id, isDeleted: { $ne: true } },
+        { $set: { status: "draft" } }
+      );
+      return result.matchedCount
+        ? { ok: true, message: "Event unpublished" }
+        : { ok: false, error: "Event not found." };
+    }
     case "events:feature": {
       await Event.updateMany({ isFeatured: true }, { isFeatured: false });
       await Event.updateOne({ _id: id }, { isFeatured: true });

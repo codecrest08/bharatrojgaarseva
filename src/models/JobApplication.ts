@@ -3,6 +3,7 @@ import type { AnyModel } from "./shared";
 
 const JobApplicationSchema = new Schema(
   {
+    applicationId: { type: String, unique: true, sparse: true, index: true },
     candidate: { type: Schema.Types.ObjectId, ref: "Candidate", required: true, index: true },
     job: { type: Schema.Types.ObjectId, ref: "Job", required: true, index: true },
     company: { type: Schema.Types.ObjectId, ref: "Company", index: true },
@@ -10,19 +11,26 @@ const JobApplicationSchema = new Schema(
     status: {
       type: String,
       enum: [
+        "pending",
         "submitted",
         "under_review",
         "shortlisted",
         "interview_scheduled",
         "interviewed",
+        "approved",
         "selected",
         "rejected",
         "joined",
         "withdrawn",
       ],
-      default: "submitted",
+      default: "pending",
       index: true,
     },
+    approvedAt: { type: Date },
+    approvedBy: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+    rejectedAt: { type: Date },
+    rejectedBy: { type: Schema.Types.ObjectId, ref: "AdminUser" },
+    rejectionReason: { type: String, default: "" },
     interviewFeedback: { type: String, default: "" },
     interviewAt: { type: Date },
     notes: { type: String, default: "" },

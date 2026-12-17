@@ -8,6 +8,7 @@ import { employmentEnquirySchema } from "@/lib/validations/employment-enquiry";
 import { ContactEnquiry } from "@/models";
 import { createNotification } from "@/services/activity";
 import { emailEmploymentEnquiryNotification } from "@/services/emails";
+import { generateRegistrationId } from "@/lib/ids";
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_REQUEST_BYTES = 11 * 1024 * 1024;
@@ -87,25 +88,42 @@ export async function POST(request: Request) {
     consentAccepted: formText(formData, "consentAccepted"),
   });
   if (!parsed.success) {
-    return response({ error: parsed.error.issues[0]?.message || "Please check the form fields." }, 400);
+    return response({
+      error: parsed.error.issues[0]?.message || "Please check the form fields.",
+      fieldErrors: Object.fromEntries(
+        parsed.error.issues.map((issue) => [String(issue.path[0] || ""), issue.message])
+      ),
+    }, 400);
   }
 
   const aadhaarFile = formFile(formData, "aadhaarFile");
   const passportFile = formFile(formData, "passportFile");
   if (passportFile && parsed.data.hasPassport !== "yes") {
-    return response({ error: "Upload a passport copy only when you have a passport." }, 400);
+    return response({
+      error: "Upload a passport copy only when you have a passport.",
+      fieldErrors: { passportFile: "Upload a passport copy only when you have a passport." },
+    }, 400);
   }
 
   const fileBuffers = new Map<File, Buffer>();
   for (const [label, file] of [["Aadhaar", aadhaarFile], ["Passport", passportFile]] as const) {
     if (!file) continue;
-    if (file.size > MAX_FILE_BYTES) return response({ error: `${label} file must be 5 MB or less.` }, 400);
+    const field = label === "Aadhaar" ? "aadhaarFile" : "passportFile";
+    if (file.size > MAX_FILE_BYTES) {
+      return response({ error: `${label} file must be 5 MB or less.`, fieldErrors: { [field]: "File must be 5 MB or less." } }, 400);
+    }
     if (!DOCUMENT_TYPES.has(file.type)) {
-      return response({ error: `${label} copy must be a PDF, JPG, or PNG file.` }, 400);
+      return response({
+        error: `${label} copy must be a PDF, JPG, or PNG file.`,
+        fieldErrors: { [field]: "Choose a PDF, JPG, or PNG file." },
+      }, 400);
     }
     const buffer = Buffer.from(await file.arrayBuffer());
     if (!matchesSignature(buffer, file.type)) {
-      return response({ error: `${label} file contents do not match the selected file type.` }, 400);
+      return response({
+        error: `${label} file contents do not match the selected file type.`,
+        fieldErrors: { [field]: "File contents do not match the selected type." },
+      }, 400);
     }
     fileBuffers.set(file, buffer);
   }
@@ -113,9 +131,9 @@ export async function POST(request: Request) {
   try {
     await connectDB();
     const existing = await ContactEnquiry.findOne({ submissionKey: parsed.data.submissionKey })
-      .select("_id")
+      .select("_id applicationId")
       .lean();
-    if (existing) return response({ ok: true, duplicate: true });
+    if (existing) return response({ ok: true, duplicate: true, applicationId: existing.applicationId || "" });
   } catch (error) {
     console.error("Could not check enquiry idempotency key:", error);
     return response({ error: "The enquiry service is temporarily unavailable." }, 503);
@@ -123,6 +141,7 @@ export async function POST(request: Request) {
 
   const uploadedAssetIds: string[] = [];
   let enquiryId = "";
+  let applicationCode = "";
   let calculatedAge = 0;
 
   try {
@@ -146,6 +165,7 @@ export async function POST(request: Request) {
     const dob = new Date(`${parsed.data.dateOfBirth}T00:00:00.000Z`);
     calculatedAge = calculateAge(dob);
     const enquiry = new ContactEnquiry({
+      applicationId: generateRegistrationId("APP"),
       name: parsed.data.fullName,
       phone: parsed.data.mobile,
       subject: "Employment enquiry",
@@ -164,9 +184,12 @@ export async function POST(request: Request) {
       aadhaarAsset,
       passportAsset,
       submissionKey: parsed.data.submissionKey,
+      status: "pending",
+      statusHistory: [{ status: "pending", at: new Date() }],
     });
     await enquiry.save();
     enquiryId = String(enquiry._id);
+    applicationCode = String(enquiry.applicationId || "");
   } catch (error) {
     await Promise.all(
       uploadedAssetIds.map(async (id) => {
@@ -180,21 +203,25 @@ export async function POST(request: Request) {
 
     if (error && typeof error === "object" && "code" in error && error.code === 11000) {
       const existing = await ContactEnquiry.findOne({ submissionKey: parsed.data.submissionKey })
-        .select("_id")
+        .select("_id applicationId")
         .lean();
-      if (existing) return response({ ok: true, duplicate: true });
+      if (existing) return response({ ok: true, duplicate: true, applicationId: existing.applicationId || "" });
     }
 
     console.error("Could not save employment enquiry:", error);
     return response({ error: "Your enquiry could not be saved. Please try again." }, 500);
   }
 
-  await createNotification({
-    title: "New employment enquiry",
-    message: `${parsed.data.fullName} is interested in ${parsed.data.interestedCountry}.`,
-    href: `/admin/enquiries/${enquiryId}`,
-    type: "enquiry",
-  });
+  try {
+    await createNotification({
+      title: "New employment enquiry",
+      message: `${parsed.data.fullName} is interested in ${parsed.data.interestedCountry}.`,
+      href: `/admin/applications/enquiry-${enquiryId}`,
+      type: "application",
+    });
+  } catch (error) {
+    console.error("Employment enquiry saved, but notification failed:", error);
+  }
 
   let emailStatus: "sent" | "failed" | "not_configured" = "failed";
   try {
@@ -223,5 +250,5 @@ export async function POST(request: Request) {
     console.error("Employment enquiry saved, but email notification failed:", error);
   }
 
-  return response({ ok: true, emailStatus });
+  return response({ ok: true, emailStatus, applicationId: applicationCode });
 }

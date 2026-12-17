@@ -44,6 +44,9 @@ export type FieldDef = {
   min?: number;
   /** only editable when creating */
   createOnly?: boolean;
+  /** optional MediaAsset reference written alongside an image URL */
+  assetPath?: string;
+  uploadFolder?: string;
 };
 
 export type FieldGroup = { title: string; description?: string; fields: FieldDef[] };
@@ -141,11 +144,13 @@ export const EVENT_STATUSES: Option[] = [
 ];
 
 export const APPLICATION_STATUSES: Option[] = [
+  { value: "pending", label: "Pending" },
   { value: "submitted", label: "Submitted" },
   { value: "under_review", label: "Under review" },
   { value: "shortlisted", label: "Shortlisted" },
   { value: "interview_scheduled", label: "Interview scheduled" },
   { value: "interviewed", label: "Interviewed" },
+  { value: "approved", label: "Approved" },
   { value: "selected", label: "Selected" },
   { value: "rejected", label: "Rejected" },
   { value: "joined", label: "Joined" },
@@ -174,7 +179,7 @@ export const resources: Record<string, ResourceConfig> = {
     statusField: "status",
     statusValues: { published: "published", draft: "draft", archived: "cancelled" },
     previewPattern: "/events/{slug}",
-    defaultSort: { field: "startsAt", dir: -1 },
+    defaultSort: { field: "startsAt", dir: 1 },
     searchFields: ["title.en", "title.hi", "slug", "venue.city", "venue.state"],
     filters: [
       { name: "status", label: "Status", options: EVENT_STATUSES },
@@ -189,16 +194,16 @@ export const resources: Record<string, ResourceConfig> = {
       },
     ],
     columns: [
+      { path: "bannerUrl", label: "Image", kind: "image" },
       { path: "title", label: "Title", kind: "bilingual" },
-      { path: "startsAt", label: "Starts", kind: "datetime" },
-      { path: "venue.city", label: "City" },
-      { path: "eventType", label: "Type", kind: "badge" },
+      { path: "startsAt", label: "Event date & time", kind: "datetime" },
+      { path: "venue.address.en", label: "Place / location" },
       { path: "status", label: "Status", kind: "badge" },
-      { path: "isFeatured", label: "Featured", kind: "bool" },
-      { path: "registrationOpen", label: "Reg. open", kind: "bool" },
-      { path: "capacity", label: "Capacity", kind: "number", hiddenByDefault: true },
+      { path: "createdAt", label: "Created", kind: "datetime" },
     ],
     rowActions: [
+      { id: "publish", label: "Publish event", permission: "publish", confirm: "Publish this event on the public website?" },
+      { id: "unpublish", label: "Unpublish event", permission: "publish", confirm: "Remove this event from the public website?" },
       { id: "feature", label: "Set as featured", permission: "publish" },
       { id: "complete", label: "Mark completed", permission: "edit", confirm: "Mark this event as completed?" },
     ],
@@ -208,72 +213,28 @@ export const resources: Record<string, ResourceConfig> = {
     ],
     groups: [
       {
-        title: "Basics",
+        title: "Event details",
+        description: "Set when and where the event takes place, then add its banner.",
         fields: [
-          ...bi("title", "Title", { required: true }),
-          { name: "slug", label: "Slug", type: "text", help: "Leave blank to generate from the English title." },
-          { name: "status", label: "Status", type: "select", options: EVENT_STATUSES, required: true },
+          { name: "startsAt", label: "Event date & time", type: "datetime", required: true },
           {
-            name: "eventType",
-            label: "Event type",
-            type: "select",
-            options: [
-              { value: "physical", label: "Physical" },
-              { value: "online", label: "Online" },
-              { value: "hybrid", label: "Hybrid" },
-            ],
-          },
-          { name: "description.en", label: "Description (English)", type: "textarea", full: true },
-          { name: "description.hi", label: "Description (हिंदी)", type: "textarea", full: true },
-        ],
-      },
-      {
-        title: "Schedule and registration",
-        fields: [
-          { name: "startsAt", label: "Starts at", type: "datetime", required: true },
-          { name: "endsAt", label: "Ends at", type: "datetime" },
-          { name: "registrationClosesAt", label: "Registration closes", type: "datetime" },
-          { name: "capacity", label: "Capacity", type: "number", min: 0 },
-          { name: "registrationOpen", label: "Registration open", type: "checkbox" },
-          { name: "isFeatured", label: "Featured event", type: "checkbox" },
-        ],
-      },
-      {
-        title: "Venue",
-        description: "The event venue. Job work locations are managed on each job.",
-        fields: [
-          ...bi("venue.name", "Venue name"),
-          { name: "venue.address.en", label: "Address (English)", type: "textarea", full: true },
-          { name: "venue.address.hi", label: "Address (हिंदी)", type: "textarea", full: true },
-          { name: "venue.city", label: "City", type: "text" },
-          { name: "venue.state", label: "State", type: "text" },
-          { name: "venue.googleMapsUrl", label: "Google Maps URL", type: "url" },
-        ],
-      },
-      {
-        title: "Contacts and media",
-        fields: [
-          {
-            name: "contactPersons",
-            label: "Contact persons",
-            type: "lines",
-            columns: ["name", "phone", "role"],
-            help: "One per line: Name | Phone | Role",
+            name: "venue.address.en",
+            label: "Event place / location",
+            type: "text",
+            required: true,
+            placeholder: "Venue name, street address, city",
             full: true,
           },
-          { name: "bannerUrl", label: "Event banner", type: "image" },
-          { name: "cityImageUrl", label: "City image", type: "image" },
-        ],
-      },
-      {
-        title: "Candidate information",
-        fields: [
-          { name: "instructions.en", label: "Candidate instructions (English)", type: "textarea", full: true },
-          { name: "instructions.hi", label: "Candidate instructions (हिंदी)", type: "textarea", full: true },
-          { name: "requiredDocuments.en", label: "Required documents (English)", type: "textarea", full: true },
-          { name: "requiredDocuments.hi", label: "Required documents (हिंदी)", type: "textarea", full: true },
-          { name: "announcements.en", label: "Announcements (English)", type: "textarea", full: true },
-          { name: "announcements.hi", label: "Announcements (हिंदी)", type: "textarea", full: true },
+          {
+            name: "bannerUrl",
+            label: "Event image",
+            type: "image",
+            required: true,
+            assetPath: "bannerAsset",
+            uploadFolder: "events",
+            help: "Upload an image or choose one from the media library.",
+            full: true,
+          },
         ],
       },
     ],
@@ -480,6 +441,8 @@ export const resources: Record<string, ResourceConfig> = {
             name: "imageUrl",
             label: "Banner image",
             type: "image",
+            assetPath: "imageAsset",
+            uploadFolder: "banners",
             help: "Choose an image from the media library or enter a public image URL.",
             full: true,
           },

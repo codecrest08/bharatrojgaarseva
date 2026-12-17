@@ -8,7 +8,20 @@ import { applyToJob, registerForEvent } from "@/services/applications";
 import { connectDB } from "@/lib/db/mongoose";
 import { Candidate } from "@/models";
 
-export async function submitCandidateRegistration(formData: FormData) {
+type CandidateRegistrationResult =
+  | {
+      ok: true;
+      registrationId: string;
+      name: string;
+      applied?: string;
+      applicationId?: string;
+      eventRegistrationId?: string;
+    }
+  | { ok: false; error: string; fieldErrors?: Record<string, string> };
+
+export async function submitCandidateRegistration(
+  formData: FormData
+): Promise<CandidateRegistrationResult> {
   const ip = await getClientIp();
   const limited = rateLimit(`candidate-register:${ip}`, 8, 60_000);
   if (!limited.success) {
@@ -18,36 +31,69 @@ export async function submitCandidateRegistration(formData: FormData) {
   const raw = Object.fromEntries(formData.entries());
   const parsed = candidateRegistrationSchema.safeParse({
     ...raw,
+    submissionKey: raw.submissionKey,
     willingToRelocate: raw.willingToRelocate === "on" || raw.willingToRelocate === "true",
     consentAccepted: raw.consentAccepted === "on" || raw.consentAccepted === "true" ? true : false,
   });
 
   if (!parsed.success) {
-    return { ok: false as const, error: parsed.error.issues[0]?.message || "Invalid form data" };
+    return {
+      ok: false as const,
+      error: parsed.error.issues[0]?.message || "Invalid form data",
+      fieldErrors: Object.fromEntries(
+        parsed.error.issues.map((issue) => [String(issue.path[0] || ""), issue.message])
+      ),
+    };
   }
 
   try {
     await connectDB();
-    const existing = await Candidate.findOne({
-      mobile: parsed.data.mobile,
-      isDeleted: { $ne: true },
-    })
-      .select("registrationId")
-      .lean();
-    if (existing) {
-      return {
-        ok: false as const,
-        error:
-          "This mobile number is already registered. Use your registration ID to apply for jobs, or contact support.",
-      };
+    const existingSubmission = parsed.data.submissionKey
+      ? await Candidate.findOne({ submissionKey: parsed.data.submissionKey })
+          .select("registrationId fullName")
+          .lean()
+      : null;
+    if (!existingSubmission) {
+      const existing = await Candidate.findOne({
+        mobile: parsed.data.mobile,
+        isDeleted: { $ne: true },
+      })
+        .select("registrationId")
+        .lean();
+      if (existing) {
+        return {
+          ok: false as const,
+          error:
+            "This mobile number is already registered. Use your registration ID to apply for jobs, or contact support.",
+        };
+      }
     }
 
-    const candidate = await registerCandidate(parsed.data);
+    let candidate = existingSubmission;
+    if (!candidate) {
+      try {
+        candidate = await registerCandidate(parsed.data);
+      } catch (error) {
+        if (
+          parsed.data.submissionKey &&
+          error &&
+          typeof error === "object" &&
+          "code" in error &&
+          error.code === 11000
+        ) {
+          candidate = await Candidate.findOne({ submissionKey: parsed.data.submissionKey })
+            .select("registrationId fullName")
+            .lean();
+        }
+        if (!candidate) throw error;
+      }
+    }
 
     // Optional follow-up actions requested during registration.
-    const jobSlug = String(raw.jobSlug || "");
+    const jobSlug = String(raw.jobSlug || "").trim().slice(0, 160);
     const eventId = parsed.data.selectedEvent || "";
     let applied: string | undefined;
+    let applicationId: string | undefined;
     let registeredEvent: string | undefined;
     if (jobSlug) {
       try {
@@ -56,8 +102,13 @@ export async function submitCandidateRegistration(formData: FormData) {
           jobSlug,
         });
         applied = application.jobTitle;
-      } catch {
-        // registration succeeded; applying can be retried from the job page
+        applicationId = application.applicationId;
+      } catch (error) {
+        console.error("Candidate profile saved, but vacancy application failed:", error);
+        return {
+          ok: false as const,
+          error: "Your candidate profile was saved, but the vacancy application was not submitted. Please check the vacancy and try again.",
+        };
       }
     }
     if (eventId) {
@@ -74,6 +125,7 @@ export async function submitCandidateRegistration(formData: FormData) {
       registrationId: candidate.registrationId as string,
       name: candidate.fullName as string,
       applied,
+      applicationId,
       eventRegistrationId: registeredEvent,
     };
   } catch {

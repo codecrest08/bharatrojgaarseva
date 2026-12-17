@@ -220,7 +220,15 @@ function renderField(
       );
       break;
     case "image":
-      control = <ImageField name={field.name} defaultValue={String(dv ?? "")} />;
+      control = (
+        <ImageField
+          name={field.name}
+          defaultValue={String(dv ?? "")}
+          assetName={field.assetPath}
+          defaultAssetId={field.assetPath ? String(values[field.assetPath] ?? "") : ""}
+          folder={field.uploadFolder}
+        />
+      );
       break;
     case "color":
       control = <ColorField field={field} defaultValue={String(dv ?? "")} />;
@@ -268,12 +276,14 @@ export function ResourceForm({
   values,
   refOptions,
   canEdit,
+  canPublish = true,
 }: {
   config: ResourceConfig;
   id: string | null;
   values: Values;
   refOptions: Record<string, Option[]>;
   canEdit: boolean;
+  canPublish?: boolean;
 }) {
   const router = useRouter();
   const mode = id ? "update" : "create";
@@ -285,6 +295,14 @@ export function ResourceForm({
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const submitter = (e.nativeEvent as SubmitEvent).submitter;
+    if (config.key === "events" && submitter instanceof HTMLButtonElement && submitter.name === "eventStatus") {
+      formData.set("eventStatus", submitter.value);
+    }
+    if (formData.getAll("pendingImageUpload").some((value) => value === "true")) {
+      toast.error("Upload or remove the selected image before saving.");
+      return;
+    }
     startTransition(async () => {
       try {
         setState(await saveResource(config.key, id, {}, formData));
@@ -305,6 +323,10 @@ export function ResourceForm({
   }, [state, router, config.key]);
 
   const errors = state.fieldErrors || {};
+  const isPublicEvent =
+    config.key === "events" &&
+    ["published", "upcoming", "ongoing"].includes(String(values.status || ""));
+  const canSaveAsDraft = canEdit && (!isPublicEvent || canPublish);
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
@@ -333,14 +355,27 @@ export function ResourceForm({
           <Link href={`/admin/${config.key}`}>{canEdit ? "Cancel" : "Back"}</Link>
         </Button>
         {canEdit ? (
-          <Button type="submit" disabled={pending}>
-            {pending ? <Loader2 className="animate-spin" /> : <Save />}
-            {mode === "create"
-              ? config.key === "jobs"
-                ? "Publish vacancy"
-                : `Create ${config.singular.toLowerCase()}`
-              : "Save changes"}
-          </Button>
+          config.key === "events" ? (
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button type="submit" name="eventStatus" value="draft" variant="outline" disabled={pending || !canSaveAsDraft}>
+                {pending ? <Loader2 className="animate-spin" /> : <Save />}
+                Save as Draft
+              </Button>
+              <Button type="submit" name="eventStatus" value="published" disabled={pending || !canPublish}>
+                {pending ? <Loader2 className="animate-spin" /> : <Save />}
+                Publish Event
+              </Button>
+            </div>
+          ) : (
+            <Button type="submit" disabled={pending}>
+              {pending ? <Loader2 className="animate-spin" /> : <Save />}
+              {mode === "create"
+                ? config.key === "jobs"
+                  ? "Publish vacancy"
+                  : `Create ${config.singular.toLowerCase()}`
+                : "Save changes"}
+            </Button>
+          )
         ) : (
           <span className="text-sm text-muted-foreground">You have view-only access.</span>
         )}

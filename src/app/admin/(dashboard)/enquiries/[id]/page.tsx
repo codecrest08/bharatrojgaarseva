@@ -88,7 +88,12 @@ export default async function EnquiryDetailsPage({ params }: { params: Promise<{
           <Card>
             <CardHeader><CardTitle>Status and follow-up</CardTitle></CardHeader>
             <CardContent>
-              <EnquiryManagementForm id={id} status={String(enquiry.status || "new")} internalNotes={String(enquiry.internalNotes || "")} />
+                <EnquiryManagementForm
+                  id={id}
+                  status={String(enquiry.status || "new")}
+                  internalNotes={String(enquiry.internalNotes || "")}
+                  rejectionReason={String(enquiry.rejectionReason || "")}
+                />
             </CardContent>
           </Card>
         </div>

@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const candidateRegistrationSchema = z.object({
+  submissionKey: z.string().uuid().optional(),
   fullName: z.string().min(2).max(120),
   mobile: z.string().regex(/^[6-9]\d{9}$/, "Enter a valid 10-digit Indian mobile number"),
   whatsapp: z.string().optional(),

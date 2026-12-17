@@ -4,6 +4,7 @@ import { softDeleteFields, type AnyModel } from "./shared";
 const CandidateSchema = new Schema(
   {
     registrationId: { type: String, required: true, unique: true, index: true },
+    submissionKey: { type: String, unique: true, sparse: true, select: false },
     fullName: { type: String, required: true, trim: true },
     mobile: { type: String, required: true, index: true },
     whatsapp: { type: String, default: "" },

@@ -7,6 +7,7 @@ const EventSchema = new Schema(
     slug: { type: String, required: true, unique: true, index: true },
     description: { type: LocalizedStringSchema, default: () => ({ en: "", hi: "" }) },
     bannerUrl: { type: String, default: "" },
+    bannerAsset: { type: Schema.Types.ObjectId, ref: "MediaAsset" },
     cityImageUrl: { type: String, default: "" },
     eventType: { type: String, enum: ["physical", "online", "hybrid"], default: "physical" },
     status: {

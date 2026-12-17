@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, type FormEvent, useTransition } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,13 +12,22 @@ import type { Locale } from "@/types";
 export function CandidateRegisterForm({
   locale,
   events,
+  jobSlug,
 }: {
   locale: Locale;
   events: { _id: string; title: string }[];
+  jobSlug: string;
 }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<{ registrationId: string; name: string } | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submissionKey, setSubmissionKey] = useState("");
+  const [success, setSuccess] = useState<{
+    registrationId: string;
+    name: string;
+    applied?: string;
+    applicationId?: string;
+  } | null>(null);
 
   if (success) {
     return (
@@ -40,6 +49,12 @@ export function CandidateRegisterForm({
             ? "कृपया इस पंजीकरण आईडी को सुरक्षित रखें।"
             : "Please save this registration ID for your records."}
         </p>
+        {success.applied ? (
+          <p className="rounded-xl bg-green/10 px-4 py-3 text-sm text-green-dark">
+            Application submitted for <strong>{success.applied}</strong>
+            {success.applicationId ? <> · Application ID <span className="font-mono">{success.applicationId}</span></> : null}
+          </p>
+        ) : null}
         <div className="flex flex-wrap justify-center gap-3">
           <Button asChild><Link href="/jobs">{locale === "hi" ? "नौकरियाँ देखें" : "Explore Jobs"}</Link></Button>
           <Button asChild variant="outline"><Link href="/">{locale === "hi" ? "होम" : "Home"}</Link></Button>
@@ -51,18 +66,37 @@ export function CandidateRegisterForm({
   return (
     <form
       className="grid gap-4 sm:grid-cols-2"
-      action={(formData) => {
+      onSubmit={(event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
         setError(null);
+        setFieldErrors({});
+        const formData = new FormData(event.currentTarget);
+        const key = submissionKey || crypto.randomUUID();
+        setSubmissionKey(key);
+        formData.set("submissionKey", key);
         startTransition(async () => {
-          const result = await submitCandidateRegistration(formData);
-          if (!result.ok) {
-            setError(result.error);
-            return;
+          try {
+            const result = await submitCandidateRegistration(formData);
+            if (!result.ok) {
+              setError(result.error);
+              setFieldErrors(result.fieldErrors || {});
+              return;
+            }
+            setSuccess({
+              registrationId: result.registrationId,
+              name: result.name,
+              applied: result.applied,
+              applicationId: result.applicationId,
+            });
+            setSubmissionKey(crypto.randomUUID());
+          } catch {
+            setError("Registration failed. Your entries are still here; please try again.");
           }
-          setSuccess({ registrationId: result.registrationId, name: result.name });
         });
       }}
     >
+      <input type="hidden" name="submissionKey" value={submissionKey} />
+      {jobSlug ? <input type="hidden" name="jobSlug" value={jobSlug} /> : null}
       {[
         ["fullName", locale === "hi" ? "पूरा नाम" : "Full name", true],
         ["mobile", locale === "hi" ? "मोबाइल" : "Mobile", true],
@@ -86,12 +120,16 @@ export function CandidateRegisterForm({
             {required ? " *" : ""}
           </Label>
           <Input id={String(name)} name={String(name)} type={String(type)} required={Boolean(required)} />
+          {fieldErrors[String(name)] ? (
+            <p className="text-sm text-destructive" role="alert">{fieldErrors[String(name)]}</p>
+          ) : null}
         </div>
       ))}
 
       <div className="space-y-1.5 sm:col-span-2">
         <Label htmlFor="skills">{locale === "hi" ? "कौशल (कॉमा से अलग)" : "Skills (comma separated)"}</Label>
         <Textarea id="skills" name="skills" rows={3} />
+        {fieldErrors.skills ? <p className="text-sm text-destructive" role="alert">{fieldErrors.skills}</p> : null}
       </div>
 
       <div className="space-y-1.5 sm:col-span-2">
@@ -109,6 +147,7 @@ export function CandidateRegisterForm({
             </option>
           ))}
         </select>
+        {fieldErrors.selectedEvent ? <p className="text-sm text-destructive" role="alert">{fieldErrors.selectedEvent}</p> : null}
       </div>
 
       <label className="flex items-center gap-2 sm:col-span-2 text-sm">
@@ -127,6 +166,7 @@ export function CandidateRegisterForm({
           </Link>
         </span>
       </label>
+      {fieldErrors.consentAccepted ? <p className="sm:col-span-2 text-sm text-destructive" role="alert">{fieldErrors.consentAccepted}</p> : null}
 
       {error ? <p className="sm:col-span-2 text-sm text-destructive">{error}</p> : null}
 

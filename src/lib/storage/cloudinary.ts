@@ -1,4 +1,6 @@
-﻿import { v2 as cloudinary } from "cloudinary";
+﻿import "server-only";
+
+import { v2 as cloudinary } from "cloudinary";
 import { isCloudinaryConfigured } from "@/lib/env";
 
 export function configureCloudinary() {

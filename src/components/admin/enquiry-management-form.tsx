@@ -10,6 +10,7 @@ type EnquiryActionState = { ok: boolean; message?: string; error?: string };
 
 const statuses = [
   ["new", "New"],
+  ["pending", "Pending"],
   ["contacted", "Contacted"],
   ["in_progress", "In Progress"],
   ["approved", "Approved"],
@@ -21,10 +22,12 @@ export function EnquiryManagementForm({
   id,
   status,
   internalNotes,
+  rejectionReason,
 }: {
   id: string;
   status: string;
   internalNotes: string;
+  rejectionReason: string;
 }) {
   const [state, action, pending] = useActionState<EnquiryActionState, FormData>(
     updateEnquiry.bind(null, id),
@@ -43,6 +46,11 @@ export function EnquiryManagementForm({
         >
           {statuses.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor="rejectionReason">Rejection reason</Label>
+        <Textarea id="rejectionReason" name="rejectionReason" defaultValue={rejectionReason} maxLength={1000} rows={3} />
+        <p className="text-xs text-muted-foreground">Required when the status is rejected.</p>
       </div>
       <div className="space-y-1.5">
         <Label htmlFor="internalNotes">Internal notes and follow-up</Label>
