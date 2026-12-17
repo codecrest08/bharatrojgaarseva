@@ -1,12 +1,17 @@
 import { NextResponse } from "next/server";
-import { listPublicEvents } from "@/services/public-events";
+import { listLatestPublicEvents, listPublicEvents } from "@/services/public-events";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const status = searchParams.get("status") === "completed" ? "completed" : "active";
 
   try {
-    const events = await listPublicEvents(status);
+    const order = searchParams.get("order");
+    const requestedLimit = Number(searchParams.get("limit")) || 5;
+    const events =
+      order === "latest"
+        ? await listLatestPublicEvents(requestedLimit)
+        : await listPublicEvents(status);
     return NextResponse.json(
       { events },
       { headers: { "Cache-Control": "no-store" } }

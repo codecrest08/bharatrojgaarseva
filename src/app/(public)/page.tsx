@@ -179,191 +179,6 @@ const CompanyBrandBadge = ({ brand }: { brand: string }) => {
   }
 };
 
-// Keep the illustrations available as a fallback if a city photograph fails to load.
-const CityMonumentCardFallback = ({ city }: { city: string }) => {
-  if (city === 'Lucknow') {
-    return (
-      <div className="relative w-full h-full bg-gradient-to-b from-amber-100 via-orange-100 to-amber-200 overflow-hidden flex items-end justify-center">
-        <svg viewBox="0 0 300 180" className="w-full h-full object-cover">
-          <defs>
-            <linearGradient id="lkoSky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#FEF3C7" />
-              <stop offset="100%" stopColor="#FDBA74" />
-            </linearGradient>
-          </defs>
-          <rect width="300" height="180" fill="url(#lkoSky)" />
-          {/* Sun */}
-          <circle cx="235" cy="45" r="22" fill="#F59E0B" opacity="0.35" />
-          {/* Rumi Darwaza Silhouette */}
-          <path d="M45 180 L45 75 Q150 25 255 75 L255 180 Z" fill="#D97706" />
-          <path d="M60 180 L60 82 Q150 38 240 82 L240 180 Z" fill="#B45309" />
-          {/* Central Grand Arch */}
-          <path d="M105 180 L105 110 Q150 65 195 110 L195 180 Z" fill="#FEF3C7" />
-          <path d="M115 180 L115 116 Q150 78 185 116 L185 180 Z" fill="#FDE68A" />
-          {/* Minarets & Chhatris */}
-          <rect x="40" y="55" width="12" height="125" fill="#92400E" />
-          <circle cx="46" cy="52" r="8" fill="#D97706" />
-          <rect x="248" y="55" width="12" height="125" fill="#92400E" />
-          <circle cx="254" cy="52" r="8" fill="#D97706" />
-          {/* Top Decorative Domes */}
-          <circle cx="150" cy="42" r="10" fill="#B45309" />
-          <circle cx="115" cy="52" r="7" fill="#D97706" />
-          <circle cx="185" cy="52" r="7" fill="#D97706" />
-          {/* Side Windows */}
-          <rect x="72" y="105" width="16" height="26" rx="8" fill="#FEF3C7" />
-          <rect x="72" y="140" width="16" height="26" rx="8" fill="#FEF3C7" />
-          <rect x="212" y="105" width="16" height="26" rx="8" fill="#FEF3C7" />
-          <rect x="212" y="140" width="16" height="26" rx="8" fill="#FEF3C7" />
-        </svg>
-      </div>
-    );
-  }
-  if (city === 'Kanpur') {
-    return (
-      <div className="relative w-full h-full bg-gradient-to-b from-orange-100 via-amber-50 to-orange-200 overflow-hidden">
-        <svg viewBox="0 0 300 180" className="w-full h-full object-cover">
-          <rect width="300" height="180" fill="#FFEDD5" />
-          <circle cx="70" cy="42" r="20" fill="#FB923C" opacity="0.3" />
-          {/* Kanpur Memorial Church / Clock Tower Architecture */}
-          <rect x="65" y="95" width="170" height="85" fill="#C2410C" />
-          <polygon points="150,25 125,95 175,95" fill="#9A3412" />
-          <rect x="130" y="95" width="40" height="85" fill="#EA580C" />
-          <circle cx="150" cy="78" r="9" fill="#FEF3C7" />
-          <path d="M138 180 L138 135 Q150 120 162 135 L162 180 Z" fill="#FFF7ED" />
-          <path d="M85 180 L85 140 Q95 128 105 140 L105 180 Z" fill="#FED7AA" />
-          <path d="M195 180 L195 140 Q205 128 215 140 L215 180 Z" fill="#FED7AA" />
-        </svg>
-      </div>
-    );
-  }
-  if (city === 'Varanasi') {
-    return (
-      <div className="relative w-full h-full bg-gradient-to-b from-amber-100 via-orange-100 to-sky-200 overflow-hidden">
-        <svg viewBox="0 0 300 180" className="w-full h-full object-cover">
-          <rect width="300" height="180" fill="#FEF3C7" />
-          <circle cx="220" cy="40" r="24" fill="#F97316" opacity="0.35" />
-          {/* Temple Spires along Kashi Ghat */}
-          <polygon points="75,35 55,115 95,115" fill="#D97706" />
-          <polygon points="130,22 105,115 155,115" fill="#B45309" />
-          <polygon points="185,42 165,115 205,115" fill="#EA580C" />
-          <rect x="40" y="110" width="220" height="35" fill="#92400E" />
-          {/* Ganga River & Boats */}
-          <rect x="0" y="142" width="300" height="38" fill="#38BDF8" opacity="0.55" />
-          <path d="M90 156 Q120 166 150 156 Z" fill="#78350F" />
-          <path d="M185 162 Q210 170 235 162 Z" fill="#78350F" />
-        </svg>
-      </div>
-    );
-  }
-  return (
-    <div className="relative w-full h-full bg-gradient-to-b from-sky-100 via-amber-50 to-cyan-100 overflow-hidden">
-      <svg viewBox="0 0 300 180" className="w-full h-full object-cover">
-        <rect width="300" height="180" fill="#E0F2FE" />
-        {/* Triveni Sangam & Fort */}
-        <rect x="30" y="85" width="240" height="50" fill="#D97706" />
-        <path d="M60 85 Q80 65 100 85" fill="#B45309" />
-        <path d="M130 85 Q150 60 170 85" fill="#B45309" />
-        <path d="M200 85 Q220 65 240 85" fill="#B45309" />
-        {/* Confluence Water */}
-        <path d="M0 135 Q150 125 300 138 L300 180 L0 180 Z" fill="#0284C7" opacity="0.45" />
-        <path d="M0 152 Q150 144 300 156 L300 180 L0 180 Z" fill="#0EA5E9" opacity="0.5" />
-      </svg>
-    </div>
-  );
-};
-
-const cityPhotos: Record<
-  string,
-  {
-    src: string;
-    alt: string;
-    credit: string;
-    source: string;
-    license: string;
-    licenseUrl: string;
-  }
-> = {
-  Lucknow: {
-    src: "/cities/lucknow.webp",
-    alt: "Bara Imambara in Lucknow",
-    credit: "Slyronit",
-    source: "https://commons.wikimedia.org/wiki/File:Bara_Imambara,_Lucknow_2.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-  },
-  Kanpur: {
-    src: "/cities/kanpur.webp",
-    alt: "J.K. Temple in Kanpur",
-    credit: "NiteshSingh6789",
-    source: "https://commons.wikimedia.org/wiki/File:J.K._Temple.jpg",
-    license: "CC0",
-    licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-  },
-  Varanasi: {
-    src: "/cities/varanasi.webp",
-    alt: "Dashashwamedh Ghat on the Ganges in Varanasi",
-    credit: "Maskaravivek",
-    source: "https://commons.wikimedia.org/wiki/File:Dashashwamedh_Ghat%27s_View_Varanasi.jpg",
-    license: "CC BY-SA 3.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
-  },
-  Prayagraj: {
-    src: "/cities/prayagraj.webp",
-    alt: "Boats on the Triveni Sangam in Prayagraj",
-    credit: "Rangan Datta Wiki",
-    source: "https://commons.wikimedia.org/wiki/File:Prayagraj_Sangam_2.jpg",
-    license: "CC BY-SA 4.0",
-    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-  },
-};
-
-const CityMonumentCardArt = ({ city }: { city: string }) => {
-  const [imageFailed, setImageFailed] = useState(false);
-  const photo = cityPhotos[city];
-
-  if (!photo || imageFailed) {
-    return <CityMonumentCardFallback city={city} />;
-  }
-
-  return (
-    <div className="relative h-full w-full overflow-hidden bg-slate-100">
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-        loading="lazy"
-        onError={() => setImageFailed(true)}
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2 pb-1 pt-6">
-        <p className="truncate text-[9px] font-medium text-white">
-          Photo:{" "}
-          <a
-            href={photo.source}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pointer-events-auto underline underline-offset-2"
-          >
-            {photo.credit}
-          </a>
-          {" · "}
-          <a
-            href={photo.licenseUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="pointer-events-auto underline underline-offset-2"
-            title="Photo resized, cropped, and converted to WebP"
-          >
-            {photo.license}
-          </a>
-          {" · cropped"}
-        </p>
-      </div>
-    </div>
-  );
-};
-
 // --- Main Application Component ---
 
 type HomeVacancy = {
@@ -386,6 +201,68 @@ type HomeVacancy = {
   hiringStatus?: string;
 };
 
+type HomeEvent = {
+  _id: string;
+  slug: string;
+  title: { en?: string; hi?: string };
+  description?: { en?: string; hi?: string };
+  startsAt: string;
+  endsAt?: string;
+  publishedAt?: string;
+  createdAt?: string;
+  bannerUrl?: string;
+  cityImageUrl?: string;
+  eventType?: string;
+  status: string;
+  venue?: {
+    name?: { en?: string; hi?: string };
+    address?: { en?: string; hi?: string };
+    city?: string;
+    state?: string;
+    googleMapsUrl?: string;
+  };
+};
+
+function getEventLocation(event: HomeEvent, lang: string) {
+  const localized = (value?: { en?: string; hi?: string }) =>
+    value?.[lang === "HI" ? "hi" : "en"] || value?.en || value?.hi || "";
+  return [
+    localized(event.venue?.name),
+    localized(event.venue?.address),
+    event.venue?.city,
+    event.venue?.state,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+function formatEventDate(value: string, lang: string, weekday = false) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  if (weekday) {
+    return new Intl.DateTimeFormat(lang === "HI" ? "hi-IN" : "en-IN", {
+      weekday: "long",
+      timeZone: "Asia/Kolkata",
+    }).format(date);
+  }
+  return new Intl.DateTimeFormat(lang === "HI" ? "hi-IN" : "en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Kolkata",
+  }).format(date);
+}
+
+function formatEventTime(value: string, lang: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return new Intl.DateTimeFormat(lang === "HI" ? "hi-IN" : "en-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Kolkata",
+  }).format(date);
+}
+
 export default function App() {
   const [lang, setLang] = useState('HI');
   const [openFaq, setOpenFaq] = useState(0);
@@ -394,6 +271,9 @@ export default function App() {
   const [vacancies, setVacancies] = useState<HomeVacancy[]>([]);
   const [vacanciesLoading, setVacanciesLoading] = useState(true);
   const [vacanciesError, setVacanciesError] = useState("");
+  const [latestEvents, setLatestEvents] = useState<HomeEvent[]>([]);
+  const [eventsError, setEventsError] = useState(false);
+  const [eventsLoading, setEventsLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -421,6 +301,41 @@ export default function App() {
     void loadVacancies();
     return () => {
       active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadLatestEvents() {
+      try {
+        const response = await fetch("/api/events?order=latest&limit=5", { cache: "no-store" });
+        const body = await response.json();
+        if (!response.ok || !Array.isArray(body.events)) {
+          throw new Error("Could not load published events.");
+        }
+        if (active) {
+          setLatestEvents(body.events);
+          setEventsError(false);
+        }
+      } catch {
+        if (active) setEventsError(true);
+      } finally {
+        if (active) setEventsLoading(false);
+      }
+    }
+
+    const refreshIfVisible = () => {
+      if (document.visibilityState === "visible") void loadLatestEvents();
+    };
+
+    void loadLatestEvents();
+    const intervalId = window.setInterval(refreshIfVisible, 60_000);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
     };
   }, []);
 
@@ -462,41 +377,6 @@ export default function App() {
       iconBg: 'bg-amber-100 text-amber-600',
       numberColor: 'text-[#B45309]',
       icon: <MapPin className="w-6 h-6" />
-    }
-  ];
-
-  const upcomingEvents = [
-    {
-      city: 'Lucknow',
-      state: 'Lucknow, Uttar Pradesh',
-      date: '25 जनवरी 2025',
-      day: '(शनिवार)',
-      isNext: true,
-      venue: 'इंदिरा गांधी प्रतिष्ठान, गोमती नगर, लखनऊ'
-    },
-    {
-      city: 'Kanpur',
-      state: 'Kanpur, Uttar Pradesh',
-      date: '08 फरवरी 2025',
-      day: '(शनिवार)',
-      isNext: false,
-      venue: 'सीएसजेएम विश्वविद्यालय परिसर, कानपुर'
-    },
-    {
-      city: 'Varanasi',
-      state: 'Varanasi, Uttar Pradesh',
-      date: '22 फरवरी 2025',
-      day: '(शनिवार)',
-      isNext: false,
-      venue: 'रुद्राक्ष कन्वेंशन सेंटर, वाराणसी'
-    },
-    {
-      city: 'Prayagraj',
-      state: 'Prayagraj, Uttar Pradesh',
-      date: '08 मार्च 2025',
-      day: '(शनिवार)',
-      isNext: false,
-      venue: 'केपी कम्युनिटी सेंटर, प्रयागराज'
     }
   ];
 
@@ -572,6 +452,25 @@ export default function App() {
       a: 'कंपनियाँ अपनी रिक्तियों (Roles, Location, Salary, Eligibility) की जानकारी साझा करती हैं और हमारा AI सिस्टम सत्यापित (Aadhaar & Police Verified) उम्मीदवारों से सीधा संपर्क कराता है।'
     }
   ];
+
+  const spotlightEvent = latestEvents[0];
+  const spotlightTitle = spotlightEvent
+    ? spotlightEvent.title[lang === "HI" ? "hi" : "en"] ||
+      spotlightEvent.title.en ||
+      spotlightEvent.title.hi ||
+      (lang === "HI" ? "रोजगार कार्यक्रम" : "Employment event")
+    : "";
+  const spotlightLocation = spotlightEvent ? getEventLocation(spotlightEvent, lang) : "";
+  const spotlightDescription = spotlightEvent
+    ? spotlightEvent.description?.[lang === "HI" ? "hi" : "en"] ||
+      spotlightEvent.description?.en ||
+      spotlightEvent.description?.hi ||
+      ""
+    : "";
+  const spotlightImage = spotlightEvent?.bannerUrl || spotlightEvent?.cityImageUrl;
+  const spotlightMapUrl =
+    spotlightEvent?.venue?.googleMapsUrl ||
+    `https://maps.google.com/?q=${encodeURIComponent(spotlightLocation)}`;
 
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1E293B] font-sans antialiased selection:bg-orange-200 selection:text-orange-900">
@@ -788,7 +687,7 @@ export default function App() {
               </button>
 
               <a
-                href="#mega-event"
+                href="#events"
                 className="inline-flex items-center gap-2 bg-white hover:bg-slate-50 text-[#1E293B] border border-slate-300 font-bold px-4 py-3 rounded-xl shadow-2xs transition text-sm"
               >
                 <Calendar className="w-4 h-4 text-slate-600" />
@@ -808,81 +707,137 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. FEATURED MEGA EVENT CARD (LUCKNOW) */}
-      <section id="mega-event" className="max-w-7xl mx-auto px-4 sm:px-6 -mt-5 relative z-10">
+      {/* 4. Latest published event */}
+      <section id="events" className="max-w-7xl mx-auto px-4 sm:px-6 -mt-5 relative z-10">
         <div className="bg-white rounded-2xl border border-orange-200/90 shadow-md p-4 sm:p-5">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-            {/* Left Rumi Darwaza Monument Card */}
-            <div className="group relative h-44 overflow-hidden rounded-xl border border-amber-200 shadow-xs sm:h-48 lg:col-span-3">
-              <CityMonumentCardArt city="Lucknow" />
-              <div className="absolute bottom-2.5 left-2.5 bg-[#15803D] text-white text-xs font-bold px-3 py-1 rounded-full shadow flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5" /> लखनऊ (Lucknow)
-              </div>
-            </div>
+            {spotlightEvent ? (
+              <>
+                <div className="group relative h-44 overflow-hidden rounded-xl border border-amber-200 bg-gradient-to-br from-orange-50 to-green-50 shadow-xs sm:h-48 lg:col-span-3">
+                  {spotlightImage ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={spotlightImage}
+                      alt={spotlightTitle}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center text-orange-500">
+                      <Calendar className="h-12 w-12" aria-hidden="true" />
+                    </div>
+                  )}
+                  {spotlightLocation ? (
+                    <div className="absolute bottom-2.5 left-2.5 flex max-w-[90%] items-center gap-1 truncate rounded-full bg-[#15803D] px-3 py-1 text-xs font-bold text-white shadow">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
+                      <span className="truncate">{spotlightLocation}</span>
+                    </div>
+                  ) : null}
+                </div>
 
-            {/* Middle Event Details */}
-            <div className="lg:col-span-6 space-y-3">
-              <div className="inline-flex items-center gap-1.5 bg-orange-100 text-[#C2410C] text-xs font-extrabold px-3 py-1 rounded-full">
-                <span>🎪</span> Next Mega Event
-              </div>
+                <div className="space-y-3 lg:col-span-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-orange-100 px-3 py-1 text-xs font-extrabold text-[#C2410C]">
+                      <span aria-hidden="true">🎪</span>
+                      {lang === "HI" ? "नवीनतम कार्यक्रम" : "Latest Event"}
+                    </div>
+                    <Link
+                      href="/events"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-[#EA580C] hover:text-[#C2410C]"
+                    >
+                      {lang === "HI" ? "सभी कार्यक्रम देखें" : "View All Events"}
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-black text-[#0F172A] sm:text-2xl">{spotlightTitle}</h2>
+                    {spotlightDescription ? (
+                      <p className="mt-1 line-clamp-2 text-sm font-medium text-slate-600">{spotlightDescription}</p>
+                    ) : null}
+                  </div>
 
-              <div>
-                <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">
-                  Bharat Rojgar Mahotsav – Lucknow
+                  <div className="grid grid-cols-1 gap-2.5 pt-1 sm:grid-cols-12">
+                    <div className="rounded-xl border border-orange-200/80 bg-[#FFF8F1] p-2.5 sm:col-span-3">
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {lang === "HI" ? "तारीख" : "Date"}
+                      </div>
+                      <div className="mt-1 text-xs font-extrabold text-slate-900">
+                        {formatEventDate(spotlightEvent.startsAt, lang)}
+                      </div>
+                      <div className="text-[11px] font-semibold text-slate-500">
+                        {formatEventDate(spotlightEvent.startsAt, lang, true)}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-orange-200/80 bg-[#FFF8F1] p-2.5 sm:col-span-3">
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
+                        <Clock className="h-3.5 w-3.5" />
+                        {lang === "HI" ? "समय" : "Time"}
+                      </div>
+                      <div className="mt-1 text-xs font-extrabold text-slate-900">
+                        {formatEventTime(spotlightEvent.startsAt, lang)}
+                      </div>
+                      {spotlightEvent.endsAt ? (
+                        <div className="text-[11px] font-semibold text-slate-700">
+                          {lang === "HI" ? "से" : "until"} {formatEventTime(spotlightEvent.endsAt, lang)}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div className="rounded-xl border border-orange-200/80 bg-[#FFF8F1] p-2.5 sm:col-span-4">
+                      <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
+                        <MapPin className="h-3.5 w-3.5" />
+                        {lang === "HI" ? "स्थान" : "Location"}
+                      </div>
+                      <div className="mt-1 text-xs font-extrabold leading-snug text-slate-900">
+                        {spotlightLocation || "—"}
+                      </div>
+                    </div>
+
+                    {spotlightLocation ? (
+                      <a
+                        href={spotlightMapUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col items-center justify-center rounded-xl border border-blue-200 bg-blue-50 p-2 text-center transition hover:bg-blue-100 sm:col-span-2"
+                      >
+                        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-red-500 shadow-2xs">
+                          <MapPin className="h-4 w-4" />
+                        </div>
+                        <span className="mt-1 text-[10px] font-extrabold leading-tight text-[#1D4ED8]">
+                          {lang === "HI" ? "मानचित्र देखें ↗" : "View Map ↗"}
+                        </span>
+                      </a>
+                    ) : null}
+                  </div>
+
+                  <Link
+                    href={`/events/${spotlightEvent.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#EA580C] hover:text-[#C2410C]"
+                  >
+                    {lang === "HI" ? "कार्यक्रम का पूरा विवरण" : "View event details"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </>
+            ) : (
+              <div className="rounded-xl border border-dashed border-orange-200 bg-[#FFFBF5] p-6 text-center sm:p-10 lg:col-span-9">
+                <h2 className="text-lg font-bold text-slate-900">
+                  {eventsLoading
+                    ? lang === "HI" ? "कार्यक्रम लोड हो रहे हैं…" : "Loading events…"
+                    : eventsError
+                      ? lang === "HI" ? "कार्यक्रम अभी उपलब्ध नहीं हैं" : "Events are temporarily unavailable"
+                      : lang === "HI" ? "अभी कोई प्रकाशित कार्यक्रम नहीं है" : "No published events yet"}
                 </h2>
-                <p className="text-sm text-slate-600 font-medium mt-1">
-                  उत्तर प्रदेश के युवाओं के लिए विशाल रोजगार अवसर। देश-विदेश की कई प्रमुख कंपनियाँ एक ही मंच पर।
+                <p className="mt-2 text-sm text-slate-600">
+                  {eventsLoading
+                    ? lang === "HI" ? "नवीनतम जानकारी प्राप्त की जा रही है।" : "Fetching the latest published events."
+                    : eventsError
+                      ? lang === "HI" ? "कृपया कुछ देर बाद पुनः प्रयास करें।" : "Please check back shortly."
+                      : lang === "HI" ? "नए कार्यक्रम प्रकाशित होने पर वे यहाँ दिखाई देंगे।" : "Newly published events will appear here."}
                 </p>
               </div>
-
-              {/* 3 Metadata Boxes + Map Pin */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
-                <div className="sm:col-span-3 bg-[#FFF8F1] border border-orange-200/80 rounded-xl p-2.5">
-                  <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
-                    <Calendar className="w-3.5 h-3.5" /> तारीख
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 mt-1">
-                    25 जनवरी 2025
-                  </div>
-                  <div className="text-[11px] font-semibold text-slate-500">(शनिवार)</div>
-                </div>
-
-                <div className="sm:col-span-3 bg-[#FFF8F1] border border-orange-200/80 rounded-xl p-2.5">
-                  <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
-                    <Clock className="w-3.5 h-3.5" /> समय
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 mt-1">
-                    10:00 AM –
-                  </div>
-                  <div className="text-[11px] font-semibold text-slate-700">5:00 PM</div>
-                </div>
-
-                <div className="sm:col-span-4 bg-[#FFF8F1] border border-orange-200/80 rounded-xl p-2.5">
-                  <div className="flex items-center gap-1 text-xs font-bold text-[#EA580C]">
-                    <MapPin className="w-3.5 h-3.5" /> स्थान
-                  </div>
-                  <div className="text-xs font-extrabold text-slate-900 mt-1 leading-snug">
-                    इंदिरा गांधी प्रतिष्ठान, गोमती नगर, लखनऊ
-                  </div>
-                </div>
-
-                <a
-                  href="https://maps.google.com/?q=Indira+Gandhi+Pratishthan+Gomti+Nagar+Lucknow"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sm:col-span-2 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl p-2 flex flex-col items-center justify-center text-center transition"
-                >
-                  <div className="w-7 h-7 rounded-full bg-white shadow-2xs flex items-center justify-center text-red-500">
-                    <MapPin className="w-4 h-4" />
-                  </div>
-                  <span className="text-[10px] font-extrabold text-[#1D4ED8] leading-tight mt-1">
-                    Google Map
-                    <br />
-                    देखें ↗
-                  </span>
-                </a>
-              </div>
-            </div>
+            )}
 
             {/* Right Helpline & Direct WhatsApp Box */}
             <div className="lg:col-span-3 bg-[#FFFBF5] border border-orange-200/80 rounded-xl p-4 space-y-3">
@@ -902,7 +857,13 @@ export default function App() {
               </div>
 
               <button
-                onClick={() => openWhatsApp('नमस्ते! मुझे लखनऊ रोजगार महोत्सव (25 जनवरी 2025) के बारे में बात करनी है।')}
+                onClick={() =>
+                  openWhatsApp(
+                    spotlightEvent
+                      ? `नमस्ते! मुझे ${spotlightEvent.title.hi || spotlightEvent.title.en || "रोजगार कार्यक्रम"} के बारे में जानकारी चाहिए।`
+                      : "नमस्ते! मुझे रोजगार कार्यक्रमों के बारे में जानकारी चाहिए।"
+                  )
+                }
                 className="w-full bg-[#16A34A] hover:bg-[#15803D] text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer"
               >
                 <WhatsAppIcon className="w-5 h-5 shrink-0" />
@@ -945,76 +906,82 @@ export default function App() {
       </section>
 
       {/* 6. UPCOMING BHARAT ROJGAR MAHOTSAV EVENTS */}
-      <section id="events" className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
+      {latestEvents.length > 1 ? <section id="more-events" className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div className="flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
               <Calendar className="w-5 h-5" />
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">
-              Upcoming Bharat Rojgar Mahotsav Events
+              {lang === "HI" ? "अन्य प्रकाशित कार्यक्रम" : "More Published Events"}
             </h2>
           </div>
 
-          <button
-            onClick={() => setModalInfo({ title: 'Upcoming Mahotsav Calendar 2025', desc: 'लखनऊ (25 जनवरी), कानपुर (08 फरवरी), वाराणसी (22 फरवरी), और प्रयागराज (08 मार्च) के बाद गोरखपुर, आगरा, मेरठ और बरेली में भी रोजगार महोत्सव आयोजित किए जाएंगे।' })}
-            className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
+          <Link
+            href="/events"
+            className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1"
           >
-            View All Events <ArrowRight className="w-4 h-4" />
-          </button>
+            {lang === "HI" ? "सभी कार्यक्रम देखें" : "View All Events"}
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {upcomingEvents.map((ev, idx) => (
+          {latestEvents.slice(1).map((event) => (
             <div
-              key={idx}
+              key={event._id}
               className="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-md transition group flex flex-col"
             >
-              <div className="relative h-36 w-full overflow-hidden">
-                <CityMonumentCardArt city={ev.city} />
-                {ev.isNext && (
-                  <span className="absolute top-2.5 right-2.5 bg-[#16A34A] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow">
-                    Next Event
-                  </span>
+              <div className="relative h-36 w-full overflow-hidden bg-gradient-to-br from-orange-50 to-green-50">
+                {event.bannerUrl || event.cityImageUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={event.bannerUrl || event.cityImageUrl}
+                    alt={event.title[lang === "HI" ? "hi" : "en"] || event.title.en || "Event"}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center text-orange-500">
+                    <Calendar className="h-10 w-10" />
+                  </div>
                 )}
               </div>
 
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="text-lg font-black text-[#0F172A]">{ev.city}</h3>
+                  <h3 className="text-lg font-black text-[#0F172A]">
+                    {event.title[lang === "HI" ? "hi" : "en"] || event.title.en || event.title.hi}
+                  </h3>
                   <div className="flex items-center gap-1 text-xs font-medium text-slate-500 mt-0.5">
                     <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" />
-                    <span>{ev.state}</span>
+                    <span>{getEventLocation(event, lang) || "—"}</span>
                   </div>
                 </div>
 
                 <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
                   <div className="flex items-start gap-2">
                     <Calendar className="w-4 h-4 text-orange-600 mt-0.5 shrink-0" />
-                    <div>
-                      <div className="text-xs font-extrabold text-slate-900">{ev.date}</div>
-                      <div className="text-[11px] font-semibold text-slate-500">{ev.day}</div>
+                    <div className="text-xs font-extrabold text-slate-900">
+                      {formatEventDate(event.startsAt, lang)}
+                      <div className="text-[11px] font-semibold text-slate-500">
+                        {formatEventTime(event.startsAt, lang)}
+                      </div>
                     </div>
                   </div>
 
-                  <button
-                    onClick={() =>
-                      setModalInfo({
-                        title: `Bharat Rojgar Mahotsav – ${ev.city}`,
-                        desc: `तारीख: ${ev.date} ${ev.day} | स्थान: ${ev.venue}। समय: सुबह 10:00 बजे से शाम 5:00 बजे तक। प्रवेश एवं पंजीकरण पूर्णतः निःशुल्क है।`
-                      })
-                    }
-                    className="w-8 h-8 rounded-full bg-orange-50 group-hover:bg-orange-500 text-orange-600 group-hover:text-white flex items-center justify-center transition cursor-pointer"
-                    aria-label={`Details for ${ev.city}`}
+                  <Link
+                    href={`/events/${event.slug}`}
+                    className="w-8 h-8 rounded-full bg-orange-50 group-hover:bg-orange-500 text-orange-600 group-hover:text-white flex items-center justify-center transition"
+                    aria-label={`Details for ${event.title.en || event.title.hi}`}
                   >
                     <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Link>
                 </div>
               </div>
             </div>
           ))}
         </div>
-      </section>
+      </section> : null}
 
       {/* 7. PARTICIPATING COMPANIES */}
       <section id="companies" className="max-w-7xl mx-auto px-4 sm:px-6 mt-10">
@@ -1519,7 +1486,7 @@ export default function App() {
             <h4 className="text-sm font-black text-[#0F172A] mb-3">Quick Links</h4>
             <ul className="space-y-1.5 text-xs font-semibold">
               <li><a href="#top" className="hover:text-orange-600">• Home</a></li>
-              <li><a href="#mega-event" className="hover:text-orange-600">• Bharat Rojgar Mahotsav</a></li>
+              <li><a href="#events" className="hover:text-orange-600">• Bharat Rojgar Mahotsav</a></li>
               <li><a href="#events" className="hover:text-orange-600">• Events</a></li>
               <li><a href="#companies" className="hover:text-orange-600">• Companies</a></li>
               <li><a href="#how-it-works" className="hover:text-orange-600">• How it Works</a></li>

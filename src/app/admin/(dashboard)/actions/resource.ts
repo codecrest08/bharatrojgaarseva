@@ -83,14 +83,25 @@ export async function saveResource(
     if (config.key === "events") {
       if (mode === "create") {
         const location = String(flat["venue.address.en"] || "").trim();
-        flat["title.en"] = `Employment event - ${location}`;
-        flat["title.hi"] = `Employment event - ${location}`;
+        if (!String(flat["title.en"] || "").trim()) {
+          flat["title.en"] = `Employment event - ${location}`;
+        }
+        if (!String(flat["title.hi"] || "").trim()) {
+          flat["title.hi"] = String(flat["title.en"] || `रोजगार कार्यक्रम - ${location}`);
+        }
       }
       const eventStatus = String(formData.get("eventStatus") || "");
       if (eventStatus !== "draft" && eventStatus !== "published") {
         return { ok: false, error: "Choose whether to save this event as a draft or publish it." };
       }
       flat.status = eventStatus;
+      const publicStatuses = new Set(["published", "upcoming", "ongoing"]);
+      if (
+        publicStatuses.has(eventStatus) &&
+        !publicStatuses.has(String(before?.status || ""))
+      ) {
+        flat.publishedAt = new Date();
+      }
     }
 
     // publishing requires the publish permission
@@ -341,7 +352,11 @@ export async function bulkAction(key: string, action: BulkAction, ids: string[])
       session = await requireAdminAction(config.module, "publish");
       const value = action === "publish" ? config.statusValues.published : config.statusValues.draft;
       if (!value) return { ok: false, error: "Not supported" };
-      const res = await model.updateMany({ _id: { $in: valid } }, { $set: { [config.statusField]: value } });
+      const updates: Record<string, unknown> = { [config.statusField]: value };
+      if (config.key === "events" && action === "publish") {
+        updates.publishedAt = new Date();
+      }
+      const res = await model.updateMany({ _id: { $in: valid } }, { $set: updates });
       done = res.modifiedCount;
     } else {
       const flag = ["isActive", "isVisible", "isEnabled"].find((f) => model.schema.path(f));

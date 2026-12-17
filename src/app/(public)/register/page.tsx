@@ -16,6 +16,7 @@ export default async function RegisterPage({
   const search = await searchParams;
   const jobSlug = (Array.isArray(search.job) ? search.job[0] : search.job) || "";
   let events: { _id: string; title: string }[] = [];
+  let eventsUnavailable = false;
   try {
     await connectDB();
     const docs = await Event.find({
@@ -30,7 +31,12 @@ export default async function RegisterPage({
       _id: String(e._id),
       title: locale === "hi" ? e.title.hi || e.title.en : e.title.en || e.title.hi,
     }));
-  } catch {
+  } catch (error) {
+    eventsUnavailable = true;
+    console.error(
+      "Could not load registration event options:",
+      error instanceof Error ? error.name : "Unknown error"
+    );
     events = [];
   }
 
@@ -46,7 +52,19 @@ export default async function RegisterPage({
             : "Fill in your details. Sensitive identity documents are not required."}
         </p>
         <div className="mt-8 rounded-2xl border border-border bg-white p-6 soft-shadow sm:p-8">
-          <CandidateRegisterForm locale={locale} events={events} jobSlug={jobSlug.slice(0, 160)} />
+          {eventsUnavailable ? (
+            <p className="mb-4 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">
+              {locale === "hi"
+                ? "कार्यक्रम विकल्प अभी उपलब्ध नहीं हैं। आप फिर भी उम्मीदवार पंजीकरण जमा कर सकते हैं।"
+                : "Event options are temporarily unavailable. You can still submit your candidate registration."}
+            </p>
+          ) : null}
+          <CandidateRegisterForm
+            locale={locale}
+            events={events}
+            jobSlug={jobSlug.slice(0, 160)}
+            eventsUnavailable={eventsUnavailable}
+          />
         </div>
       </div>
     </div>

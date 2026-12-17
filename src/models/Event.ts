@@ -16,6 +16,7 @@ const EventSchema = new Schema(
       default: "draft",
       index: true,
     },
+    publishedAt: { type: Date },
     startsAt: { type: Date, required: true },
     endsAt: { type: Date },
     registrationClosesAt: { type: Date },
@@ -45,6 +46,7 @@ const EventSchema = new Schema(
 );
 
 EventSchema.index({ startsAt: 1, status: 1 });
+EventSchema.index({ status: 1, publishedAt: -1, createdAt: -1 });
 
 export type EventDocument = InferSchemaType<typeof EventSchema> & {
   _id: mongoose.Types.ObjectId;

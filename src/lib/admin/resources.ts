@@ -216,6 +216,9 @@ export const resources: Record<string, ResourceConfig> = {
         title: "Event details",
         description: "Set when and where the event takes place, then add its banner.",
         fields: [
+          ...bi("title", "Event title", { required: true }),
+          { name: "description.en", label: "Description (English)", type: "textarea", full: true },
+          { name: "description.hi", label: "Description (हिंदी)", type: "textarea", full: true },
           { name: "startsAt", label: "Event date & time", type: "datetime", required: true },
           {
             name: "venue.address.en",

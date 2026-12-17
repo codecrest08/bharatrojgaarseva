@@ -13,10 +13,12 @@ export function CandidateRegisterForm({
   locale,
   events,
   jobSlug,
+  eventsUnavailable = false,
 }: {
   locale: Locale;
   events: { _id: string; title: string }[];
   jobSlug: string;
+  eventsUnavailable?: boolean;
 }) {
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -140,7 +142,19 @@ export function CandidateRegisterForm({
           className="flex h-10 w-full rounded-xl border border-input bg-white px-3 text-sm"
           defaultValue=""
         >
-          <option value="">{locale === "hi" ? "चयन करें" : "Select"}</option>
+          <option value="">
+            {eventsUnavailable
+              ? locale === "hi"
+                ? "कार्यक्रम विकल्प अनुपलब्ध"
+                : "Event options unavailable"
+              : events.length
+                ? locale === "hi"
+                  ? "चयन करें"
+                  : "Select"
+                : locale === "hi"
+                  ? "कोई खुला कार्यक्रम नहीं"
+                  : "No open events available"}
+          </option>
           {events.map((event) => (
             <option key={event._id} value={event._id}>
               {event.title}

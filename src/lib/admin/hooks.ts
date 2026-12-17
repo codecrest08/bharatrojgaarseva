@@ -312,7 +312,7 @@ export async function runRowAction(
     case "events:publish": {
       const result = await Event.updateOne(
         { _id: id, isDeleted: { $ne: true } },
-        { $set: { status: "published" } }
+        { $set: { status: "published", publishedAt: new Date() } }
       );
       return result.matchedCount
         ? { ok: true, message: "Event published" }
