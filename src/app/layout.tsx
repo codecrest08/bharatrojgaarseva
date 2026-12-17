@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_Devanagari, Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
+import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   },
   description:
     "Bharat Rojgar Seva connects job seekers and employers across India through employment events, WhatsApp registration, and recruitment opportunities.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"),
+  metadataBase: siteUrl,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

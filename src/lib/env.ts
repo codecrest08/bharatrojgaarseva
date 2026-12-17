@@ -2,13 +2,11 @@ import { z } from "zod";
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  NEXT_PUBLIC_APP_URL: z.string().url().optional(),
   MONGODB_URI: z.string().min(1).optional(),
   DB_NAME: z.string().optional(),
   MONGODB_DB_NAME: z.string().optional(),
   AUTH_SECRET: z.string().min(1).optional(),
   JWT_SECRET: z.string().min(1).optional(),
-  AUTH_URL: z.string().url().optional(),
   ADMIN_EMAIL: z.string().email().optional(),
   ADMIN_PASSWORD: z.string().optional(),
   CLOUDINARY_CLOUD_NAME: z.string().optional(),

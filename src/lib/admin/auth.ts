@@ -1,11 +1,13 @@
 import "server-only";
 
+import { io } from "next/cache";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import { can, requirePermission, type ModuleKey } from "@/lib/permissions/roles";
 import type { PermissionAction } from "@/types";
 
 export async function getAdminSession() {
+  await io();
   const session = await auth();
   if (!session?.user?.id || !session.user.role) {
     return null;

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { ChangePasswordForm } from "@/components/admin/change-password-form";
@@ -22,6 +23,7 @@ export default function InitialPasswordPage() {
 }
 
 async function InitialPasswordContent() {
+  await io();
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/admin/login");

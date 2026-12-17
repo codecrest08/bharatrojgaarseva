@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { AdminSidebar } from "@/components/admin/sidebar";
@@ -27,6 +28,7 @@ async function AuthenticatedAdminLayout({
 }: {
   children: React.ReactNode;
 }) {
+  await io();
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/admin/login");
