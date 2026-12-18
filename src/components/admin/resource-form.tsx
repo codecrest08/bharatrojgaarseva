@@ -15,6 +15,7 @@ import { RichTextField } from "@/components/admin/rich-text-field";
 import { saveResource } from "@/app/admin/(dashboard)/actions/resource";
 import type { FieldDef, Option, ResourceConfig } from "@/lib/admin/resources";
 import type { ActionState } from "@/lib/admin/resource-utils";
+import type { ModuleKey } from "@/lib/permissions/roles";
 import { cn } from "@/lib/utils";
 
 type Values = Record<string, string | string[] | boolean>;
@@ -118,7 +119,10 @@ function renderField(
   errors: Record<string, string>,
   refOptions: Record<string, Option[]>,
   mode: "create" | "update",
-  disabled: boolean
+  disabled: boolean,
+  uploadModule: ModuleKey,
+  uploadAction: "create" | "edit",
+  showLibrary: boolean
 ) {
   if (field.createOnly && mode === "update") {
     const current = String(values[field.name] ?? "");
@@ -227,6 +231,9 @@ function renderField(
           assetName={field.assetPath}
           defaultAssetId={field.assetPath ? String(values[field.assetPath] ?? "") : ""}
           folder={field.uploadFolder}
+          module={uploadModule}
+          action={uploadAction}
+          showLibrary={showLibrary}
         />
       );
       break;
@@ -277,6 +284,7 @@ export function ResourceForm({
   refOptions,
   canEdit,
   canPublish = true,
+  canUseMediaLibrary = true,
 }: {
   config: ResourceConfig;
   id: string | null;
@@ -284,6 +292,7 @@ export function ResourceForm({
   refOptions: Record<string, Option[]>;
   canEdit: boolean;
   canPublish?: boolean;
+  canUseMediaLibrary?: boolean;
 }) {
   const router = useRouter();
   const mode = id ? "update" : "create";
@@ -351,7 +360,19 @@ export function ResourceForm({
               {group.description ? <p className="text-sm text-muted-foreground">{group.description}</p> : null}
             </CardHeader>
             <CardContent className="grid gap-4 md:grid-cols-2">
-              {group.fields.map((f) => renderField(f, values, errors, refOptions, mode, !canEdit || pending))}
+              {group.fields.map((f) =>
+                renderField(
+                  f,
+                  values,
+                  errors,
+                  refOptions,
+                  mode,
+                  !canEdit || pending,
+                  config.module,
+                  mode === "create" ? "create" : "edit",
+                  canUseMediaLibrary
+                )
+              )}
             </CardContent>
           </Card>
         ))}

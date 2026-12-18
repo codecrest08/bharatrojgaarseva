@@ -26,7 +26,7 @@ export default function AdminLoginPage() {
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/80">
             Admin Portal
           </p>
-          <h1 className="mt-4 max-w-md text-4xl font-bold leading-tight">Bharat Rojgar Seva</h1>
+          <h1 className="mt-4 max-w-md text-4xl font-bold leading-tight">भारत रोजगार मंच</h1>
           <p className="mt-4 max-w-sm text-base text-white/90">
             Manage events, jobs, candidates, and content that connect job seekers with employers
             across India.

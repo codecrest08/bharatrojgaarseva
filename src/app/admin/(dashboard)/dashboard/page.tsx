@@ -142,7 +142,7 @@ export default async function AdminDashboardPage() {
     <div>
       <PageHeader
         title="Dashboard"
-        description="Live counts from MongoDB for Bharat Rojgar Seva operations."
+        description="Live counts from MongoDB for भारत रोजगार मंच operations."
       />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

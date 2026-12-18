@@ -42,6 +42,7 @@ export default async function EditVacancyPage({
         values={values}
         refOptions={{}}
         canEdit={can(session.user.role, "jobs", "edit")}
+        canUseMediaLibrary={can(session.user.role, "media_library", "view")}
       />
     </div>
   );

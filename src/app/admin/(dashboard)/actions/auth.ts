@@ -17,6 +17,9 @@ export async function changeAdminPassword(
   const session = await auth();
   const userId = session?.user?.id;
   if (!userId || !isObjectId(userId)) return { error: "Your session has expired. Sign in again." };
+  if (session.user.role === "employer") {
+    return { error: "You do not have permission to change this account password." };
+  }
 
   const currentPassword = formData.get("currentPassword");
   const newPassword = formData.get("newPassword");

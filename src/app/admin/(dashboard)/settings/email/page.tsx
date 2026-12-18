@@ -31,7 +31,7 @@ export default async function EmailSettingsPage() {
           <ul className="list-disc space-y-1 pl-5">
             <li>Host: {process.env.SMTP_HOST || "—"}</li>
             <li>From email: {process.env.SMTP_FROM_EMAIL || process.env.SMTP_EMAIL || "—"}</li>
-            <li>From name: {process.env.SMTP_FROM_NAME || "Bharat Rojgar Seva"}</li>
+            <li>From name: {process.env.SMTP_FROM_NAME || "भारत रोजगार मंच"}</li>
             <li>Port: {process.env.SMTP_PORT || "—"}</li>
           </ul>
         </CardContent>

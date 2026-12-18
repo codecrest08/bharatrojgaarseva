@@ -18,7 +18,7 @@ export default function AdminForgotPasswordPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-stone px-6 py-12">
       <div className="w-full max-w-md rounded-2xl border border-border bg-white p-8 soft-shadow">
-        <p className="text-sm font-semibold text-saffron">Bharat Rojgar Seva</p>
+        <p className="text-sm font-semibold text-saffron">भारत रोजगार मंच</p>
         <h1 className="mt-1 text-2xl font-bold">Forgot password</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Enter your admin email. A password reset link will be sent when SMTP is configured.

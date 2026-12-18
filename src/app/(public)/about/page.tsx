@@ -12,7 +12,7 @@ export default async function Page() {
     page = await ContentPage.findOne({ slug: "about", status: "published" }).lean();
   } catch {}
   const title = page ? pickLocalized(page.title, locale) : (locale === "hi" ? "हमारे बारे में" : "About Us");
-  const body = page ? pickLocalized(page.content, locale) : "Bharat Rojgar Seva connects job seekers and employers through employment events, WhatsApp-assisted registration, and transparent recruitment workflows.";
+  const body = page ? pickLocalized(page.content, locale) : "भारत रोजगार मंच connects job seekers and employers through employment events, WhatsApp-assisted registration, and transparent recruitment workflows.";
   return (
     <div className={"bg-stone py-12"}>
       <div className={"container-site max-w-3xl"}>

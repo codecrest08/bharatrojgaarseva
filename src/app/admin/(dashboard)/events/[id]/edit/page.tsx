@@ -41,6 +41,7 @@ export default async function EditEventPage({
         refOptions={{}}
         canEdit={can(session.user.role, "events", "edit")}
         canPublish={can(session.user.role, "events", "publish")}
+        canUseMediaLibrary={can(session.user.role, "media_library", "view")}
       />
     </div>
   );

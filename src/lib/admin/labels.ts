@@ -12,6 +12,8 @@ export function roleLabel(role?: AdminRole) {
       return "Recruitment Manager";
     case "support_executive":
       return "Support Executive";
+    case "employer":
+      return "Employer";
     default:
       return "Admin";
   }

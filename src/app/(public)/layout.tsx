@@ -64,12 +64,12 @@ async function PublicChrome({ children }: { children: React.ReactNode }) {
     // Render with defaults when DB is unavailable
   }
 
-  const brandEn = settings?.organizationName?.en || t.brand;
-  const brandHi = settings?.organizationName?.hi || t.brandHi;
+  const brandEn = "भारत रोजगार मंच";
+  const brandHi = "भारत रोजगार मंच";
   const whatsappNumber = settings?.contact?.whatsappNumber || "919999999999";
   const whatsappMessage = fillTemplate(
     settings?.whatsappTemplates?.candidateRegistration ||
-      "Namaste! I want to register as a candidate with Bharat Rojgar Seva.",
+      "Namaste! I want to register as a candidate with भारत रोजगार मंच.",
     {}
   );
   const whatsappUrl = buildWhatsAppUrl(whatsappNumber, whatsappMessage);

@@ -25,7 +25,7 @@ export default async function ContactPage() {
           <p className="mt-3 text-muted-foreground">
             {locale === "hi"
               ? "उम्मीदवार या नियोक्ता सहायता के लिए हमसे जुड़ें।"
-              : "Reach Bharat Rojgar Seva for candidate or employer support."}
+              : "Reach भारत रोजगार मंच for candidate or employer support."}
           </p>
           <div className="mt-6 space-y-2 text-sm text-muted-foreground">
             {settings?.contact?.email ? <p>Email: {settings.contact.email}</p> : null}

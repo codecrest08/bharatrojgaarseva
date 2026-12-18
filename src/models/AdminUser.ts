@@ -15,6 +15,7 @@ const AdminUserSchema = new Schema(
         "event_manager",
         "recruitment_manager",
         "support_executive",
+        "employer",
       ] satisfies AdminRole[],
       default: "super_admin",
     },

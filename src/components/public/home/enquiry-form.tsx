@@ -43,7 +43,7 @@ function ageFromDate(dateValue: string) {
   return age >= 0 ? String(age) : "";
 }
 
-export function EnquiryForm({ today }: { today: string }) {
+export function EnquiryForm() {
   const [dateOfBirth, setDateOfBirth] = useState("");
   const [hasPassport, setHasPassport] = useState("");
   const [submissionKey, setSubmissionKey] = useState(newSubmissionKey);
@@ -153,12 +153,11 @@ export function EnquiryForm({ today }: { today: string }) {
           />
 
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-full-name">Full Name *</Label>
-            <Input id="enquiry-full-name" name="fullName" autoComplete="name" required minLength={2} maxLength={120} className={inputClass} aria-invalid={Boolean(fieldErrors.fullName)} />
-            {fieldErrors.fullName ? <p className="text-xs text-red-700" role="alert">{fieldErrors.fullName}</p> : null}
+            <Label htmlFor="enquiry-trade">Trade</Label>
+            <Input id="enquiry-trade" name="trade" className={inputClass} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-mobile">Mobile Number *</Label>
+            <Label htmlFor="enquiry-mobile">Mobile Number</Label>
             <Input
               id="enquiry-mobile"
               name="mobile"
@@ -166,52 +165,45 @@ export function EnquiryForm({ today }: { today: string }) {
               autoComplete="tel"
               inputMode="tel"
               placeholder="+91 98765 43210"
-              pattern="\+?[1-9][0-9\s()-]{7,20}"
-              title="Enter a valid phone number including country code."
-              required
               className={inputClass}
-              aria-invalid={Boolean(fieldErrors.mobile)}
             />
-            {fieldErrors.mobile ? <p className="text-xs text-red-700" role="alert">{fieldErrors.mobile}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-gender">Gender *</Label>
-            <select id="enquiry-gender" name="gender" required defaultValue="" className={selectClass}>
-              <option value="" disabled>Select gender</option>
+            <Label htmlFor="enquiry-full-name">Full Name</Label>
+            <Input id="enquiry-full-name" name="fullName" autoComplete="name" className={inputClass} />
+          </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="enquiry-gender">Gender</Label>
+            <select id="enquiry-gender" name="gender" defaultValue="" className={selectClass}>
+              <option value="">Select gender</option>
               <option value="male">Male</option>
               <option value="female">Female</option>
               <option value="other">Other</option>
             </select>
-            {fieldErrors.gender ? <p className="text-xs text-red-700" role="alert">{fieldErrors.gender}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-dob">Date of Birth *</Label>
+            <Label htmlFor="enquiry-dob">Date of Birth</Label>
             <Input
               id="enquiry-dob"
               name="dateOfBirth"
               type="date"
-              max={today}
               value={dateOfBirth}
               onChange={(event) => setDateOfBirth(event.target.value)}
-              required
               className={inputClass}
-              aria-invalid={Boolean(fieldErrors.dateOfBirth)}
             />
-            {fieldErrors.dateOfBirth ? <p className="text-xs text-red-700" role="alert">{fieldErrors.dateOfBirth}</p> : null}
           </div>
           <div className="space-y-1.5">
             <Label htmlFor="enquiry-age">Age</Label>
             <Input id="enquiry-age" value={ageFromDate(dateOfBirth)} readOnly placeholder="Calculated from date of birth" className={`${inputClass} bg-slate-50 text-slate-500`} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-city-state">Current City &amp; State *</Label>
-            <Input id="enquiry-city-state" name="cityState" autoComplete="address-level2" required minLength={2} maxLength={160} className={inputClass} aria-invalid={Boolean(fieldErrors.cityState)} />
-            {fieldErrors.cityState ? <p className="text-xs text-red-700" role="alert">{fieldErrors.cityState}</p> : null}
+            <Label htmlFor="enquiry-city-state">Current City &amp; State</Label>
+            <Input id="enquiry-city-state" name="cityState" autoComplete="address-level2" className={inputClass} />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-qualification">Educational Qualification *</Label>
-            <select id="enquiry-qualification" name="qualification" required defaultValue="" className={selectClass}>
-              <option value="" disabled>Select qualification</option>
+            <Label htmlFor="enquiry-qualification">Educational Qualification</Label>
+            <select id="enquiry-qualification" name="qualification" defaultValue="" className={selectClass}>
+              <option value="">Select qualification</option>
               <option>Below 10th</option>
               <option>10th Pass</option>
               <option>12th Pass</option>
@@ -221,20 +213,18 @@ export function EnquiryForm({ today }: { today: string }) {
               <option>Postgraduate</option>
               <option>Other</option>
             </select>
-            {fieldErrors.qualification ? <p className="text-xs text-red-700" role="alert">{fieldErrors.qualification}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-country">Interested Country *</Label>
-            <Input id="enquiry-country" name="interestedCountry" list="enquiry-countries" autoComplete="off" placeholder="Search or type a country" required minLength={2} maxLength={100} className={inputClass} />
+            <Label htmlFor="enquiry-country">Interested Country</Label>
+            <Input id="enquiry-country" name="interestedCountry" list="enquiry-countries" autoComplete="off" placeholder="Search or type a country" className={inputClass} />
             <datalist id="enquiry-countries">
               {countries.map((country) => <option key={country} value={country} />)}
             </datalist>
-            {fieldErrors.interestedCountry ? <p className="text-xs text-red-700" role="alert">{fieldErrors.interestedCountry}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-work">Preferred Type of Work *</Label>
-            <select id="enquiry-work" name="preferredWork" required defaultValue="" className={selectClass}>
-              <option value="" disabled>Select preferred work</option>
+            <Label htmlFor="enquiry-work">Preferred Type of Work</Label>
+            <select id="enquiry-work" name="preferredWork" defaultValue="" className={selectClass}>
+              <option value="">Select preferred work</option>
               <option>Construction</option>
               <option>Manufacturing</option>
               <option>Driving &amp; Transport</option>
@@ -245,32 +235,28 @@ export function EnquiryForm({ today }: { today: string }) {
               <option>Agriculture</option>
               <option>Other</option>
             </select>
-            {fieldErrors.preferredWork ? <p className="text-xs text-red-700" role="alert">{fieldErrors.preferredWork}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-experience">Work Experience *</Label>
-            <select id="enquiry-experience" name="workExperience" required defaultValue="" className={selectClass}>
-              <option value="" disabled>Select experience</option>
+            <Label htmlFor="enquiry-experience">Work Experience</Label>
+            <select id="enquiry-experience" name="workExperience" defaultValue="" className={selectClass}>
+              <option value="">Select experience</option>
               <option value="fresher">Fresher</option>
               <option value="experienced">Experienced</option>
             </select>
-            {fieldErrors.workExperience ? <p className="text-xs text-red-700" role="alert">{fieldErrors.workExperience}</p> : null}
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="enquiry-passport">Passport Available? *</Label>
+            <Label htmlFor="enquiry-passport">Passport Available?</Label>
             <select
               id="enquiry-passport"
               name="hasPassport"
-              required
               value={hasPassport}
               onChange={(event) => setHasPassport(event.target.value)}
               className={selectClass}
             >
-              <option value="" disabled>Select an option</option>
+              <option value="">Select an option</option>
               <option value="yes">Yes</option>
               <option value="no">No</option>
             </select>
-            {fieldErrors.hasPassport ? <p className="text-xs text-red-700" role="alert">{fieldErrors.hasPassport}</p> : null}
           </div>
 
           <div className="space-y-1.5">
@@ -291,14 +277,12 @@ export function EnquiryForm({ today }: { today: string }) {
           ) : null}
 
           <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600 sm:col-span-2">
-            <input type="checkbox" name="consentAccepted" value="yes" required className="mt-0.5 h-4 w-4 shrink-0 accent-orange-600" />
+            <input type="checkbox" name="consentAccepted" value="yes" className="mt-0.5 h-4 w-4 shrink-0 accent-orange-600" />
             <span>
-              I consent to Bharat Rojgar Seva using these details to respond to my employment enquiry.
+              I consent to भारत रोजगार मंच using these details to respond to my employment enquiry.
               Identity documents are optional and will only be accessible to authorized administrators.
             </span>
           </label>
-          {fieldErrors.consentAccepted ? <p className="text-xs text-red-700 sm:col-span-2" role="alert">{fieldErrors.consentAccepted}</p> : null}
-
           {error ? (
             <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 sm:col-span-2" role="alert">
               {error}

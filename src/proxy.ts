@@ -45,7 +45,18 @@ export async function proxy(request: NextRequest) {
   }
 
   if (token?.id && isLogin) {
-    return NextResponse.redirect(new URL("/admin/dashboard", request.url));
+    const home = token.role === "employer" ? "/admin/jobs" : "/admin/dashboard";
+    return NextResponse.redirect(new URL(home, request.url));
+  }
+
+  if (token?.id && token.role === "employer") {
+    const canManageContent =
+      /^\/admin\/(?:jobs|events)\/?$/.test(pathname) ||
+      /^\/admin\/(?:jobs|events)\/(?:new|[^/]+\/edit)\/?$/.test(pathname) ||
+      (token.needsPasswordChange === true && pathname === "/admin/initial-password");
+    if (!canManageContent) {
+      return NextResponse.redirect(new URL("/admin/jobs", request.url));
+    }
   }
 
   return response;

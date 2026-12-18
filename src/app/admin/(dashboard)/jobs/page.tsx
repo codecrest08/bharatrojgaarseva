@@ -36,7 +36,13 @@ export default async function AdminJobsPage({
         actionHref={perms.create ? "/admin/jobs/new" : undefined}
         actionLabel="Add vacancy"
       />
-      <DataTable config={config} rows={rows} total={total} params={params} perms={perms} />
+      <DataTable
+        config={role === "employer" ? { ...config, extraLinks: [] } : config}
+        rows={rows}
+        total={total}
+        params={params}
+        perms={perms}
+      />
     </div>
   );
 }

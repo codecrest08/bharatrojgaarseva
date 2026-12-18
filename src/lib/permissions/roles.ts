@@ -116,6 +116,10 @@ const roleMatrix: Record<AdminRole, Partial<Record<ModuleKey, PermissionAction[]
     registrations: ["view", "edit"],
     email_logs: ["view"],
   },
+  employer: {
+    jobs: ["view", "create", "edit", "publish"],
+    events: ["view", "create", "edit", "publish"],
+  },
 };
 
 export function can(

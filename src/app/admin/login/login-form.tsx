@@ -63,7 +63,7 @@ export function AdminLoginForm() {
   return (
     <div className="w-full max-w-md rounded-2xl border border-border bg-white p-8 soft-shadow">
       <div className="mb-8">
-        <p className="text-sm font-semibold text-saffron">Bharat Rojgar Seva</p>
+        <p className="text-sm font-semibold text-saffron">भारत रोजगार मंच</p>
         <h2 className="mt-1 text-2xl font-bold text-foreground">Sign in to Admin</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Use your admin email and password to continue.

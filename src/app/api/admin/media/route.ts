@@ -45,7 +45,14 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const auth = await authorizeApi(request, "media_library", "create");
+  const contentModule = request.headers.get("x-admin-content-module");
+  const contentAction = request.headers.get("x-admin-content-action");
+  const isContentImageUpload =
+    (contentModule === "jobs" || contentModule === "events") &&
+    (contentAction === "create" || contentAction === "edit");
+  const auth = isContentImageUpload
+    ? await authorizeApi(request, contentModule, contentAction)
+    : await authorizeApi(request, "media_library", "create");
   if ("response" in auth) return auth.response;
 
   try {
@@ -68,7 +75,7 @@ export async function POST(request: NextRequest) {
     await logActivity({
       adminId: auth.session.user.id,
       action: "upload",
-      module: "media_library",
+      module: isContentImageUpload ? contentModule : "media_library",
       entityId: String(asset._id),
     });
     return json({ item: JSON.parse(JSON.stringify(asset)) }, 201);

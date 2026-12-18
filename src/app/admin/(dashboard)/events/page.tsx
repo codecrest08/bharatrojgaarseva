@@ -74,7 +74,13 @@ export default async function AdminEventsPage({
           </Card>
         ))}
       </div>
-      <DataTable config={config} rows={list.rows} total={list.total} params={params} perms={perms} />
+      <DataTable
+        config={role === "employer" ? { ...config, extraLinks: [] } : config}
+        rows={list.rows}
+        total={list.total}
+        params={params}
+        perms={perms}
+      />
     </div>
   );
 }

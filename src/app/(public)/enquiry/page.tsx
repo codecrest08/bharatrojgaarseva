@@ -4,16 +4,15 @@ import { io } from "next/cache";
 
 export const metadata = {
   title: "Employment Enquiry",
-  description: "Submit an employment enquiry to Bharat Rojgar Seva.",
+  description: "Submit an employment enquiry to भारत रोजगार मंच.",
 };
 
 export default async function EnquiryPage() {
   await io();
-  const today = new Date().toISOString().slice(0, 10);
   return (
     <>
       <EnquiryPageViewTracker />
-      <EnquiryForm today={today} />
+      <EnquiryForm />
     </>
   );
 }

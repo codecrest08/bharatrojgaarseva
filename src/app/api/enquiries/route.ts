@@ -75,6 +75,7 @@ export async function POST(request: Request) {
 
   const parsed = employmentEnquirySchema.safeParse({
     submissionKey: formText(formData, "submissionKey"),
+    trade: formText(formData, "trade"),
     fullName: formText(formData, "fullName"),
     mobile: formText(formData, "mobile"),
     gender: formText(formData, "gender"),
@@ -85,7 +86,6 @@ export async function POST(request: Request) {
     preferredWork: formText(formData, "preferredWork"),
     workExperience: formText(formData, "workExperience"),
     hasPassport: formText(formData, "hasPassport"),
-    consentAccepted: formText(formData, "consentAccepted"),
   });
   if (!parsed.success) {
     return response({
@@ -98,7 +98,7 @@ export async function POST(request: Request) {
 
   const aadhaarFile = formFile(formData, "aadhaarFile");
   const passportFile = formFile(formData, "passportFile");
-  if (passportFile && parsed.data.hasPassport !== "yes") {
+  if (passportFile && parsed.data.hasPassport === "no") {
     return response({
       error: "Upload a passport copy only when you have a passport.",
       fieldErrors: { passportFile: "Upload a passport copy only when you have a passport." },
@@ -142,7 +142,7 @@ export async function POST(request: Request) {
   const uploadedAssetIds: string[] = [];
   let enquiryId = "";
   let applicationCode = "";
-  let calculatedAge = 0;
+  let calculatedAge: number | undefined;
 
   try {
     const uploadDocument = async (file: File | null) => {
@@ -162,24 +162,47 @@ export async function POST(request: Request) {
     const aadhaarAsset = await uploadDocument(aadhaarFile);
     const passportAsset = await uploadDocument(passportFile);
 
-    const dob = new Date(`${parsed.data.dateOfBirth}T00:00:00.000Z`);
-    calculatedAge = calculateAge(dob);
+    const dobValue = parsed.data.dateOfBirth;
+    const candidateDob = /^\d{4}-\d{2}-\d{2}$/.test(dobValue)
+      ? new Date(`${dobValue}T00:00:00.000Z`)
+      : undefined;
+    const dob =
+      candidateDob &&
+      !Number.isNaN(candidateDob.getTime()) &&
+      candidateDob.toISOString().slice(0, 10) === dobValue
+        ? candidateDob
+        : undefined;
+    if (dob) {
+      const age = calculateAge(dob);
+      if (age >= 0 && age <= 120) calculatedAge = age;
+    }
+
+    const gender = ["male", "female", "other"].find((value) => value === parsed.data.gender);
+    const workExperience = ["fresher", "experienced"].find(
+      (value) => value === parsed.data.workExperience
+    );
+    const enquirySummary = [parsed.data.interestedCountry, parsed.data.preferredWork]
+      .filter(Boolean)
+      .join(": ");
     const enquiry = new ContactEnquiry({
       applicationId: generateRegistrationId("APP"),
-      name: parsed.data.fullName,
+      name: parsed.data.fullName || "Not provided",
       phone: parsed.data.mobile,
       subject: "Employment enquiry",
-      message: `Employment enquiry for ${parsed.data.interestedCountry}: ${parsed.data.preferredWork}`,
+      message: enquirySummary
+        ? `Employment enquiry for ${enquirySummary}`
+        : "Employment enquiry submission",
       type: "candidate",
       enquiryKind: "employment",
-      gender: parsed.data.gender,
+      gender,
       dateOfBirth: dob,
       age: calculatedAge,
       cityState: parsed.data.cityState,
       qualification: parsed.data.qualification,
       interestedCountry: parsed.data.interestedCountry,
+      trade: parsed.data.trade,
       preferredWork: parsed.data.preferredWork,
-      workExperience: parsed.data.workExperience,
+      workExperience,
       hasPassport: parsed.data.hasPassport === "yes",
       aadhaarAsset,
       passportAsset,
@@ -215,7 +238,9 @@ export async function POST(request: Request) {
   try {
     await createNotification({
       title: "New employment enquiry",
-      message: `${parsed.data.fullName} is interested in ${parsed.data.interestedCountry}.`,
+      message: `${parsed.data.fullName || "A visitor"} submitted an employment enquiry${
+        parsed.data.interestedCountry ? ` for ${parsed.data.interestedCountry}` : ""
+      }.`,
       href: `/admin/applications/enquiry-${enquiryId}`,
       type: "application",
     });
@@ -227,6 +252,7 @@ export async function POST(request: Request) {
   try {
     const emailResults = await emailEmploymentEnquiryNotification({
       id: enquiryId,
+      trade: parsed.data.trade,
       name: parsed.data.fullName,
       mobile: parsed.data.mobile,
       gender: parsed.data.gender,

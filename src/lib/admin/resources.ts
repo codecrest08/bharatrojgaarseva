@@ -235,7 +235,7 @@ export const resources: Record<string, ResourceConfig> = {
             required: true,
             assetPath: "bannerAsset",
             uploadFolder: "events",
-            help: "Upload an image or choose one from the media library.",
+            help: "Upload an image or enter a public image URL.",
             full: true,
           },
         ],
@@ -446,7 +446,7 @@ export const resources: Record<string, ResourceConfig> = {
             type: "image",
             assetPath: "imageAsset",
             uploadFolder: "banners",
-            help: "Choose an image from the media library or enter a public image URL.",
+            help: "Upload an image or enter a public image URL.",
             full: true,
           },
           {

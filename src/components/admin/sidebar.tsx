@@ -40,7 +40,7 @@ export function AdminSidebar({ role }: { role?: AdminRole }) {
       <div className="flex h-16 items-center justify-between border-b border-border px-3">
         {!collapsed ? (
           <Link href="/admin/dashboard" className="min-w-0">
-            <p className="truncate text-sm font-bold text-saffron">Bharat Rojgar Seva</p>
+            <p className="truncate text-sm font-bold text-saffron">भारत रोजगार मंच</p>
             <p className="text-[11px] text-muted-foreground">Admin Panel</p>
           </Link>
         ) : (

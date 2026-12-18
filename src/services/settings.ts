@@ -4,9 +4,9 @@ import { SiteSettings } from "@/models";
 const corruptedHindiPrefix = "\u00e0\u00a4";
 
 const hindiDefaultRepairs = {
-  "organizationName.hi": "भारत रोजगार सेवा",
-  "registration.confirmationMessage.hi": "भारत रोजगार सेवा में पंजीकरण के लिए धन्यवाद।",
-  "seo.title.hi": "भारत रोजगार सेवा",
+  "organizationName.hi": "भारत रोजगार मंच",
+  "registration.confirmationMessage.hi": "भारत रोजगार मंच में पंजीकरण के लिए धन्यवाद।",
+  "seo.title.hi": "भारत रोजगार मंच",
 };
 
 export async function repairLegacyHindiSettings(

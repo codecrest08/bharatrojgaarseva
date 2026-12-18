@@ -35,7 +35,9 @@ export async function SiteFooter({
       <div className="container-site grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
           <p className="font-hindi text-xl font-bold">{brandHi}</p>
-          <p className="mt-1 text-sm font-semibold text-saffron">{brandEn}</p>
+          {brandEn !== brandHi ? (
+            <p className="mt-1 text-sm font-semibold text-saffron">{brandEn}</p>
+          ) : null}
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p>
         </div>
         <div>

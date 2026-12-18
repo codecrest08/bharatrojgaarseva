@@ -203,6 +203,7 @@ const ContactEnquirySchema = new Schema(
     cityState: { type: String, default: "" },
     qualification: { type: String, default: "" },
     interestedCountry: { type: String, default: "" },
+    trade: { type: String, default: "" },
     preferredWork: { type: String, default: "" },
     workExperience: { type: String, enum: ["fresher", "experienced"] },
     hasPassport: { type: Boolean, default: false },

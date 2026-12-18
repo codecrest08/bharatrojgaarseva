@@ -45,7 +45,7 @@ export function SiteHeader({
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-saffron-light text-sm font-bold text-saffron">
             {logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logoUrl} alt={brandEn} className="h-9 w-9 object-contain" />
+              <img src={logoUrl} alt={brandHi} className="h-9 w-9 object-contain" />
             ) : (
               "BRS"
             )}
@@ -54,7 +54,9 @@ export function SiteHeader({
             <p className="truncate font-hindi text-base font-bold leading-tight text-foreground sm:text-lg">
               {brandHi}
             </p>
-            <p className="truncate text-xs font-medium text-muted-foreground sm:text-sm">{brandEn}</p>
+            {brandEn !== brandHi ? (
+              <p className="truncate text-xs font-medium text-muted-foreground sm:text-sm">{brandEn}</p>
+            ) : null}
           </div>
         </Link>
 

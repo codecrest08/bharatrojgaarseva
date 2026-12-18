@@ -3,7 +3,7 @@ import { LocalizedStringSchema, type AnyModel } from "./shared";
 
 const SiteSettingsSchema = new Schema(
   {
-    organizationName: { type: LocalizedStringSchema, default: () => ({ en: "Bharat Rojgar Seva", hi: "भारत रोजगार सेवा" }) },
+    organizationName: { type: LocalizedStringSchema, default: () => ({ en: "भारत रोजगार मंच", hi: "भारत रोजगार मंच" }) },
     logoUrl: { type: String, default: "" },
     faviconUrl: { type: String, default: "" },
     websiteUrl: { type: String, default: "" },
@@ -47,19 +47,19 @@ const SiteSettingsSchema = new Schema(
       confirmationMessage: {
         type: LocalizedStringSchema,
         default: () => ({
-          en: "Thank you for registering with Bharat Rojgar Seva.",
-          hi: "भारत रोजगार सेवा में पंजीकरण के लिए धन्यवाद।",
+          en: "Thank you for registering with भारत रोजगार मंच.",
+          hi: "भारत रोजगार मंच में पंजीकरण के लिए धन्यवाद।",
         }),
       },
     },
     whatsappTemplates: {
       candidateRegistration: {
         type: String,
-        default: "Namaste! I want to register as a candidate with Bharat Rojgar Seva.",
+        default: "Namaste! I want to register as a candidate with भारत रोजगार मंच.",
       },
       employerRegistration: {
         type: String,
-        default: "Namaste! I want to register as an employer with Bharat Rojgar Seva.",
+        default: "Namaste! I want to register as an employer with भारत रोजगार मंच.",
       },
       eventRegistration: {
         type: String,
@@ -71,21 +71,21 @@ const SiteSettingsSchema = new Schema(
       },
       generalEnquiry: {
         type: String,
-        default: "Namaste! I have an enquiry about Bharat Rojgar Seva.",
+        default: "Namaste! I have an enquiry about भारत रोजगार मंच.",
       },
       contactSupport: {
         type: String,
-        default: "Namaste! I need support from Bharat Rojgar Seva.",
+        default: "Namaste! I need support from भारत रोजगार मंच.",
       },
     },
     seo: {
-      title: { type: LocalizedStringSchema, default: () => ({ en: "Bharat Rojgar Seva", hi: "भारत रोजगार सेवा" }) },
+      title: { type: LocalizedStringSchema, default: () => ({ en: "भारत रोजगार मंच", hi: "भारत रोजगार मंच" }) },
       description: { type: LocalizedStringSchema, default: () => ({ en: "", hi: "" }) },
       ogImage: { type: String, default: "" },
       allowIndexing: { type: Boolean, default: true },
     },
     email: {
-      senderName: { type: String, default: "Bharat Rojgar Seva" },
+      senderName: { type: String, default: "भारत रोजगार मंच" },
       senderEmail: { type: String, default: "" },
       adminRecipients: { type: [String], default: [] },
       toggles: {

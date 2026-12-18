@@ -7,14 +7,23 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { MediaLibrary, type MediaItem } from "@/components/admin/media-library";
+import type { ModuleKey } from "@/lib/permissions/roles";
 
 const imageTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 const maxImageBytes = 10 * 1024 * 1024;
 
-function uploadImage(file: File, folder: string, onProgress: (progress: number) => void) {
+function uploadImage(
+  file: File,
+  folder: string,
+  module: ModuleKey,
+  action: "create" | "edit",
+  onProgress: (progress: number) => void
+) {
   return new Promise<MediaItem>((resolve, reject) => {
     const request = new XMLHttpRequest();
     request.open("POST", "/api/admin/media");
+    request.setRequestHeader("x-admin-content-module", module);
+    request.setRequestHeader("x-admin-content-action", action);
     request.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
     };
@@ -47,12 +56,18 @@ export function ImageField({
   assetName,
   defaultAssetId = "",
   folder = "banners",
+  module = "media_library",
+  action = "create",
+  showLibrary = true,
 }: {
   name: string;
   defaultValue: string;
   assetName?: string;
   defaultAssetId?: string;
   folder?: string;
+  module?: ModuleKey;
+  action?: "create" | "edit";
+  showLibrary?: boolean;
 }) {
   const [value, setValue] = React.useState(defaultValue);
   const [assetId, setAssetId] = React.useState(defaultAssetId);
@@ -96,7 +111,7 @@ export function ImageField({
     setUploading(true);
     setError("");
     try {
-      const item = await uploadImage(file, folder, setProgress);
+      const item = await uploadImage(file, folder, module, action, setProgress);
       setValue(item.url);
       setAssetId(item._id);
       setFile(null);
@@ -153,9 +168,11 @@ export function ImageField({
             event.target.value = "";
           }}
         />
-        <Button type="button" variant="outline" onClick={() => setOpen(true)}>
-          <ImageIcon /> Library
-        </Button>
+        {showLibrary ? (
+          <Button type="button" variant="outline" onClick={() => setOpen(true)}>
+            <ImageIcon /> Library
+          </Button>
+        ) : null}
         {value || file ? (
           <Button type="button" variant="ghost" size="icon" onClick={clearImage} aria-label="Remove image">
             <X />

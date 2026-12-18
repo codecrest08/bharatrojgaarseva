@@ -10,7 +10,8 @@ export type AdminRole =
   | "content_manager"
   | "event_manager"
   | "recruitment_manager"
-  | "support_executive";
+  | "support_executive"
+  | "employer";
 
 export type PermissionAction =
   | "view"

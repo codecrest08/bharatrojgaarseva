@@ -18,11 +18,11 @@ const notoDevanagari = Noto_Sans_Devanagari({
 
 export const metadata: Metadata = {
   title: {
-    default: "Bharat Rojgar Seva | भारत रोजगार सेवा",
-    template: "%s | Bharat Rojgar Seva",
+    default: "भारत रोजगार मंच",
+    template: "%s | भारत रोजगार मंच",
   },
   description:
-    "Bharat Rojgar Seva connects job seekers and employers across India through employment events, WhatsApp registration, and recruitment opportunities.",
+    "भारत रोजगार मंच connects job seekers and employers across India through employment events, WhatsApp registration, and recruitment opportunities.",
   metadataBase: siteUrl,
 };
 

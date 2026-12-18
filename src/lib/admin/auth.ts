@@ -26,8 +26,11 @@ export async function requireAdmin(
   if (session.user.needsPasswordChange) {
     redirect("/admin/initial-password");
   }
-  if (module && !can(session.user.role, module, action)) {
-    redirect("/admin/dashboard");
+  if (
+    (session.user.role === "employer" && !module) ||
+    (module && !can(session.user.role, module, action))
+  ) {
+    redirect(session.user.role === "employer" ? "/admin/jobs" : "/admin/dashboard");
   }
   return session;
 }

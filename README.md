@@ -9,6 +9,8 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 The seed command requires a reachable MongoDB URI and does not fall back to local MongoDB. Configure `MONGODB_URI`, `DB_NAME`, `AUTH_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in the deployment platform before running the seed command there. Keep the same `AUTH_SECRET` configured for the running app so existing sessions remain valid. Never expose these server-only values through `NEXT_PUBLIC_*`.
 
+To create the restricted Employer account, run `npm run db:seed-employer` locally. It creates `employer@gmail.com` with the temporary password `1234` by default; set `EMPLOYER_EMAIL` or `EMPLOYER_PASSWORD` to override either value. For production, set `MONGODB_URI`, `DB_NAME`, `EMPLOYER_EMAIL`, and `EMPLOYER_PASSWORD`, then run `npx tsx scripts/seed-employer.ts`. The seed updates only an existing Employer account and refuses to change an account with another role. Employer access is limited to vacancies and events.
+
 Admin login normally validates an active MongoDB account. If MongoDB cannot be reached or the account lookup fails, the server accepts the exact configured `ADMIN_EMAIL` and `ADMIN_PASSWORD` as emergency Super Admin credentials. When MongoDB recovers, that fallback session is checked against the active database account and configured password. A failed last-login timestamp update does not block sign-in. Admin data operations still require MongoDB to be available.
 
 ## Vacancy image uploads

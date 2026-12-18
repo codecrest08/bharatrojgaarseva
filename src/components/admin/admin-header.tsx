@@ -35,12 +35,14 @@ export function AdminHeader({
             <span className="hidden sm:inline">View Website</span>
           </Link>
         </Button>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/admin/account/password" aria-label="Change password">
-            <KeyRound className="size-4" />
-            <span className="hidden sm:inline">Password</span>
-          </Link>
-        </Button>
+        {role !== "employer" ? (
+          <Button asChild variant="outline" size="sm">
+            <Link href="/admin/account/password" aria-label="Change password">
+              <KeyRound className="size-4" />
+              <span className="hidden sm:inline">Password</span>
+            </Link>
+          </Button>
+        ) : null}
         <form action={logoutAdmin}>
           <Button type="submit" variant="ghost" size="sm">
             <LogOut className="size-4" />

@@ -61,7 +61,7 @@ export async function isEmailEnabled(toggle: EmailToggle) {
 
 async function deliver(logId: string, to: string, subject: string, html: string) {
   const settings = await getEmailSettings();
-  const fromName = settings.senderName || process.env.SMTP_FROM_NAME || "Bharat Rojgar Seva";
+  const fromName = settings.senderName || process.env.SMTP_FROM_NAME || "भारत रोजगार मंच";
   const fromEmail =
     process.env.SMTP_FROM_EMAIL || process.env.SMTP_EMAIL || settings.senderEmail || "";
   const log = await EmailLog.findById(logId);
@@ -166,7 +166,7 @@ export function baseEmailTemplate(title: string, bodyHtml: string) {
         <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border:1px solid #E5E7EB;border-radius:12px;overflow:hidden;">
           <tr>
             <td style="background:#EA580C;color:#fff;padding:20px 24px;font-size:20px;font-weight:bold;">
-              Bharat Rojgar Seva
+              भारत रोजगार मंच
             </td>
           </tr>
           <tr>
@@ -177,7 +177,7 @@ export function baseEmailTemplate(title: string, bodyHtml: string) {
           </tr>
           <tr>
             <td style="padding:16px 24px;background:#FFFBF2;color:#64748B;font-size:12px;">
-              &copy; ${new Date().getFullYear()} Bharat Rojgar Seva
+              &copy; ${new Date().getFullYear()} भारत रोजगार मंच
             </td>
           </tr>
         </table>

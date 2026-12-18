@@ -12,7 +12,7 @@ export default async function Page() {
     page = await ContentPage.findOne({ slug: "terms-and-conditions", status: "published" }).lean();
   } catch {}
   const title = page ? pickLocalized(page.title, locale) : (locale === "hi" ? "नियम और शर्तें" : "Terms and Conditions");
-  const body = page ? pickLocalized(page.content, locale) : "Terms governing use of the Bharat Rojgar Seva platform.";
+  const body = page ? pickLocalized(page.content, locale) : "Terms governing use of the भारत रोजगार मंच platform.";
   return (
     <div className={"bg-stone py-12"}>
       <div className={"container-site max-w-3xl"}>

@@ -17,7 +17,7 @@ export async function emailCandidateRegistration(candidate: Person) {
     await sendEmail({
       to: candidate.email,
       toggle: "candidateRegistration",
-      subject: "Bharat Rojgar Seva – Registration confirmed",
+      subject: "भारत रोजगार मंच – Registration confirmed",
       emailType: "candidate_registration",
       html: baseEmailTemplate(
         "Registration confirmed",
@@ -49,7 +49,7 @@ export async function emailEmployerReceived(request: {
     await sendEmail({
       to: request.email,
       toggle: "employerRegistration",
-      subject: "Bharat Rojgar Seva – Employer enquiry received",
+      subject: "भारत रोजगार मंच – Employer enquiry received",
       emailType: "employer_registration",
       html: baseEmailTemplate(
         "Employer enquiry received",
@@ -80,7 +80,7 @@ export async function emailEmployerDecision(
   await sendEmail({
     to: request.email,
     toggle: "employerDecision",
-    subject: `Bharat Rojgar Seva – Employer request ${decision}`,
+    subject: `भारत रोजगार मंच – Employer request ${decision}`,
     emailType: `employer_${decision}`,
     html: baseEmailTemplate(
       approved ? "Employer request approved" : "Employer request update",
@@ -205,11 +205,12 @@ export async function emailContactNotification(input: {
 
 export async function emailEmploymentEnquiryNotification(input: {
   id: string;
+  trade: string;
   name: string;
   mobile: string;
   gender: string;
   dateOfBirth: string;
-  age: number;
+  age?: number;
   cityState: string;
   qualification: string;
   interestedCountry: string;
@@ -220,11 +221,12 @@ export async function emailEmploymentEnquiryNotification(input: {
   hasPassportCopy: boolean;
 }) {
   const rows = [
+    ["Trade", input.trade],
     ["Full name", input.name],
     ["Mobile number", input.mobile],
     ["Gender", input.gender],
     ["Date of birth", input.dateOfBirth],
-    ["Age", String(input.age)],
+    ["Age", input.age === undefined ? "" : String(input.age)],
     ["Current city and state", input.cityState],
     ["Educational qualification", input.qualification],
     ["Interested country", input.interestedCountry],
@@ -237,7 +239,7 @@ export async function emailEmploymentEnquiryNotification(input: {
 
   return sendAdminEmail({
     toggle: "contactNotification",
-    subject: `New employment enquiry: ${input.name}`,
+    subject: `New employment enquiry: ${input.name || "Details not provided"}`,
     emailType: "admin_employment_enquiry",
     payload: { enquiryId: input.id },
     html: baseEmailTemplate(
@@ -257,7 +259,7 @@ export async function emailEmploymentEnquiryNotification(input: {
 export async function emailPasswordReset(to: string, name: string, resetUrl: string) {
   return sendEmail({
     to,
-    subject: "Reset your Bharat Rojgar Seva admin password",
+    subject: "Reset your भारत रोजगार मंच admin password",
     emailType: "password_reset",
     html: baseEmailTemplate(
       "Reset your password",

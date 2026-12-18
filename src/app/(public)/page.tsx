@@ -50,10 +50,7 @@ const BharatRojgarLogo = () => (
     </div>
     <div className="flex flex-col leading-tight">
       <span className="text-[19px] font-extrabold tracking-tight text-[#1E3A8A]">
-        भारत रोजगार सेवा
-      </span>
-      <span className="text-[12px] font-bold tracking-wide text-[#475569]">
-        Bharat Rojgar Sewa
+        भारत रोजगार मंच
       </span>
     </div>
   </div>
@@ -406,7 +403,7 @@ export default function App() {
     {
       name: 'Er. Pankaj Kumar',
       role: 'Founder & CEO',
-      org: 'Bharat Rojgar Sewa',
+      org: 'भारत रोजगार मंच',
       initials: 'PK',
       bgGradient: 'from-blue-600 to-indigo-700'
     },
@@ -433,7 +430,7 @@ export default function App() {
     },
     {
       q: 'क्या यह नौकरी पाने के लिए निःशुल्क है?',
-      a: 'जी हाँ! भारत रोजगार सेवा और रोजगार महोत्सव उम्मीदवारों (Job Seekers) के लिए 100% निःशुल्क है। किसी भी प्रकार का कोई शुल्क नहीं लिया जाता है।'
+      a: 'जी हाँ! भारत रोजगार मंच और रोजगार महोत्सव उम्मीदवारों (Job Seekers) के लिए 100% निःशुल्क है। किसी भी प्रकार का कोई शुल्क नहीं लिया जाता है।'
     },
     {
       q: 'रजिस्ट्रेशन कैसे करें?',
@@ -1317,12 +1314,12 @@ export default function App() {
               <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">Our Team</h2>
             </div>
             <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
-              अनुभवी नेतृत्व और सलाहकारों की वह टीम, जो भारत रोजगार सेवा को विश्वसनीय, प्रभावी और बड़े स्तर पर रोजगार समाधान बनाने के लिए समर्पित है।
+              अनुभवी नेतृत्व और सलाहकारों की वह टीम, जो भारत रोजगार मंच को विश्वसनीय, प्रभावी और बड़े स्तर पर रोजगार समाधान बनाने के लिए समर्पित है।
             </p>
           </div>
 
           <button
-            onClick={() => setModalInfo({ title: 'Bharat Rojgar Sewa Leadership Team', desc: 'Er. Pankaj Kumar (Founder & CEO), T. P. Singh (Advisor - Industry & Skill Development), और Dr. A. K. Singh (Advisor - Employment & HR) के नेतृत्व में 50+ समन्वयकों की टीम कार्यरत है।' })}
+            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: 'Er. Pankaj Kumar (Founder & CEO), T. P. Singh (Advisor - Industry & Skill Development), और Dr. A. K. Singh (Advisor - Employment & HR) के नेतृत्व में 50+ समन्वयकों की टीम कार्यरत है।' })}
             className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
           >
             Meet the Complete Team <ArrowRight className="w-4 h-4" />
@@ -1434,13 +1431,13 @@ export default function App() {
               Find your next job or the right candidate across India.
             </h2>
             <p className="text-xs sm:text-sm font-semibold text-slate-700 mt-1.5">
-              अभी WhatsApp पर जुड़ें और भारत रोजगार सेवा के साथ
+              अभी WhatsApp पर जुड़ें और भारत रोजगार मंच के साथ
               <br className="hidden sm:inline" /> रोजगार के नए अवसरों से जुड़ें!
             </p>
 
             <div className="mt-4">
               <button
-                onClick={() => openWhatsApp('नमस्ते! मैं भारत रोजगार सेवा के साथ जुड़ना चाहता/चाहती हूँ।')}
+                onClick={() => openWhatsApp('नमस्ते! मैं भारत रोजगार मंच के साथ जुड़ना चाहता/चाहती हूँ।')}
                 className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-extrabold px-6 py-3 rounded-xl shadow-md transition transform hover:-translate-y-0.5 cursor-pointer text-sm"
               >
                 <WhatsAppIcon className="w-5 h-5" />
@@ -1553,7 +1550,7 @@ export default function App() {
 
         {/* Bottom Copyright Line */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-4 text-center text-[11px] font-semibold text-slate-500">
-          © 2025 Bharat Rojgar Sewa. All Rights Reserved. &nbsp;|&nbsp; A National Employment & Hiring Platform &nbsp;|&nbsp; Built for India&apos;s Workforce
+          © 2025 भारत रोजगार मंच. All Rights Reserved. &nbsp;|&nbsp; A National Employment & Hiring Platform &nbsp;|&nbsp; Built for India&apos;s Workforce
         </div>
       </footer>
 

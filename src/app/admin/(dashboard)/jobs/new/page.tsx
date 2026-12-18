@@ -23,6 +23,7 @@ export default async function NewVacancyPage() {
         values={defaultFormValues(config)}
         refOptions={{}}
         canEdit={can(session.user.role, "jobs", "create") && can(session.user.role, "jobs", "publish")}
+        canUseMediaLibrary={can(session.user.role, "media_library", "view")}
       />
     </div>
   );

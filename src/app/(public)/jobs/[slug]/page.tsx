@@ -74,7 +74,7 @@ export default async function JobDetailPage({ params }: { params: Promise<{ slug
     employmentType: job.employmentType,
     hiringOrganization: {
       "@type": "Organization",
-      name: pickLocalized(company?.name, "en") || "Bharat Rojgar Seva",
+      name: pickLocalized(company?.name, "en") || "भारत रोजगार मंच",
     },
     jobLocation: {
       "@type": "Place",
