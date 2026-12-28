@@ -12,7 +12,7 @@ const SiteSettingsSchema = new Schema(
     timezone: { type: String, default: "Asia/Kolkata" },
     contact: {
       phones: { type: [String], default: [] },
-      whatsappNumber: { type: String, default: "" },
+      whatsappNumber: { type: String, default: "918178469927" },
       email: { type: String, default: "" },
       address: { type: LocalizedStringSchema, default: () => ({ en: "", hi: "" }) },
       googleMapsUrl: { type: String, default: "" },

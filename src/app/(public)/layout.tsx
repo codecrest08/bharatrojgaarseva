@@ -66,13 +66,12 @@ async function PublicChrome({ children }: { children: React.ReactNode }) {
 
   const brandEn = "भारत रोजगार मंच";
   const brandHi = "भारत रोजगार मंच";
-  const whatsappNumber = settings?.contact?.whatsappNumber || "919999999999";
   const whatsappMessage = fillTemplate(
     settings?.whatsappTemplates?.candidateRegistration ||
       "Namaste! I want to register as a candidate with भारत रोजगार मंच.",
     {}
   );
-  const whatsappUrl = buildWhatsAppUrl(whatsappNumber, whatsappMessage);
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
 
   return (
     <PublicChromeVisibility
@@ -86,17 +85,17 @@ async function PublicChrome({ children }: { children: React.ReactNode }) {
                   text: announcement.text,
                   backgroundColor: announcement.backgroundColor,
                   textColor: announcement.textColor,
-                  phoneNumbers: announcement.phoneNumbers,
+                  phoneNumbers: [SITE_CONTACT_PHONE],
                   linkUrl: announcement.linkUrl,
                   isScrolling: announcement.isScrolling,
                 }
               : {
                   text: {
                     en: "Free Rojgar Mahotsav registration open. Contact us for employment opportunities.",
-                    hi: "निःशुल्क रोजगार महोत्सव पंजीकरण खुला है। रोजगार अवसरों के लिए संपर्क करें।",
+                    hi: "भारत में रोजगार सेवाएँ निःशुल्क हैं। विदेश में रोजगार सेवाओं पर लागू शुल्क देय होंगे।",
                   },
                   backgroundColor: "#EA580C",
-                  phoneNumbers: settings?.contact?.phones || [],
+                  phoneNumbers: [SITE_CONTACT_PHONE],
                 }
           }
         />

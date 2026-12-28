@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from "next/link";
 import Image from "next/image";
 import { SITE_CONTACT_PHONE, SITE_CONTACT_TEL, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
+import { SITE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { JobCard } from "@/components/public/home/job-card";
 import {
   Phone,
@@ -15,7 +16,6 @@ import {
   ArrowRight,
   Briefcase,
   Users,
-  Zap,
   ShieldCheck,
   Building2,
   Settings,
@@ -260,6 +260,10 @@ function formatEventTime(value: string, lang: string) {
   }).format(date);
 }
 
+function replaceFairBrand(value?: string) {
+  return (value || "").replaceAll("भारत रोजगार महोत्सव", "भारत रोजगार मंच");
+}
+
 export default function App() {
   const [lang, setLang] = useState('HI');
   const [openFaq, setOpenFaq] = useState(0);
@@ -336,8 +340,8 @@ export default function App() {
     };
   }, []);
 
-  const openWhatsApp = (message = 'नमस्ते! मुझे भारत रोजगार महोत्सव के बारे में जानकारी चाहिए।') => {
-    const url = `https://wa.me/918527595775?text=${encodeURIComponent(message)}`;
+  const openWhatsApp = (message = 'नमस्ते! मुझे भारत रोजगार मंच के बारे में जानकारी चाहिए।') => {
+    const url = `https://wa.me/${SITE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -425,16 +429,16 @@ export default function App() {
 
   const faqs = [
     {
-      q: 'भारत रोजगार महोत्सव क्या है?',
-      a: 'भारत रोजगार महोत्सव देश-विदेश की प्रतिष्ठित कंपनियों और नौकरी चाहने वाले युवाओं को एक ही मंच पर जोड़ने वाला एक विशाल रोजगार अभियान है, जहाँ WhatsApp के माध्यम से निःशुल्क पंजीकरण और सीधा इंटरव्यू होता है।'
+      q: 'भारत रोजगार मंच क्या है?',
+      a: 'भारत रोजगार मंच देश-विदेश की प्रतिष्ठित कंपनियों और नौकरी चाहने वाले युवाओं को एक ही मंच पर जोड़ने वाला रोजगार अभियान है, जहाँ WhatsApp के माध्यम से पंजीकरण और सीधा इंटरव्यू होता है।'
     },
     {
       q: 'क्या यह नौकरी पाने के लिए निःशुल्क है?',
-      a: 'जी हाँ! भारत रोजगार मंच और रोजगार महोत्सव उम्मीदवारों (Job Seekers) के लिए 100% निःशुल्क है। किसी भी प्रकार का कोई शुल्क नहीं लिया जाता है।'
+      a: 'भारत में रोजगार सेवाएँ निःशुल्क हैं। विदेश में रोजगार सेवाओं पर लागू शुल्क देय होंगे।'
     },
     {
       q: 'रजिस्ट्रेशन कैसे करें?',
-      a: 'आप पेज पर दिए गए "WhatsApp से पंजीकरण करें" बटन पर क्लिक करके या +91 85275 95775 पर WhatsApp मैसेज भेजकर केवल 2 मिनट में अपना रजिस्ट्रेशन पूरा कर सकते हैं।'
+      a: 'आप पेज पर दिए गए "WhatsApp से पंजीकरण करें" बटन पर क्लिक करके या +91 8178469927 पर WhatsApp मैसेज भेजकर अपना रजिस्ट्रेशन पूरा कर सकते हैं।'
     },
     {
       q: 'क्या सिर्फ उत्तर प्रदेश के उम्मीदवार हिस्सा ले सकते हैं?',
@@ -452,17 +456,17 @@ export default function App() {
 
   const spotlightEvent = latestEvents[0];
   const spotlightTitle = spotlightEvent
-    ? spotlightEvent.title[lang === "HI" ? "hi" : "en"] ||
+    ? replaceFairBrand(spotlightEvent.title[lang === "HI" ? "hi" : "en"] ||
       spotlightEvent.title.en ||
       spotlightEvent.title.hi ||
-      (lang === "HI" ? "रोजगार कार्यक्रम" : "Employment event")
+      (lang === "HI" ? "रोजगार कार्यक्रम" : "Employment event"))
     : "";
   const spotlightLocation = spotlightEvent ? getEventLocation(spotlightEvent, lang) : "";
   const spotlightDescription = spotlightEvent
-    ? spotlightEvent.description?.[lang === "HI" ? "hi" : "en"] ||
+    ? replaceFairBrand(spotlightEvent.description?.[lang === "HI" ? "hi" : "en"] ||
       spotlightEvent.description?.en ||
       spotlightEvent.description?.hi ||
-      ""
+      "")
     : "";
   const spotlightImage = spotlightEvent?.bannerUrl || spotlightEvent?.cityImageUrl;
   const spotlightMapUrl =
@@ -472,24 +476,21 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF8F5] text-[#1E293B] font-sans antialiased selection:bg-orange-200 selection:text-orange-900">
       {/* 1. TOP ANNOUNCEMENT BAR */}
-      <div className="bg-[#FFF4E5] border-b border-orange-200/70 py-1.5 px-4 text-[12px] sm:text-[13px]">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-4 text-[#334155] font-medium">
-            <span className="inline-flex items-center gap-1.5 font-semibold text-[#1E293B]">
-              <span className="text-orange-600">📢</span> रोजगार महोत्सव पूरी तरह निःशुल्क है।
-            </span>
-            <span className="hidden md:inline text-orange-300">|</span>
-            <span className="inline-flex items-center gap-1.5">
-              किसी भी जानकारी के लिए संपर्क करें:
-              <a href="tel:+918527595775" className="font-bold text-[#0F172A] hover:text-orange-600 inline-flex items-center gap-1">
-                <Phone className="w-3.5 h-3.5 text-orange-600" /> +91 85275 95775
-              </a>
-              <span className="text-slate-400">|</span>
-              <a href="tel:+919311350139" className="font-bold text-[#0F172A] hover:text-orange-600">
-                +91 93113 50139
-              </a>
+      <div className="bg-[#FFF4E5] border-b border-orange-200/70 px-4 py-2 text-[11px] leading-snug sm:py-1.5 sm:text-[13px]">
+        <div className="max-w-7xl mx-auto flex flex-col items-start justify-between gap-1.5 sm:flex-row sm:items-center sm:gap-2">
+          <div className="flex min-w-0 items-start gap-1.5 font-medium text-[#334155] sm:items-center">
+            <span className="shrink-0 text-orange-600" aria-hidden="true">📢</span>
+            <span className="font-semibold text-[#1E293B]">
+              भारत में रोजगार सेवाएँ निःशुल्क हैं। विदेश में रोजगार सेवाओं पर लागू शुल्क देय होंगे।
             </span>
           </div>
+          <a
+            href={SITE_CONTACT_TEL}
+            className="inline-flex shrink-0 items-center gap-1 font-bold text-[#0F172A] whitespace-nowrap hover:text-orange-600"
+          >
+            <Phone className="h-3.5 w-3.5 shrink-0 text-orange-600" />
+            {SITE_CONTACT_PHONE}
+          </a>
           <div className="hidden sm:block">
             <span className="bg-green-100 text-[#15803D] border border-green-300 px-3 py-0.5 rounded-full text-xs font-bold">
               देशभर में रोजगार, हर युवा के लिए अवसर
@@ -611,64 +612,50 @@ export default function App() {
           src="/rojgaar banner.png"
           alt=""
           fill
-          preload
+          loading="eager"
           unoptimized
           sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1280px) calc(100vw - 3rem), 1280px"
-          className="z-0 object-cover object-right"
+          className="z-0 hidden object-cover object-right sm:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 z-10 bg-gradient-to-r from-[#FFF9F2]/60 via-[#FFF9F2]/30 to-transparent"
+          className="absolute inset-0 z-10 hidden bg-gradient-to-r from-[#FFF9F2]/60 via-[#FFF9F2]/30 to-transparent sm:block"
         />
         {/* Subtle decorative radial glow */}
-        <div className="pointer-events-none absolute -right-24 -top-24 z-20 h-96 w-96 rounded-full bg-orange-300/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 z-20 h-80 w-80 rounded-full bg-green-300/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 z-20 hidden h-96 w-96 rounded-full bg-orange-300/20 blur-3xl sm:block" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 z-20 hidden h-80 w-80 rounded-full bg-green-300/15 blur-3xl sm:block" />
+        <div
+          aria-hidden="true"
+          className="absolute right-0 top-[14%] z-20 hidden h-[33%] w-[21%] items-center justify-center bg-white sm:flex"
+          style={{ clipPath: "polygon(6% 9%, 94% 0, 100% 90%, 12% 100%)" }}
+        >
+          <span className="whitespace-nowrap font-hindi text-[clamp(7px,2.4vw,30px)] font-bold leading-none text-[#E25B3E]">
+            भारत रोजगार मंच
+          </span>
+        </div>
 
-        <div className="relative z-30 mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 lg:py-12">
+        <div className="relative z-30 mx-auto hidden max-w-7xl px-4 pb-10 pt-8 sm:block sm:px-6 lg:py-12">
           {/* Left Hero Column */}
           <div className="max-w-3xl space-y-5 lg:max-w-[60%]">
             <div className="inline-flex items-center gap-2 bg-white/90 border border-orange-200 px-3.5 py-1.5 rounded-full shadow-2xs">
               <Calendar className="w-4 h-4 text-[#EA580C]" />
               <span className="text-xs sm:text-sm font-bold text-[#9A3412]">
-                Bharat Rojgar Mahotsav
+                भारत रोजगार मंच
               </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-black leading-[1.2] tracking-tight text-[#0F172A]">
-              <span className="text-[#EA580C]">भारत रोजगार महोत्सव</span> –{' '}
-              <span className="block sm:inline">देश-विदेश में रोजगार के अवसर</span>
+              भारत रोजगार मंच में आपका हार्दिक स्वागत है।
             </h1>
 
-            <p className="text-base sm:text-lg text-[#334155] font-medium max-w-2xl leading-relaxed">
-              नौकरी पाने और योग्य उम्मीदवारों को नियुक्त करने के लिए भारत का तेज, सरल और WhatsApp-आधारित रोजगार प्लेटफॉर्म।
+            <p className="text-base sm:text-lg font-semibold text-[#334155]">
+              देश-विदेश का रोजगार का अवसर
             </p>
-
-            {/* 3 Feature Highlight Pills */}
-            <div className="flex flex-wrap items-center gap-4 pt-1 text-xs sm:text-sm font-semibold text-[#1E293B]">
-              <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
-                  <Briefcase className="w-4 h-4" />
-                </span>
-                <span>Jobs in India & Abroad</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-                  <Users className="w-4 h-4" />
-                </span>
-                <span>Direct Employer Connect</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
-                  <Zap className="w-4 h-4" />
-                </span>
-                <span>Fast & Simple (WhatsApp)</span>
-              </div>
-            </div>
 
             {/* Hero CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
-                onClick={() => openWhatsApp('नमस्ते! मैं भारत रोजगार महोत्सव में पंजीकरण करना चाहता/चाहती हूँ।')}
+                onClick={() => openWhatsApp('नमस्ते! मैं भारत रोजगार मंच में पंजीकरण करना चाहता/चाहती हूँ।')}
                 className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold px-5 py-3 rounded-xl shadow-md shadow-green-600/20 transition transform hover:-translate-y-0.5 cursor-pointer text-sm sm:text-base"
               >
                 <WhatsAppIcon className="w-5 h-5" />
@@ -694,6 +681,44 @@ export default function App() {
             </div>
           </div>
 
+        </div>
+        <div className="relative z-30 mx-auto max-w-7xl px-4 pb-6 sm:hidden">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-orange-200/70 bg-orange-50 shadow-sm">
+            <Image
+              src="/rojgaar banner.png"
+              alt=""
+              fill
+              loading="eager"
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute left-[78.8%] top-[14%] z-10 flex h-[33%] w-[21.2%] items-center justify-center bg-white"
+              style={{ clipPath: "polygon(6% 9%, 94% 0, 100% 90%, 12% 100%)" }}
+            >
+              <span className="whitespace-nowrap font-hindi text-[clamp(7px,2.4vw,30px)] font-bold leading-none text-[#E25B3E]">
+                भारत रोजगार मंच
+              </span>
+            </div>
+          </div>
+          <div className="pt-4">
+            <h1 className="font-hindi text-[24px] font-black leading-tight tracking-tight text-[#0F172A]">
+              भारत रोजगार मंच में आपका हार्दिक स्वागत है।
+            </h1>
+            <p className="mt-1.5 font-hindi text-base font-semibold text-[#334155]">
+              देश-विदेश का रोजगार का अवसर
+            </p>
+            <button
+              onClick={() => openWhatsApp('नमस्ते! मैं भारत रोजगार मंच में पंजीकरण करना चाहता/चाहती हूँ।')}
+              className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#16A34A] px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#15803D]"
+            >
+              <WhatsAppIcon className="h-5 w-5 shrink-0" />
+              WhatsApp से पंजीकरण करें
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -836,13 +861,9 @@ export default function App() {
               </div>
 
               <div className="space-y-1.5 text-sm font-extrabold text-[#0F172A]">
-                <a href="tel:+918527595775" className="flex items-center gap-2 hover:text-orange-600">
+                <a href={SITE_CONTACT_TEL} className="flex items-center gap-2 whitespace-nowrap hover:text-orange-600">
                   <Phone className="w-4 h-4 text-orange-600 shrink-0" />
-                  <span>+91 85275 95775</span>
-                </a>
-                <a href="tel:+919311350139" className="flex items-center gap-2 hover:text-orange-600">
-                  <Phone className="w-4 h-4 text-orange-600 shrink-0" />
-                  <span>+91 93113 50139</span>
+                  <span>{SITE_CONTACT_PHONE}</span>
                 </a>
               </div>
 
@@ -920,7 +941,7 @@ export default function App() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={event.bannerUrl || event.cityImageUrl}
-                    alt={event.title[lang === "HI" ? "hi" : "en"] || event.title.en || "Event"}
+                    alt={replaceFairBrand(event.title[lang === "HI" ? "hi" : "en"] || event.title.en || "Event")}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
@@ -933,7 +954,7 @@ export default function App() {
               <div className="p-4 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="text-lg font-black text-[#0F172A]">
-                    {event.title[lang === "HI" ? "hi" : "en"] || event.title.en || event.title.hi}
+                    {replaceFairBrand(event.title[lang === "HI" ? "hi" : "en"] || event.title.en || event.title.hi)}
                   </h3>
                   <div className="flex items-center gap-1 text-xs font-medium text-slate-500 mt-0.5">
                     <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" />
@@ -955,7 +976,7 @@ export default function App() {
                   <Link
                     href={`/events/${event.slug}`}
                     className="w-8 h-8 rounded-full bg-orange-50 group-hover:bg-orange-500 text-orange-600 group-hover:text-white flex items-center justify-center transition"
-                    aria-label={`Details for ${event.title.en || event.title.hi}`}
+                    aria-label={`Details for ${replaceFairBrand(event.title.en || event.title.hi)}`}
                   >
                     <ArrowRight className="w-4 h-4" />
                   </Link>
@@ -1364,7 +1385,7 @@ export default function App() {
           </div>
 
           <button
-            onClick={() => openWhatsApp('नमस्ते! मेरा भारत रोजगार महोत्सव से जुड़ा एक प्रश्न है।')}
+            onClick={() => openWhatsApp('नमस्ते! मेरा भारत रोजगार मंच से जुड़ा एक प्रश्न है।')}
             className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
           >
             View All FAQs <ArrowRight className="w-4 h-4" />

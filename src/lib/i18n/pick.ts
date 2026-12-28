@@ -6,5 +6,8 @@ export function pickLocalized(
   locale: Locale
 ): string {
   if (!value) return "";
-  return value[locale] || value.en || value.hi || "";
+  return (value[locale] || value.en || value.hi || "").replaceAll(
+    "भारत रोजगार महोत्सव",
+    "भारत रोजगार मंच"
+  );
 }

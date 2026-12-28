@@ -2,6 +2,7 @@
 import { getDictionary } from "@/lib/i18n/locale";
 import { getSiteSettings } from "@/services/settings";
 import { connectDB } from "@/lib/db/mongoose";
+import { SITE_CONTACT_PHONE } from "@/lib/site-contact";
 
 export const metadata = { title: "Contact Us" };
 
@@ -29,8 +30,8 @@ export default async function ContactPage() {
           </p>
           <div className="mt-6 space-y-2 text-sm text-muted-foreground">
             {settings?.contact?.email ? <p>Email: {settings.contact.email}</p> : null}
-            {settings?.contact?.phones?.[0] ? <p>Phone: {settings.contact.phones[0]}</p> : null}
-            {settings?.contact?.whatsappNumber ? <p>WhatsApp: {settings.contact.whatsappNumber}</p> : null}
+            <p>Phone: {SITE_CONTACT_PHONE}</p>
+            <p>WhatsApp: {SITE_CONTACT_PHONE}</p>
           </div>
         </div>
         <div className="rounded-2xl border bg-white p-6 soft-shadow">

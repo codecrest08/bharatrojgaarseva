@@ -1,7 +1,8 @@
-export function buildWhatsAppUrl(phone: string, message: string) {
-  const digits = phone.replace(/\D/g, "");
+export const SITE_WHATSAPP_NUMBER = "918178469927";
+
+export function buildWhatsAppUrl(message: string) {
   const text = encodeURIComponent(message);
-  return `https://wa.me/${digits}?text=${text}`;
+  return `https://wa.me/${SITE_WHATSAPP_NUMBER}?text=${text}`;
 }
 
 export function fillTemplate(

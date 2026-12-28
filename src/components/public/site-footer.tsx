@@ -72,7 +72,7 @@ export async function SiteFooter({
             {phone && (
               <a
                 href={`tel:${phone.replace(/[^\d+]/g, "")}`}
-                className="flex items-center gap-2 font-bold text-saffron transition-colors hover:text-[#C2410C]"
+                className="flex items-center gap-2 whitespace-nowrap font-bold text-saffron transition-colors hover:text-[#C2410C]"
               >
                 <Phone className="h-4 w-4 shrink-0" />
                 <span>{phone}</span>

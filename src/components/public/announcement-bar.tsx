@@ -42,12 +42,12 @@ export function AnnouncementBar({
           )}
         </div>
         {phones.length > 0 && (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-nowrap items-center gap-3">
             {phones.map((phone) => (
               <a
                 key={phone}
-                href={`tel:${phone}`}
-                className="inline-flex items-center gap-1 font-semibold hover:underline"
+                href={`tel:${phone.replace(/[^\d+]/g, "")}`}
+                className="inline-flex items-center gap-1 whitespace-nowrap font-semibold hover:underline"
               >
                 <Phone className="h-3.5 w-3.5" />
                 {phone}

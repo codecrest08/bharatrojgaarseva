@@ -35,7 +35,7 @@ async function main() {
       },
       contact: {
         phones: ["9999999999"],
-        whatsappNumber: "919999999999",
+        whatsappNumber: "918178469927",
         email: "support@example.com",
         address: {
           en: "SAMPLE Office Address, Lucknow, Uttar Pradesh",
@@ -81,7 +81,7 @@ async function main() {
     {
       title: {
         en: "SAMPLE Bharat Rojgar Mahotsav – Employment opportunities across India and abroad",
-        hi: "नमूना भारत रोजगार महोत्सव – देश-विदेश में रोजगार के अवसर",
+        hi: "नमूना भारत रोजगार मंच – देश-विदेश में रोजगार के अवसर",
       },
       description: {
         en: "SAMPLE hero content for local development only.",
@@ -116,7 +116,7 @@ async function main() {
     (await Event.create({
       title: {
         en: "SAMPLE Bharat Rojgar Mahotsav - Lucknow",
-        hi: "नमूना भारत रोजगार महोत्सव - लखनऊ",
+        hi: "नमूना भारत रोजगार मंच - लखनऊ",
       },
       slug: "sample-lucknow-mahotsav",
       description: {

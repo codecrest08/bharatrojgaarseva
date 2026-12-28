@@ -61,10 +61,8 @@ export default async function MahotsavFullDetailsPage() {
     // empty state
   }
 
-  const whatsappNumber = settings?.contact?.whatsappNumber || "919999999999";
   const eventTitle = event ? pickLocalized(event.title, locale) : "Rojgar Mahotsav";
   const whatsappUrl = buildWhatsAppUrl(
-    whatsappNumber,
     fillTemplate(settings?.whatsappTemplates?.eventRegistration || "Register for {eventName}", {
       eventName: eventTitle,
     })
@@ -91,7 +89,7 @@ export default async function MahotsavFullDetailsPage() {
       <div className="no-print border-b border-border bg-saffron text-white">
         <div className="container-site py-3 text-sm font-medium">
           {locale === "hi"
-            ? "निःशुल्क महोत्सव पंजीकरण खुला है"
+            ? "भारत में रोजगार सेवाएँ निःशुल्क हैं। विदेश में रोजगार सेवाओं पर लागू शुल्क देय होंगे।"
             : "Free Mahotsav registration is open"}
         </div>
       </div>
