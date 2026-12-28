@@ -1321,7 +1321,7 @@ export default function App() {
           </div>
 
           <button
-            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: 'Er. Pankaj Kumar (Founder & CEO), T. P. Singh (Advisor - Industry & Skill Development), और Dr. A. K. Singh (Advisor - Employment & HR) के नेतृत्व में 50+ समन्वयकों की टीम कार्यरत है।' })}
+            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: '50+ समन्वयकों की अनुभवी टीम नेतृत्व और सलाहकारों के मार्गदर्शन में रोजगार अवसरों से जुड़ी गतिविधियाँ संचालित करती है।' })}
             className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
           >
             Meet the Complete Team <ArrowRight className="w-4 h-4" />
@@ -1338,11 +1338,11 @@ export default function App() {
               <div
                 className={`w-16 h-16 rounded-full bg-gradient-to-br ${member.bgGradient} text-white flex flex-col items-center justify-center shrink-0 border-2 border-orange-200 shadow-xs`}
               >
-                <span className="text-lg font-black tracking-wider">{member.initials}</span>
+                <span className="hidden">{member.initials}</span>
               </div>
 
               <div>
-                <h3 className="text-base font-black text-[#0F172A]">{member.name}</h3>
+                <h3 className="hidden">{member.name}</h3>
                 <div className="text-xs font-extrabold text-[#EA580C] mt-0.5">
                   {member.role}
                 </div>
