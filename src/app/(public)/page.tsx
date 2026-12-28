@@ -624,16 +624,6 @@ export default function App() {
         {/* Subtle decorative radial glow */}
         <div className="pointer-events-none absolute -right-24 -top-24 z-20 hidden h-96 w-96 rounded-full bg-orange-300/20 blur-3xl sm:block" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 z-20 hidden h-80 w-80 rounded-full bg-green-300/15 blur-3xl sm:block" />
-        <div
-          aria-hidden="true"
-          className="absolute right-0 top-[14%] z-20 hidden h-[33%] w-[21%] items-center justify-center bg-white sm:flex"
-          style={{ clipPath: "polygon(6% 9%, 94% 0, 100% 90%, 12% 100%)" }}
-        >
-          <span className="whitespace-nowrap font-hindi text-[clamp(7px,2.4vw,30px)] font-bold leading-none text-[#E25B3E]">
-            भारत रोजगार मंच
-          </span>
-        </div>
-
         <div className="relative z-30 mx-auto hidden max-w-7xl px-4 pb-10 pt-8 sm:block sm:px-6 lg:py-12">
           {/* Left Hero Column */}
           <div className="max-w-3xl space-y-5 lg:max-w-[60%]">
@@ -693,15 +683,6 @@ export default function App() {
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div
-              aria-hidden="true"
-              className="absolute left-[78.8%] top-[14%] z-10 flex h-[33%] w-[21.2%] items-center justify-center bg-white"
-              style={{ clipPath: "polygon(6% 9%, 94% 0, 100% 90%, 12% 100%)" }}
-            >
-              <span className="whitespace-nowrap font-hindi text-[clamp(7px,2.4vw,30px)] font-bold leading-none text-[#E25B3E]">
-                भारत रोजगार मंच
-              </span>
-            </div>
           </div>
           <div className="pt-4">
             <h1 className="font-hindi text-[24px] font-black leading-tight tracking-tight text-[#0F172A]">
