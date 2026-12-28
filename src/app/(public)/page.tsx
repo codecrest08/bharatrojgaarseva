@@ -405,24 +405,24 @@ export default function App() {
 
   const teamMembers = [
     {
-      name: 'Er. Pankaj Kumar',
-      role: 'Founder & CEO',
+      name: 'Mr. Krishna',
+      role: 'Founder',
       org: 'भारत रोजगार मंच',
-      initials: 'PK',
+      initials: 'MK',
       bgGradient: 'from-blue-600 to-indigo-700'
     },
     {
-      name: 'T. P. Singh',
-      role: 'Advisor',
-      org: 'Industry & Skill Development',
-      initials: 'TS',
+      name: 'Mr. Praveen Kumar',
+      role: 'CEO',
+      org: 'भारत रोजगार मंच',
+      initials: 'MP',
       bgGradient: 'from-amber-600 to-orange-700'
     },
     {
-      name: 'Dr. A. K. Singh',
+      name: '',
       role: 'Advisor',
-      org: 'Employment & HR',
-      initials: 'AS',
+      org: 'Industry & Skill Development',
+      initials: 'AD',
       bgGradient: 'from-emerald-600 to-teal-700'
     }
   ];
@@ -1321,7 +1321,7 @@ export default function App() {
           </div>
 
           <button
-            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: '50+ समन्वयकों की अनुभवी टीम नेतृत्व और सलाहकारों के मार्गदर्शन में रोजगार अवसरों से जुड़ी गतिविधियाँ संचालित करती है।' })}
+            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: 'Founder Mr. Krishna और CEO Mr. Praveen Kumar के नेतृत्व में 50+ समन्वयकों की टीम रोजगार अवसरों को संचालित करती है।' })}
             className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
           >
             Meet the Complete Team <ArrowRight className="w-4 h-4" />
@@ -1338,11 +1338,15 @@ export default function App() {
               <div
                 className={`w-16 h-16 rounded-full bg-gradient-to-br ${member.bgGradient} text-white flex flex-col items-center justify-center shrink-0 border-2 border-orange-200 shadow-xs`}
               >
-                <span className="hidden">{member.initials}</span>
+                {member.initials ? (
+                  <span className="text-lg font-black tracking-wider">{member.initials}</span>
+                ) : null}
               </div>
 
               <div>
-                <h3 className="hidden">{member.name}</h3>
+                {member.name ? (
+                  <h3 className="text-base font-black text-[#0F172A]">{member.name}</h3>
+                ) : null}
                 <div className="text-xs font-extrabold text-[#EA580C] mt-0.5">
                   {member.role}
                 </div>
