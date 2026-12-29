@@ -148,8 +148,78 @@ canvas {
 }
 
 .admin-sidebar {
-  border: 1px solid #f2b8a0;
-  border-radius: 0 1rem 1rem 0;
+  border: 0;
+  border-radius: 0;
+}
+
+.admin-panel {
+  min-width: 0;
+  font-family: var(--font-plus-jakarta), var(--font-noto-devanagari), system-ui, sans-serif;
+}
+
+.admin-panel [data-slot="card"],
+.admin-panel [class*="rounded-xl"][class*="border"],
+.admin-panel [class*="rounded-2xl"][class*="border"] {
+  border-color: #f1f5f9;
+}
+
+.admin-panel main > div {
+  min-width: 0;
+}
+
+.admin-panel input,
+.admin-panel textarea,
+.admin-panel select {
+  border-radius: 0.75rem;
+  border-color: #e2e8f0;
+  background-color: #fff;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.admin-panel input:focus,
+.admin-panel textarea:focus,
+.admin-panel select:focus {
+  border-color: #fdba74;
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.08);
+  outline: none;
+}
+
+.admin-panel table {
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+}
+
+.admin-panel table thead th {
+  border-bottom: 1px solid #f1f5f9;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.admin-panel table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.admin-panel table tbody tr:hover {
+  background: #fffaf5;
+}
+
+.admin-panel table tbody td {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+@media (max-width: 1023px) {
+  .admin-panel header {
+    padding-left: 4.25rem;
+  }
+
+  .admin-panel main {
+    padding: 1rem;
+  }
 }
 
 @media print {

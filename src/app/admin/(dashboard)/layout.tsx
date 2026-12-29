@@ -38,11 +38,11 @@ async function AuthenticatedAdminLayout({
   }
 
   return (
-    <div className="flex min-h-screen bg-stone">
+    <div className="admin-panel flex min-h-screen bg-gradient-to-br from-slate-50 via-orange-50/30 to-indigo-50/40 text-slate-800">
       <AdminSidebar role={session.user.role} />
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-0">
         <AdminHeader name={session.user.name} role={session.user.role} />
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
+        <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

@@ -11,10 +11,26 @@ import {
   JobApplication,
   MediaAsset,
 } from "@/models";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { DashboardCharts } from "@/components/admin/dashboard-charts";
-import { PageHeader } from "@/components/admin/page-header";
 import { EnquiryPageAnalytics } from "@/components/admin/enquiry-page-analytics";
+import {
+  Briefcase,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  FileText,
+  Images,
+  Layers,
+  Mail,
+  Phone,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  XCircle,
+} from "lucide-react";
 
 export const instant = false;
 
@@ -111,22 +127,22 @@ export default async function AdminDashboardPage() {
   }
 
   const cards = [
-    { label: "Candidates", value: counts.candidates },
-    { label: "Companies", value: counts.companies },
-    { label: "Total Vacancies", value: counts.jobs },
-    { label: "Published Vacancies", value: counts.publishedJobs },
-    { label: "Draft Vacancies", value: counts.draftJobs },
-    { label: "Closed Vacancies", value: counts.closedJobs },
-    { label: "Applications", value: counts.applications },
-    { label: "Events", value: counts.events },
-    { label: "Enquiries", value: counts.enquiries },
-    { label: "Employment enquiries", value: counts.totalEmploymentEnquiries },
-    { label: "New enquiries", value: counts.newEnquiries },
-    { label: "Contacted enquiries", value: counts.contactedEnquiries },
-    { label: "Approved enquiries", value: counts.approvedEnquiries },
-    { label: "Rejected enquiries", value: counts.rejectedEnquiries },
-    { label: "Employer requests", value: counts.employers },
-    { label: "Media assets", value: counts.media },
+    { label: "Candidates", value: counts.candidates, icon: Users, gradient: "from-blue-500 to-indigo-600", border: "border-blue-100" },
+    { label: "Companies", value: counts.companies, icon: Building2, gradient: "from-purple-500 to-fuchsia-600", border: "border-purple-100" },
+    { label: "Total Vacancies", value: counts.jobs, icon: Briefcase, gradient: "from-cyan-500 to-blue-600", border: "border-cyan-100" },
+    { label: "Published Vacancies", value: counts.publishedJobs, icon: CheckCircle2, gradient: "from-emerald-500 to-teal-600", border: "border-emerald-100" },
+    { label: "Draft Vacancies", value: counts.draftJobs, icon: FileText, gradient: "from-amber-400 to-orange-500", border: "border-amber-100" },
+    { label: "Closed Vacancies", value: counts.closedJobs, icon: XCircle, gradient: "from-rose-500 to-red-600", border: "border-rose-100" },
+    { label: "Applications", value: counts.applications, icon: Layers, gradient: "from-indigo-500 to-purple-600", border: "border-indigo-100" },
+    { label: "Events", value: counts.events, icon: Calendar, gradient: "from-pink-500 to-rose-500", border: "border-pink-100" },
+    { label: "Enquiries", value: counts.enquiries, icon: Mail, gradient: "from-orange-500 to-amber-500", border: "border-orange-200" },
+    { label: "Employment enquiries", value: counts.totalEmploymentEnquiries, icon: Send, gradient: "from-teal-500 to-emerald-500", border: "border-teal-200" },
+    { label: "New enquiries", value: counts.newEnquiries, icon: Sparkles, gradient: "from-sky-400 to-blue-500", border: "border-sky-100" },
+    { label: "Contacted enquiries", value: counts.contactedEnquiries, icon: Phone, gradient: "from-violet-500 to-purple-500", border: "border-violet-100" },
+    { label: "Approved enquiries", value: counts.approvedEnquiries, icon: ShieldCheck, gradient: "from-green-500 to-emerald-600", border: "border-green-200" },
+    { label: "Rejected enquiries", value: counts.rejectedEnquiries, icon: XCircle, gradient: "from-red-400 to-rose-600", border: "border-red-100" },
+    { label: "Employer requests", value: counts.employers, icon: Clock, gradient: "from-yellow-400 to-orange-500", border: "border-yellow-100" },
+    { label: "Media assets", value: counts.media, icon: Images, gradient: "from-fuchsia-500 to-pink-600", border: "border-fuchsia-200" },
   ];
 
   const barData = cards.map((c) => ({ name: c.label.split(" ")[0], count: c.value }));
@@ -139,25 +155,42 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <div>
-      <PageHeader
-        title="Dashboard"
-        description="Live counts from MongoDB for भारत रोजगार मंच operations."
-      />
+    <div className="space-y-6">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 p-6 text-white shadow-xl shadow-orange-500/20 sm:p-8">
+        <div className="absolute -right-24 -top-24 size-72 rounded-full bg-white/15 blur-2xl" />
+        <div className="absolute -bottom-20 left-1/3 size-64 rounded-full bg-yellow-300/20 blur-2xl" />
+        <div className="relative">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold backdrop-blur-md">
+            <Sparkles className="size-3.5" />
+            Live Operations Overview
+          </div>
+          <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Dashboard</h1>
+          <p className="mt-1.5 text-sm font-medium text-orange-50 sm:text-base">
+            Live counts from MongoDB for भारत रोजगार मंच operations.
+          </p>
+        </div>
+      </div>
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cards.map((card) => (
-          <Card key={card.label}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {card.label}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-3xl font-bold text-foreground">{card.value}</p>
-            </CardContent>
-          </Card>
-        ))}
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((card) => {
+          const Icon = card.icon;
+          return (
+            <Card key={card.label} className={`group relative overflow-hidden rounded-3xl border ${card.border} p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl`}>
+              <CardHeader className="p-0 pb-2">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <CardTitle className="text-sm font-medium text-slate-500">{card.label}</CardTitle>
+                    <p className="mt-2 text-4xl font-extrabold tracking-tight text-slate-900">{card.value}</p>
+                  </div>
+                  <span className={`flex size-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${card.gradient} text-white shadow-lg transition-transform duration-300 group-hover:scale-110`}>
+                    <Icon className="size-5" />
+                  </span>
+                </div>
+              </CardHeader>
+              <div className={`absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r ${card.gradient} opacity-0 transition-opacity duration-300 group-hover:opacity-100`} />
+            </Card>
+          );
+        })}
       </div>
 
       <DashboardCharts barData={barData} lineData={lineData} />

@@ -14,7 +14,7 @@ export function PageHeader({
   actionLabel?: string;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 rounded-3xl border border-slate-100 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
         {description ? (

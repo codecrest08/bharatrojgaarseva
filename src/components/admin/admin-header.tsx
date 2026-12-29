@@ -16,7 +16,7 @@ export function AdminHeader({
   title?: string;
 }) {
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-border bg-white/95 px-4 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-slate-200/70 bg-white/80 px-4 backdrop-blur-xl sm:px-8">
       <div>
         <p className="text-xs uppercase tracking-wide text-muted-foreground">Breadcrumbs</p>
         <p className="text-sm font-semibold text-foreground">{title}</p>
