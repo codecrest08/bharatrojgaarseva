@@ -11,7 +11,7 @@ import { connectDB } from "@/lib/db/mongoose";
 import { Announcement, NavigationMenu } from "@/models";
 import { getSiteSettings } from "@/services/settings";
 import { PublicChromeVisibility } from "@/components/public/public-chrome-visibility";
-import { SITE_CONTACT_PHONE, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
+import { SITE_CONTACT_PHONE, SITE_FOOTER_PHONE, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
 
 async function PublicChrome({ children }: { children: React.ReactNode }) {
   await io();
@@ -126,7 +126,7 @@ async function PublicChrome({ children }: { children: React.ReactNode }) {
               ? "भारत भर में नौकरी चाहने वालों और नियोक्ताओं को जोड़ने वाला रोजगार मंच।"
               : "An employment platform connecting job seekers and employers across India.")
           }
-          phone={SITE_CONTACT_PHONE}
+          phone={SITE_FOOTER_PHONE}
           email={settings?.contact?.email}
           address={SITE_OFFICE_ADDRESS}
           labels={t.footer}

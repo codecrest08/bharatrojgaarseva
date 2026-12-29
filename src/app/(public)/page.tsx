@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from "next/link";
 import Image from "next/image";
-import { SITE_CONTACT_PHONE, SITE_CONTACT_TEL, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
+import { SITE_CONTACT_PHONE, SITE_CONTACT_TEL, SITE_FOOTER_PHONE, SITE_FOOTER_TEL, SITE_OFFICE_ADDRESS } from "@/lib/site-contact";
 import { SITE_WHATSAPP_NUMBER } from "@/lib/whatsapp";
 import { JobCard } from "@/components/public/home/job-card";
 import {
@@ -408,22 +408,25 @@ export default function App() {
       name: 'Mr. Krishna',
       role: 'Founder',
       org: 'भारत रोजगार मंच',
+      website: undefined,
       initials: 'MK',
       bgGradient: 'from-blue-600 to-indigo-700'
     },
     {
-      name: 'Mr. Praveen Kumar',
+      name: 'Mr. Parveen Kumar',
       role: 'CEO',
       org: 'भारत रोजगार मंच',
+      website: undefined,
       initials: 'MP',
       bgGradient: 'from-amber-600 to-orange-700'
     },
     {
-      name: '',
-      role: 'Advisor',
-      org: 'Industry & Skill Development',
-      initials: 'AD',
-      bgGradient: 'from-emerald-600 to-teal-700'
+      name: 'Codecrest Software Solution',
+      role: 'Technology Partner',
+      org: '',
+      website: 'https://www.codecrest-dev.in',
+      initials: 'CS',
+      bgGradient: 'from-violet-600 via-indigo-600 to-blue-700'
     }
   ];
 
@@ -1316,12 +1319,12 @@ export default function App() {
               <h2 className="text-xl sm:text-2xl font-black text-[#0F172A]">Our Team</h2>
             </div>
             <p className="text-xs sm:text-sm font-medium text-slate-600 mt-1">
-              अनुभवी नेतृत्व और सलाहकारों की वह टीम, जो भारत रोजगार मंच को विश्वसनीय, प्रभावी और बड़े स्तर पर रोजगार समाधान बनाने के लिए समर्पित है।
+              अनुभवी नेतृत्व और तकनीकी साझेदारों की वह टीम, जो भारत रोजगार मंच को विश्वसनीय, प्रभावी और बड़े स्तर पर रोजगार समाधान बनाने के लिए समर्पित है।
             </p>
           </div>
 
           <button
-            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: 'Founder Mr. Krishna और CEO Mr. Praveen Kumar के नेतृत्व में 50+ समन्वयकों की टीम रोजगार अवसरों को संचालित करती है।' })}
+            onClick={() => setModalInfo({ title: 'भारत रोजगार मंच Leadership Team', desc: 'Founder Mr. Krishna और CEO Mr. Parveen Kumar के नेतृत्व में 50+ समन्वयकों की टीम रोजगार अवसरों को संचालित करती है।' })}
             className="text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#C2410C] inline-flex items-center gap-1 cursor-pointer"
           >
             Meet the Complete Team <ArrowRight className="w-4 h-4" />
@@ -1332,11 +1335,15 @@ export default function App() {
           {teamMembers.map((member, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-2xl border border-slate-200/90 p-4 flex items-center gap-4 shadow-2xs hover:shadow-md transition"
+              className={`rounded-2xl border p-4 flex items-center gap-4 shadow-2xs transition duration-300 hover:-translate-y-0.5 hover:shadow-lg ${
+                member.website
+                  ? "border-indigo-200 bg-gradient-to-br from-white via-violet-50 to-indigo-50 hover:border-violet-300"
+                  : "border-slate-200/90 bg-white hover:shadow-md"
+              }`}
             >
               {/* Stylized Portrait Avatar */}
               <div
-                className={`w-16 h-16 rounded-full bg-gradient-to-br ${member.bgGradient} text-white flex flex-col items-center justify-center shrink-0 border-2 border-orange-200 shadow-xs`}
+                className={`w-16 h-16 rounded-full bg-gradient-to-br ${member.bgGradient} text-white flex flex-col items-center justify-center shrink-0 border-2 ${member.website ? "border-violet-200 shadow-md shadow-indigo-200/70" : "border-orange-200 shadow-xs"}`}
               >
                 {member.initials ? (
                   <span className="text-lg font-black tracking-wider">{member.initials}</span>
@@ -1345,14 +1352,26 @@ export default function App() {
 
               <div>
                 {member.name ? (
-                  <h3 className="text-base font-black text-[#0F172A]">{member.name}</h3>
+                  <h3 className={`text-base font-black ${member.website ? "bg-gradient-to-r from-indigo-800 via-violet-700 to-blue-700 bg-clip-text text-transparent" : "text-[#0F172A]"}`}>{member.name}</h3>
                 ) : null}
-                <div className="text-xs font-extrabold text-[#EA580C] mt-0.5">
+                <div className={`mt-0.5 text-xs font-extrabold ${member.website ? "bg-gradient-to-r from-violet-700 to-blue-600 bg-clip-text text-transparent" : "text-[#EA580C]"}`}>
                   {member.role}
                 </div>
-                <div className="text-xs font-medium text-slate-600 mt-0.5">
-                  {member.org}
-                </div>
+                {member.org ? (
+                  <div className={`mt-0.5 text-xs font-medium ${member.website ? "bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent" : "text-slate-600"}`}>
+                    {member.org}
+                  </div>
+                ) : null}
+                {member.website ? (
+                  <a
+                    href={member.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-block text-xs font-semibold text-indigo-600 underline decoration-indigo-300 underline-offset-2 transition-colors hover:text-violet-700"
+                  >
+                    www.codecrest-dev.in
+                  </a>
+                ) : null}
               </div>
             </div>
           ))}
@@ -1502,9 +1521,9 @@ export default function App() {
           <div className="lg:col-span-2 space-y-2.5">
             <h4 className="text-sm font-black text-[#0F172A]">Contact Us</h4>
             <div className="space-y-1.5 text-xs font-semibold">
-              <a href={SITE_CONTACT_TEL} className="flex items-center gap-1.5 font-bold text-[#EA580C] transition-colors hover:text-[#C2410C]">
+              <a href={SITE_FOOTER_TEL} className="flex items-center gap-1.5 font-bold text-[#EA580C] transition-colors hover:text-[#C2410C]">
                 <Phone className="w-3.5 h-3.5 shrink-0" />
-                <span>{SITE_CONTACT_PHONE}</span>
+                <span>{SITE_FOOTER_PHONE}</span>
               </a>
               <a href="mailto:support@bharatrojgarsewa.com" className="flex items-center gap-1.5 hover:text-orange-600 break-all">
                 <Mail className="w-3.5 h-3.5 text-orange-600 shrink-0" />
